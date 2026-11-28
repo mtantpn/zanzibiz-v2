@@ -1,7 +1,7 @@
 // Live sitemap built from the database, so every active listing and
 // published guide is listed the moment it goes live.
 import type { Config } from "@netlify/functions";
-import { db, esc, SITE } from "./_lib/seo.mts";
+import { db, esc, SITE, stagingHeaders } from "./_lib/seo.mts";
 
 const STATIC = [
   "/", "/directory", "/travel-guide", "/travel-guide/all",
@@ -43,6 +43,7 @@ export default async () => {
       "netlify-cdn-cache-control": dbOk
         ? "public, s-maxage=3600, stale-while-revalidate=86400"
         : "public, s-maxage=300",
+      ...stagingHeaders(),
     },
   });
 };

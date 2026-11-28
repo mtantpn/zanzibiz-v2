@@ -122,6 +122,12 @@ export async function template(req: Request, path: string): Promise<string> {
   return res.text();
 }
 
+/** Staging copies must never be indexed: the static _headers rule does not reach function responses. */
+export function stagingHeaders(): Record<string, string> {
+  const flag = (globalThis as any).Netlify?.env?.get?.("STAGING") ?? process.env.STAGING;
+  return flag === "1" ? { "x-robots-tag": "noindex, nofollow" } : {};
+}
+
 export function htmlResponse(body: string, status = 200, maxAge = 300) {
   return new Response(body, {
     status,
@@ -129,6 +135,7 @@ export function htmlResponse(body: string, status = 200, maxAge = 300) {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "public, max-age=0, must-revalidate",
       "netlify-cdn-cache-control": `public, s-maxage=${maxAge}, stale-while-revalidate=86400`,
+      ...stagingHeaders(),
     },
   });
 }

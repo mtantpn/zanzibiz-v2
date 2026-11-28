@@ -4,7 +4,7 @@
 // answer engines can read one file instead of crawling thousands of pages.
 // See https://llmstxt.org for the format.
 import type { Config } from "@netlify/functions";
-import { db, plain, SITE } from "./_lib/seo.mts";
+import { db, plain, SITE, stagingHeaders } from "./_lib/seo.mts";
 import { areaLabel, subLabel, isoDate, clean } from "./_lib/aio.mts";
 
 const CATEGORIES: [string, string][] = [
@@ -102,6 +102,7 @@ export default async () => {
       "content-type": "text/plain; charset=utf-8",
       "cache-control": "public, max-age=0, must-revalidate",
       "netlify-cdn-cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      ...stagingHeaders(),
     },
   });
 };
