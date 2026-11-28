@@ -2203,6 +2203,28 @@
             document.getElementById('gridViewBtn').classList.add('bg-gray-100');
         }
 
+        const escAttr = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        let mdPhotos = [], mdCur = 0;
+        window.mdShow = function(i, relative) {
+            if (!mdPhotos.length) return;
+            mdCur = ((relative ? mdCur + i : i) + mdPhotos.length) % mdPhotos.length;
+            const main = document.getElementById('mdMain');
+            if (main) { main.src = mdPhotos[mdCur]; main.alt = `Photo ${mdCur + 1} of ${mdPhotos.length}`; }
+            const count = document.getElementById('mdCount');
+            if (count) count.textContent = `${mdCur + 1} / ${mdPhotos.length}`;
+            document.querySelectorAll('#mdThumbs button').forEach((b, j) => {
+                b.classList.toggle('border-[#0A6A94]', j === mdCur);
+                b.classList.toggle('border-transparent', j !== mdCur);
+            });
+        };
+        document.addEventListener('keydown', e => {
+            const m = document.getElementById('listingDetailModal');
+            if (!m || m.style.display !== 'flex') return;
+            if (e.key === 'ArrowRight') mdShow(1, true);
+            else if (e.key === 'ArrowLeft') mdShow(-1, true);
+            else if (e.key === 'Escape') closeListingDetail();
+        });
+
         window.viewListingDetail = function(listingId) {
             const listing = listingsCache.get(listingId);
             if (!listing) {
@@ -2218,20 +2240,26 @@
 
             const images = listing.images && listing.images.length > 0 ? listing.images : [];
             const hasImages = images.length > 0;
+            mdPhotos = images.filter(Boolean); mdCur = 0;
 
             content.innerHTML = `
                 ${hasImages ? `
                     <div class="mb-6">
-                        <div class="relative h-96 bg-gradient-to-br from-gray-200 to-gray-300 rounded-xl overflow-hidden">
-                            <img loading="lazy" decoding="async" src="${images[0]}" alt="${listing.title}" class="w-full h-full object-cover">
+                        <div id="mdStage" class="relative h-72 sm:h-96 bg-[#F3F4F6] rounded-xl overflow-hidden select-none">
+                            <img id="mdMain" decoding="async" src="${escAttr(images[0])}" alt="${escAttr(listing.title)} photo 1" class="w-full h-full object-contain">
                             ${renderBadges(listing)}
+                            ${images.length > 1 ? `
+                                <button type="button" onclick="mdShow(-1, true)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#1D2427] text-xl font-bold hover:bg-white" aria-label="Previous photo">&#8249;</button>
+                                <button type="button" onclick="mdShow(1, true)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#1D2427] text-xl font-bold hover:bg-white" aria-label="Next photo">&#8250;</button>
+                                <span id="mdCount" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#1D2427]/80 text-white text-sm font-semibold">1 / ${images.length}</span>
+                            ` : ''}
                         </div>
                         ${images.length > 1 ? `
-                            <div class="grid grid-cols-4 gap-2 mt-3">
-                                ${images.slice(1, 5).map(img => `
-                                    <div class="h-24 bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
-                                        <img loading="lazy" decoding="async" src="${img}" alt="${listing.title}" class="w-full h-full object-cover">
-                                    </div>
+                            <div id="mdThumbs" class="flex gap-2 mt-3 overflow-x-auto">
+                                ${images.map((img, i) => `
+                                    <button type="button" onclick="mdShow(${i})" class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${i === 0 ? 'border-[#0A6A94]' : 'border-transparent'} hover:border-[#0A6A94] transition-colors" aria-label="Show photo ${i + 1}">
+                                        <img loading="lazy" decoding="async" src="${escAttr(img)}" alt="" class="w-full h-full object-cover">
+                                    </button>
                                 `).join('')}
                             </div>
                         ` : ''}
@@ -2361,6 +2389,16 @@
 
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
+            const stage = document.getElementById('mdStage');
+            if (stage && mdPhotos.length > 1) {
+                let x0 = null;
+                stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+                stage.addEventListener('touchend', e => {
+                    if (x0 === null) return;
+                    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+                    if (Math.abs(dx) > 40) mdShow(dx < 0 ? 1 : -1, true);
+                });
+            }
         };
 
         window.closeListingDetail = function() {
