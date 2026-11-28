@@ -93,10 +93,23 @@
 
                     <!-- Image gallery -->
                     <div id="images-section" class="mb-6 hidden">
-                        <div class="rounded-2xl overflow-hidden h-72 sm:h-96 bg-gray-100">
-                            <img id="main-image" src="" alt="" class="w-full h-full object-cover">
+                        <div id="gallery-stage" class="relative rounded-2xl overflow-hidden h-72 sm:h-96 bg-[#F3F4F6] select-none">
+                            <button type="button" id="main-open" class="block w-full h-full cursor-zoom-in" aria-label="Open photo full screen">
+                                <img id="main-image" src="" alt="" class="w-full h-full object-contain">
+                            </button>
+                            <button type="button" id="gal-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#1D2427] text-xl font-bold hover:bg-white" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" id="gal-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#1D2427] text-xl font-bold hover:bg-white" aria-label="Next photo">&#8250;</button>
+                            <span id="gal-count" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#1D2427]/80 text-white text-sm font-semibold"></span>
                         </div>
                         <div id="image-thumbs" class="flex gap-2 mt-2 overflow-x-auto"></div>
+                    </div>
+                    <!-- Full-screen photo viewer -->
+                    <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/95 flex items-center justify-center select-none" role="dialog" aria-modal="true" aria-label="Photo viewer">
+                        <img id="lb-image" src="" alt="" class="max-w-[94vw] max-h-[86vh] object-contain">
+                        <button type="button" id="lb-close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 text-white text-2xl hover:bg-white/25" aria-label="Close">&times;</button>
+                        <button type="button" id="lb-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 text-white text-3xl hover:bg-white/25" aria-label="Previous photo">&#8249;</button>
+                        <button type="button" id="lb-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 text-white text-3xl hover:bg-white/25" aria-label="Next photo">&#8250;</button>
+                        <span id="lb-count" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/90 text-sm font-semibold"></span>
                     </div>
 
                     <!-- Title + badges -->
@@ -428,20 +441,70 @@
             }
 
             // Images
-            if (l.images && l.images.length > 0) {
+            const photos = Array.isArray(l.images) ? l.images.filter(Boolean) : [];
+            if (photos.length > 0) {
                 document.getElementById('images-section').classList.remove('hidden');
                 const mainImg = document.getElementById('main-image');
-                mainImg.src = l.images[0];
-                mainImg.alt = l.title;
-                if (l.images.length > 1) {
-                    const thumbs = document.getElementById('image-thumbs');
-                    thumbs.innerHTML = l.images.slice(0, 6).map((url, i) => `
-                        <button type="button" data-src="${esc(url)}" class="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 ${i === 0 ? 'border-[#0A6A94]' : 'border-transparent'} hover:border-[#0A6A94] transition-colors">
-                            <img loading="lazy" decoding="async" src="${esc(url)}" alt="${esc(l.title)} photo ${i + 1}" class="w-full h-full object-cover">
+                const thumbs = document.getElementById('image-thumbs');
+                const lb = document.getElementById('lightbox');
+                const lbImg = document.getElementById('lb-image');
+                const many = photos.length > 1;
+                let cur = 0;
+                const show = (i) => {
+                    cur = (i + photos.length) % photos.length;
+                    mainImg.src = photos[cur];
+                    mainImg.alt = `${l.title} photo ${cur + 1} of ${photos.length}`;
+                    lbImg.src = photos[cur];
+                    lbImg.alt = mainImg.alt;
+                    document.getElementById('gal-count').textContent = `${cur + 1} / ${photos.length}`;
+                    document.getElementById('lb-count').textContent = `${cur + 1} / ${photos.length}`;
+                    thumbs.querySelectorAll('button').forEach((b, j) => {
+                        b.classList.toggle('border-[#0A6A94]', j === cur);
+                        b.classList.toggle('border-transparent', j !== cur);
+                        b.setAttribute('aria-current', j === cur ? 'true' : 'false');
+                    });
+                    const active = thumbs.children[cur];
+                    if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                };
+                if (many) {
+                    thumbs.innerHTML = photos.map((url, i) => `
+                        <button type="button" class="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-transparent hover:border-[#0A6A94] transition-colors" aria-label="Show photo ${i + 1}">
+                            <img loading="lazy" decoding="async" src="${esc(url)}" alt="" class="w-full h-full object-cover">
                         </button>
                     `).join('');
-                    thumbs.querySelectorAll('button[data-src]').forEach(b => b.addEventListener('click', () => { mainImg.src = b.dataset.src; }));
+                    thumbs.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => show(i)));
+                    ['gal-prev', 'gal-next', 'gal-count'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+                    document.getElementById('gal-prev').addEventListener('click', () => show(cur - 1));
+                    document.getElementById('gal-next').addEventListener('click', () => show(cur + 1));
+                } else {
+                    ['lb-prev', 'lb-next', 'lb-count'].forEach(id => document.getElementById(id).classList.add('hidden'));
                 }
+                // Swipe left/right on touch screens
+                const swipe = (el) => {
+                    let x0 = null;
+                    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+                    el.addEventListener('touchend', e => {
+                        if (x0 === null || !many) return;
+                        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+                        if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+                    });
+                };
+                swipe(document.getElementById('gallery-stage'));
+                swipe(lb);
+                const openLb = () => { lb.classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); };
+                const closeLb = () => { lb.classList.add('hidden'); document.body.style.overflow = ''; };
+                document.getElementById('main-open').addEventListener('click', openLb);
+                document.getElementById('lb-close').addEventListener('click', closeLb);
+                document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+                document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+                lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+                document.addEventListener('keydown', e => {
+                    if (lb.classList.contains('hidden')) return;
+                    if (e.key === 'Escape') closeLb();
+                    else if (e.key === 'ArrowRight' && many) show(cur + 1);
+                    else if (e.key === 'ArrowLeft' && many) show(cur - 1);
+                });
+                show(0);
             }
 
             // Description

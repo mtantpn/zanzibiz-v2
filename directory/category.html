@@ -316,6 +316,7 @@
 
     function renderListingCard(listing) {
         const img = listing.images && listing.images[0] ? listing.images[0] : '';
+        const photoCount = Array.isArray(listing.images) ? listing.images.filter(Boolean).length : 0;
         // No photo: show the business initials on a yellow tile instead of a
         // stock photo that has nothing to do with the business.
         const initials = String(listing.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
@@ -341,6 +342,7 @@
             <div class="h-44 bg-cover bg-center relative ${img ? '' : 'bg-[#FFF4D1] flex items-center justify-center'}" ${img ? `style="background-image: url('${encodeURI(img)}')"` : ''}>
                 ${img ? '' : `<span class="text-4xl font-extrabold text-[#1D2427]/70" aria-hidden="true">${escapeHtml(initials)}</span>`}
                 ${boosted ? `<div class="absolute top-3 right-3">${boosted}</div>` : ''}
+                ${photoCount > 1 ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-[#1D2427]/80 text-white text-xs font-semibold">${photoCount} photos</span>` : ''}
             </div>
             <div class="p-5">
                 <h3 class="font-heading font-bold text-[#1D2427] text-base line-clamp-1">${escapeHtml(listing.title)}</h3>

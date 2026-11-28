@@ -79,12 +79,13 @@ function metaDescription(c: Cat, n: number) {
 
 function card(l: any) {
   const img = Array.isArray(l.images) ? l.images.find(Boolean) : "";
+  const count = Array.isArray(l.images) ? l.images.filter(Boolean).length : 0;
   const initials = String(l.title || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w: string) => w[0]).join("").toUpperCase();
   return `
             <a href="/business/${esc(encodeURIComponent(l.slug || l.id))}" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
                 ${
                   img
-                    ? `<img src="${esc(img)}" alt="${esc(l.title)}" width="600" height="352" loading="lazy" decoding="async" class="w-full h-44 object-cover">`
+                    ? `<div class="relative"><img src="${esc(img)}" alt="${esc(l.title)}" width="600" height="352" loading="lazy" decoding="async" class="w-full h-44 object-cover">${count > 1 ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-[#1D2427]/80 text-white text-xs font-semibold">${count} photos</span>` : ""}</div>`
                     : `<div class="h-44 bg-[#FFF4D1] flex items-center justify-center"><span class="text-4xl font-extrabold text-[#1D2427]/70" aria-hidden="true">${esc(initials)}</span></div>`
                 }
                 <div class="p-5">

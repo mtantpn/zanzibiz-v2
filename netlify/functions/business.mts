@@ -118,7 +118,8 @@ export default async (req: Request, context: Context) => {
   const body = `
       <article class="text-left" data-ssr>
         <nav class="text-sm text-gray-500 mb-4"><a href="/">Home</a> › <a href="/directory/${esc(l.category)}">${esc(cat)}</a> › ${esc(l.title)}</nav>
-        ${images[0] ? `<img src="${esc(images[0])}" alt="${esc(l.title)}" class="w-full max-h-[420px] object-cover rounded-2xl mb-6" loading="eager" fetchpriority="high" decoding="async">` : ""}
+        ${images[0] ? `<img src="${esc(images[0])}" alt="${esc(l.title)}" class="w-full max-h-[420px] object-contain bg-[#F3F4F6] rounded-2xl mb-2" loading="eager" fetchpriority="high" decoding="async">` : ""}
+        ${images.length > 1 ? `<div class="flex gap-2 overflow-x-auto mb-6">${images.slice(1).map((src, i) => `<img src="${esc(src)}" alt="${esc(l.title)} photo ${i + 2}" class="flex-shrink-0 w-24 h-24 object-cover rounded-lg" loading="lazy" decoding="async">`).join("")}</div>` : images[0] ? `<div class="mb-4"></div>` : ""}
         <h1 class="text-3xl md:text-4xl mb-2">${esc(l.title)}</h1>
         <p class="text-gray-600 mb-4">${esc(cat)} · ${esc(area)}${facts.verified ? " · Verified" : ""}</p>
         <p class="text-lg text-[#1D2427] mb-6" data-summary="listing">${esc(summary)}</p>
