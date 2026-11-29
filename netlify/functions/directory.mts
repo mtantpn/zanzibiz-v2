@@ -17,8 +17,8 @@ interface Cat {
   og: string;
 }
 
-const pexels = (id: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop`;
+// Zanzibar photos from Wikimedia Commons (credited on /directory).
+const commons = (path: string) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${path.replace("{w}", "1280")}`;
 
 // Keep in step with CATEGORIES in directory/category.html.
 const CATEGORIES: Record<string, Cat> = {
@@ -28,7 +28,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "🏨",
     title: "Zanzibar Accommodation: Hotels & Guesthouses | ZanziBiz",
     description: "Hotels, resorts, villas, guesthouses and beach bungalows in Zanzibar.",
-    og: pexels(261102),
+    og: commons("d/d6/Kendwa_Beach_%28Sunset_Kendwa_Hotel%29.JPG/{w}px-Kendwa_Beach_%28Sunset_Kendwa_Hotel%29.JPG"),
   },
   activities: {
     h1: "Tours and activities",
@@ -36,7 +36,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "🤿",
     title: "Zanzibar Tour Operators & Activities | ZanziBiz",
     description: "Snorkelling, diving, dhow cruises, spice tours, safaris and more in Zanzibar.",
-    og: pexels(1001682),
+    og: commons("8/8a/Zanzibar_Dhow.jpg/{w}px-Zanzibar_Dhow.jpg"),
   },
   automotive: {
     h1: "Car hire, taxis and transfers",
@@ -44,7 +44,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "🚗",
     title: "Zanzibar Car Hire, Taxis & Transport | ZanziBiz",
     description: "Car hire, scooter rental, tuk-tuks, taxis and airport transfers in Zanzibar.",
-    og: pexels(2116475),
+    og: commons("9/91/DalaDala.jpg/{w}px-DalaDala.jpg"),
   },
   business: {
     h1: "Local services and shops",
@@ -52,7 +52,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "🏪",
     title: "Local Services & Businesses in Zanzibar | ZanziBiz",
     description: "Tradespeople, professionals, shops and everyday local businesses in Zanzibar.",
-    og: pexels(3184291),
+    og: commons("e/ee/Darajani_Market.jpg/{w}px-Darajani_Market.jpg"),
   },
   events: {
     h1: "Events and what’s on",
@@ -60,7 +60,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "🎉",
     title: "Events in Zanzibar: Festivals & What's On | ZanziBiz",
     description: "Festivals, cultural events, markets and things happening in Zanzibar.",
-    og: pexels(1190297),
+    og: commons("2/2c/Food_Market%2C_Stone_Town_%2810164244853%29.jpg/{w}px-Food_Market%2C_Stone_Town_%2810164244853%29.jpg"),
   },
   jobs: {
     h1: "Jobs and vacancies",
@@ -68,7 +68,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "💼",
     title: "Jobs in Zanzibar: Vacancies & Careers | ZanziBiz",
     description: "Job listings, vacancies and career opportunities in Zanzibar.",
-    og: pexels(3184465),
+    og: commons("f/f0/Darajani_market_fruit_sellers.jpg/{w}px-Darajani_market_fruit_sellers.jpg"),
   },
   "useful-info": {
     h1: "Useful info",
@@ -76,7 +76,7 @@ const CATEGORIES: Record<string, Cat> = {
     icon: "ℹ️",
     title: "Useful Info for Zanzibar | ZanziBiz",
     description: "Essential information, tips and resources for living and working in Zanzibar.",
-    og: pexels(3601425),
+    og: commons("4/4c/Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg/{w}px-Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg"),
   },
 };
 
