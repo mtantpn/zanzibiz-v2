@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = `zanzibiz-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
 
@@ -6,7 +6,7 @@ const CACHE_ASSETS = [
   '/',
   '/index.html',
   '/offline.html',
-  '/Zanzibiz.com-logo.png',
+  '/brand/icon-192.png',
   '/favicon.png',
   '/favicon.ico',
   '/apple-touch-icon.png',
@@ -272,8 +272,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'ZanziBiz';
   const options = {
     body: data.body || 'You have a new notification',
-    icon: '/untitled_design.png',
-    badge: '/untitled_design.png',
+    icon: '/brand/icon-192.png',
+    badge: '/brand/icon-192.png',
     vibrate: [200, 100, 200],
     tag: data.tag || 'notification',
     data: data.url || '/',
@@ -281,12 +281,12 @@ self.addEventListener('push', (event) => {
       {
         action: 'open',
         title: 'View',
-        icon: '/untitled_design.png'
+        icon: '/brand/icon-192.png'
       },
       {
         action: 'close',
         title: 'Close',
-        icon: '/untitled_design.png'
+        icon: '/brand/icon-192.png'
       }
     ]
   };

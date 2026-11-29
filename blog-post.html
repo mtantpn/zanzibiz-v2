@@ -22,9 +22,10 @@
     <meta name="twitter:image" id="twitterImage" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg">
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#22C55E">
+    <meta name="theme-color" content="#0E6E6E">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="apple-touch-icon" href="/Zanzibiz.com-logo.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
 
@@ -45,7 +46,7 @@
             "name": "ZanziBiz",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://zanzibiz.com/untitled_design.png"
+                "url": "https://zanzibiz.com/brand/icon-512.png"
             }
         },
         "datePublished": "2024-01-01",
@@ -70,30 +71,30 @@
   })();
 </script>
 </head>
-<body class="font-body" style="background-color: #FFFFFF; color: #1D2427;">
+<body class="font-body" style="background-color: #FFFFFF; color: #1D2A2E;">
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 sm:h-24">
                 <a href="/" class="flex items-center space-x-2">
-                    <img width="320" height="320" src="/untitled_design.png" alt="ZanziBiz - Zanzibar Business Directory and Travel Guide" class="h-11 sm:h-12 w-auto">
+                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                 </a>
 
                 <div class="hidden md:flex items-center space-x-6">
-                    <a href="/" class="text-gray-600 hover:text-[#0A6A94] transition-colors font-medium">Home</a>
-                    <a href="/#categories" class="text-gray-600 hover:text-[#0A6A94] transition-colors font-medium">Categories</a>
-                    <a href="/directory" class="text-gray-600 hover:text-[#0A6A94] transition-colors font-medium">Business Directory</a>
-                    <a href="/travel-guide" class="text-[#0A6A94] font-semibold transition-colors">Travel Guide</a>
-                    <a href="/#about" class="text-gray-600 hover:text-[#0A6A94] transition-colors font-medium">About</a>
+                    <a href="/" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">Home</a>
+                    <a href="/#categories" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">Categories</a>
+                    <a href="/directory" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">Business Directory</a>
+                    <a href="/travel-guide" class="text-[#0E6E6E] font-semibold transition-colors">Travel Guide</a>
+                    <a href="/#about" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">About</a>
                 </div>
 
                 <div id="authButtons" class="flex items-center space-x-3">
-                    <a href="/auth/login.html" class="text-gray-600 hover:text-[#0A6A94] transition-colors px-3 py-2 text-sm font-medium">Sign In</a>
-                    <a href="/auth/signup.html" class="bg-[#FFC72C] text-[#1D2427] font-semibold px-4 py-2 rounded-full hover:bg-[#F2B705] transition-colors font-medium text-sm">List Your Business</a>
+                    <a href="/auth/login.html" class="text-gray-600 hover:text-[#0E6E6E] transition-colors px-3 py-2 text-sm font-medium">Sign In</a>
+                    <a href="/auth/signup.html" class="bg-[#F2694B] text-[#1D2A2E] font-semibold px-4 py-2 rounded-full hover:bg-[#E0553A] transition-colors font-medium text-sm">List Your Business</a>
                 </div>
 
                 <div id="userMenu" class="hidden relative">
-                    <button id="userMenuButton" class="flex items-center space-x-2 text-gray-600 hover:text-[#0A6A94] transition-colors">
-                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-semibold text-sm" style="background-color: #0A6A94;">
+                    <button id="userMenuButton" class="flex items-center space-x-2 text-gray-600 hover:text-[#0E6E6E] transition-colors">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-semibold text-sm" style="background-color: #0E6E6E;">
                             <span id="userInitial">U</span>
                         </div>
                         <span id="userName" class="font-medium hidden md:block">User</span>
@@ -142,7 +143,7 @@
     </nav>
 
     <div id="loadingState" class="max-w-4xl mx-auto px-4 py-16 text-center"><!--ssr:start-->
-        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2" style="border-color: #0A6A94;"></div>
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2" style="border-color: #0E6E6E;"></div>
         <p class="mt-4" style="color: #6B7A8D;">Loading guide...</p><!--ssr:end-->
     </div>
 
@@ -150,16 +151,16 @@
         <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
-        <h2 class="font-display text-2xl font-bold mb-2" style="color: #1D2427;">Guide Not Found</h2>
+        <h2 class="font-display text-2xl font-bold mb-2" style="color: #1D2A2E;">Guide Not Found</h2>
         <p class="mb-6" style="color: #6B7A8D;">This guide doesn't exist or has been removed.</p>
-        <a href="/travel-guide" class="inline-block text-white px-6 py-3 rounded-lg transition-colors" style="background-color: #0A6A94;" onmouseover="this.style.backgroundColor='#08577A'" onmouseout="this.style.backgroundColor='#0A6A94'">
+        <a href="/travel-guide" class="inline-block text-white px-6 py-3 rounded-lg transition-colors" style="background-color: #0E6E6E;" onmouseover="this.style.backgroundColor='#0A5656'" onmouseout="this.style.backgroundColor='#0E6E6E'">
             Back to Zanzibar Travel Guide
         </a>
     </div>
 
     <article id="postContent" class="hidden max-w-4xl mx-auto px-4 py-8 sm:py-12">
         <div class="mb-6">
-            <a href="/travel-guide" class="inline-flex items-center transition-colors mb-6" style="color: #1D2427;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#1D2427'">
+            <a href="/travel-guide" class="inline-flex items-center transition-colors mb-6" style="color: #1D2A2E;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#1D2A2E'">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>
@@ -168,16 +169,16 @@
         </div>
 
         <div id="categoryBadge" class="hidden mb-4">
-            <span class="inline-block px-4 py-2 text-sm font-semibold rounded-full capitalize" style="background-color: #F7F7F7; color: #1D2427; border: 1px solid #EBEBEB;"></span>
+            <span class="inline-block px-4 py-2 text-sm font-semibold rounded-full capitalize" style="background-color: #F7F7F7; color: #1D2A2E; border: 1px solid #EBEBEB;"></span>
         </div>
 
-        <h1 id="postTitle" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-6" style="color: #1D2427;"></h1>
+        <h1 id="postTitle" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-6" style="color: #1D2A2E;"></h1>
 
         <p id="postByline" class="hidden text-sm -mt-3 mb-6" style="color: #6B7A8D;"></p>
 
-        <aside id="postSummary" class="hidden rounded-xl p-5 mb-8" style="background:#FFF8E1; border-left:4px solid #FFC72C;" aria-label="Summary">
-            <p class="font-semibold mb-1" style="color:#1D2427;">In short</p>
-            <p id="postSummaryText" class="text-lg" style="color:#1D2427;"></p>
+        <aside id="postSummary" class="hidden rounded-xl p-5 mb-8" style="background:#FFF8E1; border-left:4px solid #F2694B;" aria-label="Summary">
+            <p class="font-semibold mb-1" style="color:#1D2A2E;">In short</p>
+            <p id="postSummaryText" class="text-lg" style="color:#1D2A2E;"></p>
         </aside>
 
         <div id="featuredImageContainer" class="hidden mb-8 rounded-xl overflow-hidden shadow-lg">
@@ -191,32 +192,32 @@
         </div>
 
         <div id="usefulLinksSection" class="hidden pt-8 mt-8 border-t" style="border-color: #EBEBEB;">
-            <h3 class="font-display text-2xl font-bold mb-4" style="color: #1D2427;">Useful Links</h3>
+            <h3 class="font-display text-2xl font-bold mb-4" style="color: #1D2A2E;">Useful Links</h3>
             <div id="usefulLinksList" class="space-y-3"></div>
-            <p class="mt-3 text-xs" style="color: #94A3B8;">ZanziBiz may earn a commission when you book through selected travel links, at no extra cost to you. <a href="/affiliate" style="color: #0A6A94;">Affiliate disclosure &rarr;</a></p>
+            <p class="mt-3 text-xs" style="color: #94A3B8;">ZanziBiz may earn a commission when you book through selected travel links, at no extra cost to you. <a href="/affiliate" style="color: #0E6E6E;">Affiliate disclosure &rarr;</a></p>
         </div>
 
         <div class="pt-8 mt-8 border-t -mx-4 px-4 py-8 rounded-xl" style="border-top: 1px solid #EBEBEB; background: linear-gradient(to right, #FFFFFF, #F7F7F7);">
-            <h3 class="font-display text-2xl font-bold mb-3 text-center" style="color: #1D2427;">Planning Your Zanzibar Visit?</h3>
+            <h3 class="font-display text-2xl font-bold mb-3 text-center" style="color: #1D2A2E;">Planning Your Zanzibar Visit?</h3>
             <p class="text-center mb-6 max-w-2xl mx-auto" style="color: #6B7A8D;">
-                Discover the best <a href="/#categories" class="font-medium hover:underline" style="color: #0A6A94;">local businesses</a> and services in Zanzibar. From <a href="/directory" class="font-medium hover:underline" style="color: #0A6A94;">restaurants and hotels</a> to tour operators and transportation, find everything you need for an unforgettable experience.
+                Discover the best <a href="/#categories" class="font-medium hover:underline" style="color: #0E6E6E;">local businesses</a> and services in Zanzibar. From <a href="/directory" class="font-medium hover:underline" style="color: #0E6E6E;">restaurants and hotels</a> to tour operators and transportation, find everything you need for an unforgettable experience.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="/directory" class="inline-block text-white px-6 py-3 rounded-lg transition-colors font-medium" style="background-color: #0A6A94;" onmouseover="this.style.backgroundColor='#08577A'" onmouseout="this.style.backgroundColor='#0A6A94'">
+                <a href="/directory" class="inline-block text-white px-6 py-3 rounded-lg transition-colors font-medium" style="background-color: #0E6E6E;" onmouseover="this.style.backgroundColor='#0A5656'" onmouseout="this.style.backgroundColor='#0E6E6E'">
                     Browse All Businesses
                 </a>
-                <a href="/travel-guide" class="inline-block bg-white px-6 py-3 rounded-lg transition-colors font-medium" style="border: 2px solid #1D2427; color: #1D2427;" onmouseover="this.style.backgroundColor='#1D2427';this.style.color='white'" onmouseout="this.style.backgroundColor='white';this.style.color='#1D2427'">
+                <a href="/travel-guide" class="inline-block bg-white px-6 py-3 rounded-lg transition-colors font-medium" style="border: 2px solid #1D2A2E; color: #1D2A2E;" onmouseover="this.style.backgroundColor='#1D2A2E';this.style.color='white'" onmouseout="this.style.backgroundColor='white';this.style.color='#1D2A2E'">
                     More Travel Guides
                 </a>
             </div>
             <p class="text-center text-sm mt-4" style="color: #6B7A8D;">
-                Are you a local business owner? <a href="/auth/signup.html" class="font-medium hover:underline" style="color: #0A6A94;">List your business</a> on ZanziBiz to reach more customers.
+                Are you a local business owner? <a href="/auth/signup.html" class="font-medium hover:underline" style="color: #0E6E6E;">List your business</a> on ZanziBiz to reach more customers.
             </p>
         </div>
     </article>
 
     <div id="relatedPosts" class="hidden max-w-7xl mx-auto px-4 py-12" style="border-top: 1px solid #EBEBEB;">
-        <h2 class="font-display text-2xl font-bold mb-6" style="color: #1D2427;">Related Guides</h2>
+        <h2 class="font-display text-2xl font-bold mb-6" style="color: #1D2A2E;">Related Guides</h2>
         <div id="relatedPostsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </div>
 
@@ -387,7 +388,7 @@
                         "url": "https://zanzibiz.com",
                         "logo": {
                             "@type": "ImageObject",
-                            "url": "https://zanzibiz.com/untitled_design.png"
+                            "url": "https://zanzibiz.com/brand/icon-512.png"
                         }
                     },
                     "mainEntityOfPage": {
@@ -427,7 +428,7 @@
                 const fmt = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
                 const pub = d(post.created_at), mod = d(post.updated_at) || pub;
                 const byline = document.getElementById('postByline');
-                byline.innerHTML = 'By <a href="/about" style="color:#0A6A94;">ZanziBiz</a>'
+                byline.innerHTML = 'By <a href="/about" style="color:#0E6E6E;">ZanziBiz</a>'
                     + (pub ? ` · Published <time datetime="${pub}">${fmt(pub)}</time>` : '')
                     + (mod && mod !== pub ? ` · Updated <time datetime="${mod}">${fmt(mod)}</time>` : '');
                 byline.classList.remove('hidden');
@@ -471,10 +472,10 @@
                 const linksHtml = post.useful_links.map(link => `
                     <a href="${ensureProtocol(link.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-lg transition-colors group" style="background: #F7F7F7;" onmouseover="this.style.backgroundColor='#EBEBEB'" onmouseout="this.style.backgroundColor='#F7F7F7'">
                         <div class="flex items-center space-x-3">
-                            <svg class="w-5 h-5" style="color: #0A6A94;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5" style="color: #0E6E6E;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
                             </svg>
-                            <span class="font-medium" style="color: #1D2427;">${link.text}</span>
+                            <span class="font-medium" style="color: #1D2A2E;">${link.text}</span>
                         </div>
                         <svg class="w-5 h-5 transition-colors" style="color: #6B7A8D;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
@@ -577,7 +578,7 @@
             container.classList.remove('hidden');
 
             grid.innerHTML = posts.map(post => `
-                <a href="/travel-guide/${post.slug}" class="block overflow-hidden group transition-all duration-250" style="background: #FFFFFF; border-radius: 20px; border: 1px solid #EBEBEB; box-shadow: 0 2px 12px rgba(27,58,75,0.05);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(27,58,75,0.12)';this.style.borderColor='#0A6A94'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 12px rgba(27,58,75,0.05)';this.style.borderColor='#EBEBEB'">
+                <a href="/travel-guide/${post.slug}" class="block overflow-hidden group transition-all duration-250" style="background: #FFFFFF; border-radius: 20px; border: 1px solid #EBEBEB; box-shadow: 0 2px 12px rgba(27,58,75,0.05);" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(27,58,75,0.12)';this.style.borderColor='#0E6E6E'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 12px rgba(27,58,75,0.05)';this.style.borderColor='#EBEBEB'">
                     <div class="aspect-video overflow-hidden" style="background: linear-gradient(135deg, #F7F7F7, #EBEBEB);">
                         ${post.featured_image ?
                             `<img loading="lazy" decoding="async" src="${post.featured_image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">` :
@@ -589,7 +590,7 @@
                         }
                     </div>
                     <div class="p-4">
-                        <h3 class="font-display font-semibold mb-2 line-clamp-2" style="color: #1D2427;">${post.title}</h3>
+                        <h3 class="font-display font-semibold mb-2 line-clamp-2" style="color: #1D2A2E;">${post.title}</h3>
                         ${post.excerpt ? `<p class="text-sm line-clamp-2" style="color: #6B7A8D;">${post.excerpt}</p>` : ''}
                     </div>
                 </a>
@@ -604,50 +605,50 @@
     <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
         <div style="max-width:80rem;margin:0 auto;padding:28px 16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
             <div>
-                <p style="font-weight:700;color:#1D2427;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
+                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/directory/accommodation" style="color:#0A6A94">Accommodation</a></li>
-                    <li><a href="/directory/activities" style="color:#0A6A94">Tours &amp; activities</a></li>
-                    <li><a href="/directory/automotive" style="color:#0A6A94">Car hire &amp; transport</a></li>
-                    <li><a href="/directory/business" style="color:#0A6A94">Local services</a></li>
-                    <li><a href="/directory/events" style="color:#0A6A94">Events</a></li>
-                    <li><a href="/directory/jobs" style="color:#0A6A94">Jobs</a></li>
+                    <li><a href="/directory/accommodation" style="color:#0E6E6E">Accommodation</a></li>
+                    <li><a href="/directory/activities" style="color:#0E6E6E">Tours &amp; activities</a></li>
+                    <li><a href="/directory/automotive" style="color:#0E6E6E">Car hire &amp; transport</a></li>
+                    <li><a href="/directory/business" style="color:#0E6E6E">Local services</a></li>
+                    <li><a href="/directory/events" style="color:#0E6E6E">Events</a></li>
+                    <li><a href="/directory/jobs" style="color:#0E6E6E">Jobs</a></li>
                 </ul>
             </div>
             <div>
-                <p style="font-weight:700;color:#1D2427;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
+                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0A6A94">Flights to Zanzibar</a></li>
-                    <li><a href="/travel-guide/where-to-stay" style="color:#0A6A94">Where to stay</a></li>
-                    <li><a href="/travel-guide/hotels" style="color:#0A6A94">Hotels &amp; resorts</a></li>
-                    <li><a href="/travel-guide/tours" style="color:#0A6A94">Tours &amp; day trips</a></li>
-                    <li><a href="/travel-guide/airport-transfers" style="color:#0A6A94">Airport transfers</a></li>
-                    <li><a href="/travel-guide" style="color:#0A6A94">All guides</a></li>
+                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0E6E6E">Flights to Zanzibar</a></li>
+                    <li><a href="/travel-guide/where-to-stay" style="color:#0E6E6E">Where to stay</a></li>
+                    <li><a href="/travel-guide/hotels" style="color:#0E6E6E">Hotels &amp; resorts</a></li>
+                    <li><a href="/travel-guide/tours" style="color:#0E6E6E">Tours &amp; day trips</a></li>
+                    <li><a href="/travel-guide/airport-transfers" style="color:#0E6E6E">Airport transfers</a></li>
+                    <li><a href="/travel-guide" style="color:#0E6E6E">All guides</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-        <footer style="background-color: #111618; border-top: 4px solid #0A6A94; color: #CBD5E1; padding: 48px 16px 32px;">
+        <footer style="background-color: #0B3C49; border-top: 4px solid #F2694B; color: #CBD5E1; padding: 48px 16px 32px;">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-center gap-6">
                 <div>
-                    <img loading="lazy" decoding="async" width="320" height="320" src="/untitled_design.png" alt="ZanziBiz" class="h-12 w-auto mb-3" style="filter: brightness(0) invert(1);">
+                    <span class="zb-logo zb-logo--light mb-3" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                     <p class="text-sm" style="color: #94A3B8;">Your guide to the best of Zanzibar.</p>
                 </div>
                 <div class="flex flex-wrap gap-6 text-sm">
-                    <a href="/" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#CBD5E1'">Home</a>
-                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#CBD5E1'">Travel Guide</a>
-                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
-                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
+                    <a href="/" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#CBD5E1'">Home</a>
+                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#CBD5E1'">Travel Guide</a>
+                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
+                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
                 </div>
             </div>
             <div class="mt-8 pt-6 flex flex-wrap justify-center gap-5 text-xs" style="border-top: 1px solid rgba(255,255,255,0.1);">
-                <a href="/about" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">About</a>
-                <a href="/contact" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Contact</a>
-                <a href="/privacy" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
-                <a href="/terms" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Terms</a>
-                <a href="/affiliate" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
+                <a href="/about" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">About</a>
+                <a href="/contact" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Contact</a>
+                <a href="/privacy" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
+                <a href="/terms" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Terms</a>
+                <a href="/affiliate" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
             </div>
             <div class="mt-4 text-center text-xs" style="color: #64748B;">
                 &copy; 2025 ZanziBiz. All rights reserved.
@@ -659,21 +660,21 @@
         body {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background-color: #FFFFFF;
-            color: #1D2427;
+            color: #1D2A2E;
         }
         h1, h2, h3, h4 {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            color: #1D2427;
+            color: #1D2A2E;
             letter-spacing: -0.02em;
         }
         /* Prose content styles */
-        .prose { color: #1D2427; }
-        .prose p { margin-bottom: 1.5em; line-height: 1.8; color: #1D2427; }
+        .prose { color: #1D2A2E; }
+        .prose p { margin-bottom: 1.5em; line-height: 1.8; color: #1D2A2E; }
         .prose h2 {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             font-size: 1.8rem;
             font-weight: 700;
-            color: #1D2427;
+            color: #1D2A2E;
             margin-top: 2.5em;
             margin-bottom: 0.75em;
             letter-spacing: -0.02em;
@@ -682,16 +683,16 @@
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             font-size: 1.35rem;
             font-weight: 600;
-            color: #1D2427;
+            color: #1D2A2E;
             margin-top: 2em;
             margin-bottom: 0.5em;
         }
-        .prose a { color: #0A6A94; text-decoration: underline; }
-        .prose a:hover { color: #08577A; }
+        .prose a { color: #0E6E6E; text-decoration: underline; }
+        .prose a:hover { color: #0A5656; }
         .prose ul, .prose ol { margin-left: 1.5em; margin-bottom: 1.5em; }
         .prose li { margin-bottom: 0.5em; line-height: 1.7; }
         .prose blockquote {
-            border-left: 3px solid #0A6A94;
+            border-left: 3px solid #0E6E6E;
             padding-left: 1.5em;
             color: #6B7A8D;
             font-style: italic;
@@ -699,7 +700,7 @@
         }
         .prose strong {
             font-weight: 600;
-            color: #1D2427;
+            color: #1D2A2E;
         }
         /* Content images */
         .prose img {

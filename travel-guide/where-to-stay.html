@@ -18,6 +18,7 @@
     <meta name="twitter:description" content="Compare Stone Town, Nungwi, Paje, Kendwa and more to find the perfect base for your Zanzibar trip.">
     <meta name="twitter:image" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
 
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
 
@@ -29,7 +30,7 @@
         "description": "Compare every major area in Zanzibar to find the right base for your trip.",
         "dateModified": "2026-11-28",
         "author": { "@type": "Organization", "@id": "https://zanzibiz.com/#organization", "name": "ZanziBiz", "url": "https://zanzibiz.com" },
-        "publisher": { "@type": "Organization", "@id": "https://zanzibiz.com/#organization", "name": "ZanziBiz", "logo": { "@type": "ImageObject", "url": "https://zanzibiz.com/Zanzibiz.com-logo.png" } },
+        "publisher": { "@type": "Organization", "@id": "https://zanzibiz.com/#organization", "name": "ZanziBiz", "logo": { "@type": "ImageObject", "url": "https://zanzibiz.com/brand/icon-512.png" } },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://zanzibiz.com/travel-guide/where-to-stay" },
         "breadcrumb": {
             "@type": "BreadcrumbList",
@@ -47,17 +48,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
     <style>
-        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #FFFFFF; color: #1D2427; }
-        h1,h2,h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1D2427; letter-spacing: -0.02em; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #FFFFFF; color: #1D2A2E; }
+        h1,h2,h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1D2A2E; letter-spacing: -0.02em; }
         .prose p { margin-bottom: 1.25rem; line-height: 1.8; color: #3A5060; }
         .prose h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.75rem; }
         .prose ul { margin-left: 1.5rem; margin-bottom: 1.25rem; list-style: disc; }
         .prose li { margin-bottom: 0.4rem; line-height: 1.7; color: #3A5060; }
-        .area-card { background:#FFFFFF; border:1px solid #EBEBEB; border-radius:14px; padding:1.25rem 1.5rem; margin-bottom:1rem; border-left:4px solid #0A6A94; }
-        .area-card h3 { font-size:1.1rem; font-weight:700; margin:0 0 0.4rem 0; color:#1D2427; font-family:'Plus Jakarta Sans', system-ui, sans-serif; }
-        .affiliate-cta { background: linear-gradient(135deg, #111618, #1D2427); border-radius: 14px; padding: 1.5rem; color: white; margin: 2rem 0; }
+        .area-card { background:#FFFFFF; border:1px solid #EBEBEB; border-radius:14px; padding:1.25rem 1.5rem; margin-bottom:1rem; border-left:4px solid #0E6E6E; }
+        .area-card h3 { font-size:1.1rem; font-weight:700; margin:0 0 0.4rem 0; color:#1D2A2E; font-family:'Plus Jakarta Sans', system-ui, sans-serif; }
+        .affiliate-cta { background: linear-gradient(135deg, #111618, #1D2A2E); border-radius: 14px; padding: 1.5rem; color: white; margin: 2rem 0; }
         .disclosure { font-size: 0.72rem; color: #94A3B8; margin-top: 0.5rem; }
-        .section-label { font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#0A6A94; display:block; margin-bottom:6px; }
+        .section-label { font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#0E6E6E; display:block; margin-bottom:6px; }
         .tag { display:inline-block; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600; margin-right:4px; }
     </style>
     <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
@@ -73,32 +74,32 @@
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <a href="/"><img width="320" height="320" src="/untitled_design.png" alt="ZanziBiz" class="h-11 sm:h-12 w-auto"></a>
+                <a href="/"><span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span></a>
                 <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                    <a href="/" class="text-gray-600 hover:text-[#0A6A94] transition-colors">Home</a>
-                    <a href="/travel-guide" class="text-[#0A6A94] font-semibold transition-colors">Travel Guide</a>
-                    <a href="/directory" class="text-gray-600 hover:text-[#0A6A94] transition-colors">Business Directory</a>
+                    <a href="/" class="text-gray-600 hover:text-[#0E6E6E] transition-colors">Home</a>
+                    <a href="/travel-guide" class="text-[#0E6E6E] font-semibold transition-colors">Travel Guide</a>
+                    <a href="/directory" class="text-gray-600 hover:text-[#0E6E6E] transition-colors">Business Directory</a>
                 </div>
-                <a href="/auth/signup.html" class="bg-[#FFC72C] text-[#1D2427] font-semibold px-4 py-2 rounded-full hover:bg-[#F2B705] transition-colors font-medium text-sm">List Your Business</a>
+                <a href="/auth/signup.html" class="bg-[#F2694B] text-[#1D2A2E] font-semibold px-4 py-2 rounded-full hover:bg-[#E0553A] transition-colors font-medium text-sm">List Your Business</a>
             </div>
         </div>
     </nav>
 
-    <div style="background: linear-gradient(135deg, #111618 0%, #1D2427 100%); padding: 56px 16px 48px;">
+    <div style="background: linear-gradient(135deg, #111618 0%, #1D2A2E 100%); padding: 56px 16px 48px;">
         <div class="max-w-4xl mx-auto">
             <nav class="text-xs mb-4" style="color:rgba(255,255,255,0.5);">
                 <a href="/travel-guide" style="color:rgba(255,255,255,0.6);">Zanzibar Travel Guide</a> &rsaquo; Where to Stay
             </nav>
-            <span class="section-label" style="color:#0A6A94;">Accommodation Guide</span>
+            <span class="section-label" style="color:#0E6E6E;">Accommodation Guide</span>
             <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="color:white;">Where to Stay in Zanzibar</h1>
             <p class="text-lg" style="color:rgba(255,255,255,0.8);">Best areas for every type of traveler — from Stone Town culture to Nungwi beach life, Paje kitesurf camps and quiet Matemwe resorts.</p>
-            <p class="text-sm mt-4" style="color:rgba(255,255,255,0.7);">By <a href="/about" style="color:#FFC72C;">ZanziBiz</a> &middot; Updated <time datetime="2026-11-28">28 November 2026</time> &middot; Prices are approximate; check before you book.</p>
+            <p class="text-sm mt-4" style="color:rgba(255,255,255,0.7);">By <a href="/about" style="color:#F2694B;">ZanziBiz</a> &middot; Updated <time datetime="2026-11-28">28 November 2026</time> &middot; Prices are approximate; check before you book.</p>
         </div>
     </div>
 
     <main class="max-w-4xl mx-auto px-4 py-12">
 
-        <section class="prose" aria-labelledby="in-short" style="background:#FFF8E1;border-left:4px solid #FFC72C;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:2rem;">
+        <section class="prose" aria-labelledby="in-short" style="background:#FFF8E1;border-left:4px solid #F2694B;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:2rem;">
             <h2 id="in-short" style="margin-top:0;font-size:1.15rem;">In short</h2>
             <ul style="margin-bottom:0;">
                 <li>First visit: split your stay. Spend 1&ndash;2 nights in <strong>Stone Town</strong> for culture, then go to <strong>Nungwi</strong> or <strong>Kendwa</strong> in the north, where you can swim at any tide.</li>
@@ -116,7 +117,7 @@
             <div style="background:rgba(255,255,255,0.08);border:1px dashed rgba(255,255,255,0.2);border-radius:10px;padding:2rem;text-align:center;">
                 <p class="text-sm" style="color:rgba(255,255,255,0.5);">[Booking.com Hotel Search Widget — to be added here]</p>
             </div>
-            <p class="disclosure">ZanziBiz may earn a commission when you book through selected travel links, at no extra cost to you. <a href="/affiliate" style="color:#0A6A94;">Affiliate disclosure</a></p>
+            <p class="disclosure">ZanziBiz may earn a commission when you book through selected travel links, at no extra cost to you. <a href="/affiliate" style="color:#0E6E6E;">Affiliate disclosure</a></p>
         </div>
 
         <div class="prose">
@@ -130,9 +131,9 @@
             <div class="area-card">
                 <h3>Stone Town</h3>
                 <div class="mb-2">
-                    <span class="tag" style="background:#F7F7F7;color:#1D2427;">History &amp; Culture</span>
+                    <span class="tag" style="background:#F7F7F7;color:#1D2A2E;">History &amp; Culture</span>
                     <span class="tag" style="background:#E8F5E9;color:#2E7D32;">Food &amp; Nightlife</span>
-                    <span class="tag" style="background:#FFF3E0;color:#0A6A94;">Mid-range</span>
+                    <span class="tag" style="background:#FFF3E0;color:#0E6E6E;">Mid-range</span>
                 </div>
                 <p class="text-sm" style="color:#3A5060;">UNESCO World Heritage Site. Narrow alleys, carved wooden doors, night markets, rooftop bars, and the best food scene on the island. No beach — but perfect for culture lovers or as a first or last night base. 15–20 minutes from the airport.</p>
             </div>
@@ -141,7 +142,7 @@
                 <div class="mb-2">
                     <span class="tag" style="background:#E3F2FD;color:#1565C0;">Beach</span>
                     <span class="tag" style="background:#E8F5E9;color:#2E7D32;">Swimming year-round</span>
-                    <span class="tag" style="background:#FFF3E0;color:#0A6A94;">All budgets</span>
+                    <span class="tag" style="background:#FFF3E0;color:#0E6E6E;">All budgets</span>
                 </div>
                 <p class="text-sm" style="color:#3A5060;">White sand, calm water swimmable at all tides, lively beach bars, dhow sunset trips. Nungwi is the most popular beach area. Good range of guesthouses, mid-range hotels and a few luxury resorts. Lively atmosphere — not the best choice if you want quiet.</p>
             </div>
@@ -150,7 +151,7 @@
                 <div class="mb-2">
                     <span class="tag" style="background:#E3F2FD;color:#1565C0;">Beach</span>
                     <span class="tag" style="background:#EDE7F6;color:#512DA8;">Full Moon Parties</span>
-                    <span class="tag" style="background:#FFF3E0;color:#0A6A94;">Mid–Luxury</span>
+                    <span class="tag" style="background:#FFF3E0;color:#0E6E6E;">Mid–Luxury</span>
                 </div>
                 <p class="text-sm" style="color:#3A5060;">Quieter than Nungwi, slightly less development, also swimmable year-round. Famous for its monthly full moon beach party. Good mix of mid-range and boutique resorts.</p>
             </div>
@@ -167,7 +168,7 @@
                 <h3>Jambiani (South-East)</h3>
                 <div class="mb-2">
                     <span class="tag" style="background:#E8F5E9;color:#2E7D32;">Quiet &amp; Local</span>
-                    <span class="tag" style="background:#FFF3E0;color:#0A6A94;">Budget–Mid</span>
+                    <span class="tag" style="background:#FFF3E0;color:#0E6E6E;">Budget–Mid</span>
                 </div>
                 <p class="text-sm" style="color:#3A5060;">Authentic fishing village feel. Long, wide beach with seaweed farms visible at low tide. More local, less tourist development than Nungwi. Good for travelers wanting a relaxed, genuine experience.</p>
             </div>
@@ -175,7 +176,7 @@
                 <h3>Matemwe &amp; Kiwengwa (North-East)</h3>
                 <div class="mb-2">
                     <span class="tag" style="background:#E3F2FD;color:#1565C0;">Snorkelling &amp; Diving</span>
-                    <span class="tag" style="background:#FFF3E0;color:#0A6A94;">Luxury Resorts</span>
+                    <span class="tag" style="background:#FFF3E0;color:#0E6E6E;">Luxury Resorts</span>
                     <span class="tag" style="background:#E8F5E9;color:#2E7D32;">Quiet</span>
                 </div>
                 <p class="text-sm" style="color:#3A5060;">Beautiful sunrise beaches, access to Mnemba Atoll (exceptional diving and snorkelling). Quieter and more spread out. Home to several of the island's top luxury and boutique resorts. Best for couples and honeymoons.</p>
@@ -203,8 +204,8 @@
         </div>
 
         <div class="mt-10 pt-8 border-t" style="border-color:#EBEBEB; display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="/travel-guide/hotels" class="inline-block text-[#1D2427] px-5 py-2.5 rounded-lg font-semibold text-sm transition-all" style="background:#FFC72C;" onmouseover="this.style.background='#08577A'" onmouseout="this.style.background='#0A6A94'">Browse Hotels by Area &rarr;</a>
-            <a href="/travel-guide" class="inline-flex items-center text-sm font-semibold transition-colors" style="color:#1D2427;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#1D2427'">
+            <a href="/travel-guide/hotels" class="inline-block text-[#1D2A2E] px-5 py-2.5 rounded-lg font-semibold text-sm transition-all" style="background:#F2694B;" onmouseover="this.style.background='#0A5656'" onmouseout="this.style.background='#0E6E6E'">Browse Hotels by Area &rarr;</a>
+            <a href="/travel-guide" class="inline-flex items-center text-sm font-semibold transition-colors" style="color:#1D2A2E;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#1D2A2E'">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 Back to Zanzibar Travel Guide
             </a>
@@ -215,38 +216,38 @@
     <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
         <div style="max-width:80rem;margin:0 auto;padding:28px 16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
             <div>
-                <p style="font-weight:700;color:#1D2427;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
+                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/directory/accommodation" style="color:#0A6A94">Accommodation</a></li>
-                    <li><a href="/directory/activities" style="color:#0A6A94">Tours &amp; activities</a></li>
-                    <li><a href="/directory/automotive" style="color:#0A6A94">Car hire &amp; transport</a></li>
-                    <li><a href="/directory/business" style="color:#0A6A94">Local services</a></li>
-                    <li><a href="/directory/events" style="color:#0A6A94">Events</a></li>
-                    <li><a href="/directory/jobs" style="color:#0A6A94">Jobs</a></li>
+                    <li><a href="/directory/accommodation" style="color:#0E6E6E">Accommodation</a></li>
+                    <li><a href="/directory/activities" style="color:#0E6E6E">Tours &amp; activities</a></li>
+                    <li><a href="/directory/automotive" style="color:#0E6E6E">Car hire &amp; transport</a></li>
+                    <li><a href="/directory/business" style="color:#0E6E6E">Local services</a></li>
+                    <li><a href="/directory/events" style="color:#0E6E6E">Events</a></li>
+                    <li><a href="/directory/jobs" style="color:#0E6E6E">Jobs</a></li>
                 </ul>
             </div>
             <div>
-                <p style="font-weight:700;color:#1D2427;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
+                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0A6A94">Flights to Zanzibar</a></li>
-                    <li><a href="/travel-guide/where-to-stay" style="color:#0A6A94">Where to stay</a></li>
-                    <li><a href="/travel-guide/hotels" style="color:#0A6A94">Hotels &amp; resorts</a></li>
-                    <li><a href="/travel-guide/tours" style="color:#0A6A94">Tours &amp; day trips</a></li>
-                    <li><a href="/travel-guide/airport-transfers" style="color:#0A6A94">Airport transfers</a></li>
-                    <li><a href="/travel-guide" style="color:#0A6A94">All guides</a></li>
+                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0E6E6E">Flights to Zanzibar</a></li>
+                    <li><a href="/travel-guide/where-to-stay" style="color:#0E6E6E">Where to stay</a></li>
+                    <li><a href="/travel-guide/hotels" style="color:#0E6E6E">Hotels &amp; resorts</a></li>
+                    <li><a href="/travel-guide/tours" style="color:#0E6E6E">Tours &amp; day trips</a></li>
+                    <li><a href="/travel-guide/airport-transfers" style="color:#0E6E6E">Airport transfers</a></li>
+                    <li><a href="/travel-guide" style="color:#0E6E6E">All guides</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-        <footer style="background-color: #111618; border-top: 4px solid #0A6A94; color: #CBD5E1; padding: 48px 16px 32px;">
+        <footer style="background-color: #0B3C49; border-top: 4px solid #F2694B; color: #CBD5E1; padding: 48px 16px 32px;">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-wrap justify-center gap-5 text-xs mb-4">
-                <a href="/about" style="color:#64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">About</a>
-                <a href="/contact" style="color:#64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Contact</a>
-                <a href="/privacy" style="color:#64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
-                <a href="/terms" style="color:#64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Terms</a>
-                <a href="/affiliate" style="color:#64748B;" onmouseover="this.style.color='#0A6A94'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
+                <a href="/about" style="color:#64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">About</a>
+                <a href="/contact" style="color:#64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Contact</a>
+                <a href="/privacy" style="color:#64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
+                <a href="/terms" style="color:#64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Terms</a>
+                <a href="/affiliate" style="color:#64748B;" onmouseover="this.style.color='#0E6E6E'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
             </div>
             <p class="text-center text-xs" style="color:#64748B;">&copy; 2025 ZanziBiz. All rights reserved.</p>
         </div>

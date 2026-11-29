@@ -14,14 +14,14 @@
    ======================================== */
 :root {
   /* Primary — Deep Ocean Navy */
-  --color-primary: #1D2427;
+  --color-primary: #1D2A2E;
   --color-primary-dark: #111618;
   --color-primary-light: #2E3A3F;
 
   /* Accent — Spice Gold */
-  --color-accent: #0A6A94;
-  --color-accent-hover: #08577A;
-  --color-accent-light: #FFE08A;
+  --color-accent: #0E6E6E;
+  --color-accent-hover: #0A5656;
+  --color-accent-light: #D8F1EE;
 
   /* Coral — Warm sunset highlight */
   --color-coral: #D93025;
@@ -32,7 +32,7 @@
   --color-card: #FFFFFF;
 
   /* Text */
-  --color-text: #1D2427;
+  --color-text: #1D2A2E;
   --color-text-muted: #6B7A8D;
   --color-text-light: #9AABB8;
 
@@ -51,14 +51,14 @@
 
   /* Semantic Colors */
   --color-success: #1A7F45;
-  --color-warning: #0A6A94;
+  --color-warning: #0E6E6E;
   --color-error: #D93025;
-  --color-info: #1D2427;
+  --color-info: #1D2A2E;
 
   /* Legacy surface colors */
   --color-surface-hover: #F7F7F7;
   --color-background: #FFFFFF;
-  --color-text-primary: #1D2427;
+  --color-text-primary: #1D2A2E;
   --color-text-secondary: #6B7A8D;
   --color-text-tertiary: #9AABB8;
   --color-text-inverse: #FFFFFF;
@@ -70,7 +70,7 @@
   --color-neutral-500: #6B7A8D;
   --color-neutral-600: #4A5968;
   --color-neutral-700: #2A3848;
-  --color-neutral-800: #1D2427;
+  --color-neutral-800: #1D2A2E;
   --color-neutral-900: #111618;
 
   /* Typography */
@@ -163,14 +163,14 @@ body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.7;
-  color: #1D2427;
+  color: #1D2A2E;
   background-color: #FFFFFF;
   min-height: 100vh;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  color: #1D2427;
+  color: #1D2A2E;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -210,7 +210,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #0A6A94;
+  color: #0E6E6E;
   display: block;
   margin-bottom: 8px;
 }
@@ -249,14 +249,14 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 /* Primary */
 .btn-primary {
-  background-color: #FFC72C;
-  color: #1D2427;
+  background-color: #F2694B;
+  color: #1D2A2E;
   box-shadow: 0 4px 14px rgba(200, 137, 42, 0.3);
   border: none;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #F2B705;
+  background-color: #E0553A;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(200, 137, 42, 0.4);
 }
@@ -264,21 +264,21 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 /* Secondary / Outline */
 .btn-secondary, .btn-outline {
   background-color: transparent;
-  color: #1D2427;
-  border: 2px solid #1D2427;
+  color: #1D2A2E;
+  border: 2px solid #1D2A2E;
   border-radius: 10px;
 }
 
 .btn-secondary:hover:not(:disabled),
 .btn-outline:hover:not(:disabled) {
-  background-color: #1D2427;
+  background-color: #1D2A2E;
   color: #FFFFFF;
 }
 
 /* Ghost */
 .btn-ghost {
   background-color: transparent;
-  color: #0A6A94;
+  color: #0E6E6E;
   border: none;
 }
 
@@ -288,13 +288,13 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 /* Accent */
 .btn-accent {
-  background-color: #FFC72C;
-  color: #1D2427;
+  background-color: #F2694B;
+  color: #1D2A2E;
   box-shadow: 0 4px 14px rgba(200, 137, 42, 0.3);
 }
 
 .btn-accent:hover:not(:disabled) {
-  background-color: #F2B705;
+  background-color: #E0553A;
   transform: translateY(-2px);
 }
 
@@ -339,7 +339,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 .card:hover {
   box-shadow: 0 12px 40px rgba(27, 58, 75, 0.12);
   transform: translateY(-4px);
-  border-color: #0A6A94;
+  border-color: #0E6E6E;
 }
 
 .card-interactive {
@@ -362,7 +362,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 .input-label {
   font-size: 14px;
   font-weight: 600;
-  color: #1D2427;
+  color: #1D2A2E;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
@@ -371,7 +371,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   padding: 12px 16px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 15px;
-  color: #1D2427;
+  color: #1D2A2E;
   background-color: #FFFFFF;
   border: 1.5px solid #EBEBEB;
   border-radius: 10px;
@@ -381,7 +381,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 .input:focus {
   outline: none;
-  border-color: #0A6A94;
+  border-color: #0E6E6E;
   background-color: #FFFFFF;
   box-shadow: 0 0 0 3px rgba(200, 137, 42, 0.1);
 }
@@ -408,12 +408,12 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 .badge-primary {
   background-color: rgba(27, 58, 75, 0.08);
-  color: #1D2427;
+  color: #1D2A2E;
 }
 
 .badge-accent {
   background-color: rgba(200, 137, 42, 0.12);
-  color: #08577A;
+  color: #0A5656;
 }
 
 .badge-success {
@@ -423,7 +423,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 .badge-warning {
   background-color: rgba(200, 137, 42, 0.12);
-  color: #08577A;
+  color: #0A5656;
 }
 
 .badge-coral {
@@ -516,8 +516,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   position: absolute;
   top: -100px;
   left: 0;
-  background-color: #FFC72C;
-  color: #1D2427;
+  background-color: #F2694B;
+  color: #1D2A2E;
   padding: 16px;
   text-decoration: none;
   z-index: 9999;

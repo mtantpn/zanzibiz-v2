@@ -85,11 +85,11 @@ function card(l: any) {
             <a href="/business/${esc(encodeURIComponent(l.slug || l.id))}" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
                 ${
                   img
-                    ? `<div class="relative"><img src="${esc(img)}" alt="${esc(l.title)}" width="600" height="352" loading="lazy" decoding="async" class="w-full h-44 object-cover">${count > 1 ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-[#1D2427]/80 text-white text-xs font-semibold">${count} photos</span>` : ""}</div>`
-                    : `<div class="h-44 bg-[#FFF4D1] flex items-center justify-center"><span class="text-4xl font-extrabold text-[#1D2427]/70" aria-hidden="true">${esc(initials)}</span></div>`
+                    ? `<div class="relative"><img src="${esc(img)}" alt="${esc(l.title)}" width="600" height="352" loading="lazy" decoding="async" class="w-full h-44 object-cover">${count > 1 ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-[#0B3C49]/80 text-white text-xs font-semibold">${count} photos</span>` : ""}</div>`
+                    : `<div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><span class="text-4xl font-extrabold text-[#1D2A2E]/70" aria-hidden="true">${esc(initials)}</span></div>`
                 }
                 <div class="p-5">
-                    <h3 class="font-heading font-bold text-[#1D2427] text-base line-clamp-1">${esc(l.title)}</h3>
+                    <h3 class="font-heading font-bold text-[#1D2A2E] text-base line-clamp-1">${esc(l.title)}</h3>
                     ${areaLabel(l.location) ? `<p class="text-xs text-gray-400 mt-1">${esc(areaLabel(l.location))}</p>` : ""}
                     ${l.description ? `<p class="text-sm text-gray-500 mt-2 line-clamp-2">${esc(plain(l.description, 140))}</p>` : ""}
                     ${l.business_profiles?.verified ? `<p class="text-xs text-green-700 mt-3">Verified</p>` : ""}
@@ -178,9 +178,9 @@ export default async (req: Request, context: Context) => {
     ? rows.map(card).join("")
     : `
             <div class="col-span-full text-center py-16">
-                <h2 class="font-heading text-xl font-bold text-[#1D2427] mb-2">No listings yet</h2>
+                <h2 class="font-heading text-xl font-bold text-[#1D2A2E] mb-2">No listings yet</h2>
                 <p class="text-gray-500 text-sm mb-5">Be the first to list your business in this category.</p>
-                <a href="/auth/signup.html" class="inline-block bg-[#FFC72C] text-[#1D2427] px-5 py-2.5 rounded-xl font-semibold text-sm">List your business</a>
+                <a href="/auth/signup.html" class="inline-block bg-[#F2694B] text-[#1D2A2E] px-5 py-2.5 rounded-xl font-semibold text-sm">List your business</a>
             </div>`;
 
   let html = rewriteHead(page, {

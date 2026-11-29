@@ -5,51 +5,48 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FDFEFE",
-  "theme_color": "#22C55E",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0E6E6E",
   "orientation": "portrait-primary",
-  "categories": ["business", "travel", "local"],
+  "categories": [
+    "business",
+    "travel",
+    "local"
+  ],
   "icons": [
     {
-      "src": "/Zanzibiz.com-logo.png",
+      "src": "/brand/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Zanzibiz.com-logo.png",
+      "src": "/brand/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Zanzibiz.com-logo.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/Zanzibiz.com-logo.png",
+      "src": "/brand/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/Zanzibiz.com-logo.png",
+      "src": "/apple-touch-icon.png",
       "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ],
   "screenshots": [
     {
-      "src": "/Zanzibiz.com-logo.png",
+      "src": "/brand/icon-192.png",
       "sizes": "540x720",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
-      "src": "/Zanzibiz.com-logo.png",
+      "src": "/brand/icon-192.png",
       "sizes": "1024x768",
       "type": "image/png",
       "form_factor": "wide"
@@ -63,7 +60,7 @@
       "url": "/#listings",
       "icons": [
         {
-          "src": "/Zanzibiz.com-logo.png",
+          "src": "/brand/icon-192.png",
           "sizes": "96x96"
         }
       ]
@@ -75,7 +72,7 @@
       "url": "/#categories",
       "icons": [
         {
-          "src": "/Zanzibiz.com-logo.png",
+          "src": "/brand/icon-192.png",
           "sizes": "96x96"
         }
       ]
@@ -87,7 +84,7 @@
       "url": "/auth/signup.html",
       "icons": [
         {
-          "src": "/Zanzibiz.com-logo.png",
+          "src": "/brand/icon-192.png",
           "sizes": "96x96"
         }
       ]

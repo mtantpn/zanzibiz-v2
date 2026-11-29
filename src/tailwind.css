@@ -5,8 +5,22 @@
 /* ZanziBiz V2 base: white canvas, ink text, Plus Jakarta Sans 800 headings. */
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { background-color: #FFFFFF; color: #1D2427; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  body { background-color: #FAF7F2; color: #1D2A2E; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
   h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
   a { text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid #0A6A94; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #0E6E6E; outline-offset: 2px; }
+}
+
+/* Sail Pin logo (inline SVG mark + live-text wordmark) */
+@layer components {
+  .zb-logo { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; line-height: 1; }
+  .zb-logo svg { height: 2rem; width: auto; flex-shrink: 0; }
+  .zb-logo .zb-word { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 1.6rem; color: #0B3C49; }
+  .zb-logo .zb-word span { color: #0E6E6E; }
+  .zb-logo--light .zb-word { color: #FFFFFF; }
+  .zb-logo--light .zb-word span { color: #7FD3C8; }
+  .zb-logo--light .zb-pin { fill: #FFFFFF; }
+  .zb-logo--light .zb-sail { fill: #0B3C49; }
+  .zb-logo--lg svg { height: 2.6rem; }
+  .zb-logo--lg .zb-word { font-size: 2rem; }
 }

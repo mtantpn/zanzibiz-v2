@@ -7,9 +7,10 @@
     <title>Liked Listings - ZanziBiz</title>
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#22C55E">
+    <meta name="theme-color" content="#0E6E6E">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="apple-touch-icon" href="/Zanzibiz.com-logo.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
 
@@ -19,11 +20,11 @@
         body {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background-color: #FFFFFF;
-            color: #1D2427;
+            color: #1D2A2E;
         }
         h1,h2,h3,h4 {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            color: #1D2427;
+            color: #1D2A2E;
             letter-spacing: -0.02em;
         }
         .font-display {
@@ -40,7 +41,7 @@
         #__auth_overlay .auth-spinner {
             width: 44px; height: 44px;
             border: 3px solid #e5e0d8;
-            border-top-color: #0A6A94;
+            border-top-color: #0E6E6E;
             border-radius: 50%;
             animation: auth-spin 0.75s linear infinite;
         }
@@ -61,12 +62,12 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 sm:h-24">
                 <a href="../index.html" class="flex items-center space-x-2">
-                    <img src="/untitled_design.png" alt="ZanziBiz - Zanzibar Business Directory and Travel Guide" class="h-11 sm:h-12 w-auto">
+                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                 </a>
                 <div class="flex items-center space-x-4">
                     <div id="userMenu" class="relative">
-                        <button id="userMenuButton" class="flex items-center space-x-2 text-gray-600 hover:text-[#0A6A94] transition-colors">
-                            <div class="w-8 h-8 bg-[#0A6A94] rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                        <button id="userMenuButton" class="flex items-center space-x-2 text-gray-600 hover:text-[#0E6E6E] transition-colors">
+                            <div class="w-8 h-8 bg-[#0E6E6E] rounded-full flex items-center justify-center text-white font-semibold text-sm">
                                 <span id="userMenuInitial">U</span>
                             </div>
                             <span id="userMenuName" class="font-medium hidden md:block">User</span>
@@ -118,10 +119,10 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
             <div>
-                <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#1D2427]">Liked Listings</h1>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#1D2A2E]">Liked Listings</h1>
                 <p class="text-gray-600 mt-2">Your favorite businesses and places</p>
             </div>
-            <div class="flex items-center space-x-2 text-[#0A6A94]">
+            <div class="flex items-center space-x-2 text-[#0E6E6E]">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
                 </svg>
@@ -135,13 +136,13 @@
             </svg>
             <h3 class="text-xl font-semibold text-gray-600 mb-2">No Liked Listings Yet</h3>
             <p class="text-gray-500 mb-6">Start exploring and save your favorite businesses</p>
-            <a href="../index.html#listings" style="background:#FFC72C;color:#1D2427;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;" class="inline-block px-6 py-3 hover:opacity-90 transition-opacity">
+            <a href="../index.html#listings" style="background:#F2694B;color:#1D2A2E;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;" class="inline-block px-6 py-3 hover:opacity-90 transition-opacity">
                 Browse Listings
             </a>
         </div>
 
         <div id="loadingState" class="text-center py-16">
-            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#0A6A94]"></div>
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#0E6E6E]"></div>
             <p class="text-gray-600 mt-4">Loading your liked listings...</p>
         </div>
 
@@ -226,20 +227,20 @@
                                     </div>`
                                 }
                                 <button onclick="unlikeListing('${listing.id}')" class="absolute top-3 right-3 bg-white rounded-full p-2 hover:bg-gray-100 transition-colors">
-                                    <svg class="w-5 h-5 text-[#0A6A94] fill-current" viewBox="0 0 20 20">
+                                    <svg class="w-5 h-5 text-[#0E6E6E] fill-current" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
                                     </svg>
                                 </button>
                             </div>
                             <div class="p-6">
-                                <h3 class="font-semibold text-lg text-[#1D2427] mb-2">${listing.title}</h3>
+                                <h3 class="font-semibold text-lg text-[#1D2A2E] mb-2">${listing.title}</h3>
                                 <p class="text-gray-600 text-sm mb-3 line-clamp-2">${listing.description || 'No description available'}</p>
                                 <div class="flex items-center justify-between text-sm">
                                     <span class="text-gray-500 capitalize">${listing.category}</span>
                                     <span class="text-gray-500">${listing.location || 'Zanzibar'}</span>
                                 </div>
                                 <div class="mt-4 pt-4 border-t border-gray-100">
-                                    <a href="../index.html#listing-${listing.slug}" class="text-[#0A6A94] hover:opacity-80 font-medium">View Details →</a>
+                                    <a href="../index.html#listing-${listing.slug}" class="text-[#0E6E6E] hover:opacity-80 font-medium">View Details →</a>
                                 </div>
                             </div>
                         </div>
