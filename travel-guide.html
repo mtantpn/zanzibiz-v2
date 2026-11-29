@@ -726,6 +726,36 @@
       document.head.appendChild(script);
   })();
 </script>
+    <style>
+        /* Field guide personality (flag blue, map contour lines) */
+        h1,h2,h3,h4,.hero-h1,.stage-title,.aff-card-title{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif!important;letter-spacing:-.035em}
+        .hero-wrap{min-height:0;display:grid;grid-template-columns:1fr;background-color:#0A66B2;border-bottom:5px solid #FCD116;
+          background-image:repeating-radial-gradient(circle at 8% 110%,rgba(255,255,255,.10) 0 1px,transparent 1.5px 26px)}
+        @media(min-width:1024px){.hero-wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:640px}}
+        .hero-bg{position:relative;inset:auto;min-height:240px;grid-row:2;transform:none;animation:none}
+        @media(min-width:1024px){.hero-bg{grid-row:1;grid-column:2;min-height:100%}}
+        .hero-overlay{display:none}
+        .hero-content{grid-row:1;grid-column:1;text-align:left;margin:0;max-width:none;padding:64px 20px 48px;align-self:center}
+        @media(min-width:1024px){.hero-content{padding:96px 56px 96px max(24px,calc((100vw - 1240px)/2 + 24px))}}
+        .hero-eyebrow{border:0;border-radius:0;padding:0;color:#FCD116;letter-spacing:.16em;background:none}
+        .hero-h1{font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:-.05em;margin:14px 0 22px}
+        .hero-sub{margin-left:0!important;color:rgba(255,255,255,.9)!important;max-width:46ch}
+        .hero-btns{justify-content:flex-start}
+        .btn-primary{background:#FCD116!important;color:#15191C!important;border-radius:6px}
+        .btn-primary:hover{background:#E8BE00!important}
+        .btn-ghost{border-radius:6px;border:1.5px solid rgba(255,255,255,.7)!important;background:transparent!important}
+        .facts-bar{background:#15191C}
+        .fact-dot{background:#FCD116;border-radius:1px}
+        .section-eyebrow{color:#0A66B2}
+        .stage-badge{border-radius:8px!important;font-family:'Bricolage Grotesque',sans-serif}
+        .badge-1{background:#15191C!important}.badge-2{background:#0A66B2!important}.badge-3{background:#12803E!important}
+        .aff-card{border-radius:10px!important;box-shadow:none!important;border:1px solid #E6E0D3!important}
+        .aff-card:hover{border-color:#15191C!important;transform:none!important}
+        .btn-aff{border-radius:6px!important}
+        .btn-aff-navy{background:#15191C!important}
+        .kiwi-widget-panel{border-radius:10px!important}
+        @media(max-width:480px){nav a[href="/auth/login.html"]{display:none!important}}
+    </style>
 </head>
 <body>
 
@@ -764,7 +794,7 @@
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
-            <span class="hero-eyebrow">Zanzibar Travel Planning Hub</span>
+            <span class="hero-eyebrow">Field guide &middot; Unguja &amp; Pemba</span>
             <h1 class="hero-h1">Zanzibar<br>Travel Guide</h1>
             <p class="hero-sub">Plan your Zanzibar trip in the order that actually makes sense — flights first, then mobile data and insurance, then transfers, tours and island experiences.</p>
             <div class="hero-btns">

@@ -62,3 +62,69 @@
   .zb-btn-call{width:44px;height:44px;flex-shrink:0;border:1.5px solid #CFCAC0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#15191C}
   .zb-btn-call:hover{border-color:#15191C}
 }
+
+/* ───────────────────────────────────────────────────────────
+   Page personalities. One brand (flag stripe, Bricolage headings,
+   hairlines, square buttons), a different lead colour and header
+   per part of the site:
+   - Home: paper + yellow highlight (index.html)
+   - Directory "index": paper, black rule, yellow highlight
+   - Travel guide "field guide": flag blue with map contour lines
+   - WebStart "studio": black with a grid, green lead (webstart.html)
+   - About/legal "notebook": paper, green rule, narrow column
+   - Sign in "split": black flag panel + form
+   ─────────────────────────────────────────────────────────── */
+@layer components {
+  .zb-head { position: relative; overflow: hidden; }
+  .zb-head > * { position: relative; z-index: 1; }
+
+  /* Notebook */
+  .zb-head--note { background: #FBF8F1; padding: 72px 16px 40px; border-bottom: 1px solid #E6E0D3; }
+  @media (min-width: 768px) { .zb-head--note { padding: 96px 16px 48px; } }
+  .zb-head--note .text-center { text-align: left; }
+  .zb-head--note p:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 12px !important; letter-spacing: .14em; color: #12803E !important; }
+  .zb-head--note p:first-child::before { content: ""; width: 22px; height: 4px; background: #12803E; }
+  .zb-head--note h1 { color: #15191C !important; font-size: clamp(40px, 6vw, 68px) !important; line-height: 1 !important; letter-spacing: -.045em; }
+  .zb-head--note h1::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 22px; background: var(--zb-flag); }
+  .zb-head--note p:not(:first-child) { color: #5B6368 !important; }
+  .zb-note-main h2 { font-size: 26px; letter-spacing: -.03em; padding-top: 18px; border-top: 1px solid #E6E0D3; }
+
+  /* Field guide */
+  .zb-head--guide { background-color: #0A66B2; color: #fff; padding: 64px 16px 56px; border-bottom: 5px solid #FCD116;
+    background-image: repeating-radial-gradient(circle at 88% 18%, rgba(255,255,255,.10) 0 1px, transparent 1.5px 26px); }
+  @media (min-width: 768px) { .zb-head--guide { padding: 88px 16px 72px; } }
+  .zb-head--guide .text-center { text-align: left; }
+  .zb-head--guide .text-center > p:last-child { margin-left: 0; }
+  .zb-head--guide h1 { color: #fff !important; font-size: clamp(38px, 5.4vw, 64px) !important; line-height: 1 !important; letter-spacing: -.045em; max-width: 16ch; }
+  .zb-head--guide p, .zb-head--guide nav, .zb-head--guide nav a { color: rgba(255,255,255,.88) !important; }
+  .zb-head--guide .section-label, .zb-head--guide p:first-child { color: #FCD116 !important; letter-spacing: .14em; }
+  .zb-head--guide a[style*="FCD116"] { color: #FCD116 !important; }
+  .zb-guide-main h2 { position: relative; padding-left: 18px; letter-spacing: -.03em; }
+  .zb-guide-main h2::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; background: #0A66B2; border-radius: 2px; }
+
+  /* Directory index */
+  .zb-head--index { background: #FBF8F1; padding: 64px 16px 36px; border-bottom: 2px solid #15191C; text-align: left !important; }
+  @media (min-width: 768px) { .zb-head--index { padding: 88px 16px 44px; } }
+  .zb-head--index h1 { font-size: clamp(36px, 5.2vw, 62px) !important; line-height: 1.02 !important; letter-spacing: -.045em; color: #15191C !important; }
+  .zb-head--index h1 em, .zb-hl { font-style: normal; background: linear-gradient(transparent 62%, #FCD116 62%, #FCD116 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .04em; }
+  .zb-head--index p { color: #3D4448 !important; max-width: 60ch; margin-left: 0 !important; }
+
+  /* Article (blog post / guide pages rendered from blog-post.html) */
+  #postTitle { font-size: clamp(34px, 5vw, 58px) !important; line-height: 1.02; letter-spacing: -.045em; }
+  #categoryBadge span { border-radius: 4px !important; background: #0A66B2 !important; color: #fff !important; border: 0 !important; font-size: 12px !important; letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px !important; }
+  #postContent .prose h2 { position: relative; padding-left: 18px; }
+  #postContent .prose h2::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; background: #0A66B2; border-radius: 2px; }
+
+  /* Sign in / sign up */
+  .zb-auth-panel { background-color: #15191C; color: #fff; position: relative; overflow: hidden;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; }
+  .zb-auth-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--zb-flag); }
+  .zb-auth-panel h2, .zb-auth-panel h1 { color: #fff !important; font-size: clamp(34px, 4vw, 52px) !important; line-height: 1.02 !important; letter-spacing: -.045em; }
+  .zb-auth-panel p { color: rgba(255,255,255,.78) !important; }
+}
+@layer components {
+  .zb-li { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #E6E0D3; border-radius: 10px; background: #fff; color: #15191C; display: inline-flex; align-items: center; justify-content: center; }
+  .zb-li .ac { stroke: var(--ac); }
+  .category-card { border-radius: 10px !important; box-shadow: none !important; border-color: #E6E0D3 !important; transition: border-color .15s !important; transform: none !important; }
+  .category-card:hover { border-color: #15191C !important; }
+}

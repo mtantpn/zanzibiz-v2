@@ -1335,6 +1335,24 @@
       .process-steps::before { display: none; }
     }
   </style>
+  <style>
+    /* Studio personality: black, drafting grid, green lead, square edges */
+    :root{--navy:#15191C;--navy-mid:#1E2327;--navy-light:#2A3035;--gold:#12803E;--gold-light:#5DD28A;--gold-pale:#E5F3EA;--text:#15191C;--text-mid:#3D4448;--text-muted:#5B6368;--sand:#FBF8F1;--border:#E6E0D3;--cream:#FBF8F1}
+    h1,h2,h3,h4,.section-title,.hero-h1{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif!important;letter-spacing:-.04em}
+    .nav{border-top:5px solid transparent;border-image:linear-gradient(90deg,#2A8FD6 0 32%,#FCD116 32% 33.5%,#15191C 33.5% 65.5%,#FCD116 65.5% 67%,#1EB53A 67% 100%) 1}
+    .hero{background-color:#15191C;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;border-bottom:5px solid #12803E}
+    .hero-bg,.hero-overlay,.hero-orb-1,.hero-orb-2{display:none!important}
+    .hero-h1{font-style:normal!important;font-size:clamp(2.6rem,5.4vw,4.6rem)!important;line-height:.98!important;letter-spacing:-.05em}
+    .hero-h1 em{color:#5DD28A!important}
+    .hero-text .eyebrow,.eyebrow{color:#12803E}
+    .hero-text .eyebrow,.cta-band .eyebrow,.problem-dark .eyebrow{color:#5DD28A}
+    .btn{border-radius:6px!important}
+    .btn-gold{background:#FCD116!important;color:#15191C!important}
+    .btn-wa{background:#12803E!important;color:#fff!important}
+    .hero-trust-pill{border-radius:4px!important;backdrop-filter:none!important;background:transparent!important;border-color:rgba(255,255,255,.22)!important}
+    .hero-trust-pill .pill-dot,.hero-trust-pill .pill-dot.green{background:#5DD28A!important;border-radius:1px!important}
+    .stats-bar,.hero-stats{background:#FBF8F1!important}
+  </style>
 </head>
 <body>
 

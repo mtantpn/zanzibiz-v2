@@ -207,8 +207,7 @@ export default async (req: Request, context: Context) => {
     jsonLd: [ld],
   });
   html = fillPlaceholder(html, body);
-  html = setText(html, "pageHeading", heading);
-  html = setText(html, "categoryIcon", cat.icon);
+  html = html.replace(/(<h1\b[^>]*\bid="pageHeading"[^>]*>)[\s\S]*?(<\/h1>)/i, (_m, open, close) => `${open}<em>${esc(cat.label)}</em> in Zanzibar${close}`);
   html = setText(html, "breadcrumbCategory", cat.label);
   html = setText(html, "pageSubheading", `${n} listing${n !== 1 ? "s" : ""} — ${cat.description}`);
   return htmlResponse(html);

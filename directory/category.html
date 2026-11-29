@@ -89,11 +89,11 @@
     </div>
 
     <!-- Page header -->
-    <section class="py-12 px-4" style="background:#FFFFFF;border-bottom:1px solid #EBEBEB">
+    <section class="zb-head zb-head--index">
         <div class="max-w-5xl mx-auto">
             <div class="flex items-center gap-3 mb-3">
-                <span id="categoryIcon" class="text-3xl"></span>
-                <h1 id="pageHeading" class="font-heading text-3xl sm:text-4xl font-bold text-[#15191C]">Zanzibar Business Directory</h1>
+                <span id="categoryIcon" class="hidden"></span>
+                <h1 id="pageHeading" class="font-heading font-bold text-[#15191C]">Zanzibar Business Directory</h1>
             </div>
             <p id="pageSubheading" class="text-gray-600 text-base"></p>
         </div>
@@ -374,7 +374,7 @@
         document.getElementById('twitterDescription').setAttribute('content', description);
         document.getElementById('twitterImage').setAttribute('content', categoryData.og);
 
-        document.getElementById('pageHeading').textContent = `${categoryData.label} in Zanzibar`;
+        document.getElementById('pageHeading').innerHTML = '<em>' + categoryData.label.replace(/[<>&]/g,'') + '</em> in Zanzibar';
         document.getElementById('categoryIcon').textContent = categoryData.icon;
         document.getElementById('pageSubheading').textContent = `${listingCount} listing${listingCount !== 1 ? 's' : ''} — ${categoryData.description}`;
         document.getElementById('breadcrumbCategory').textContent = categoryData.label;
