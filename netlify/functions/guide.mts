@@ -73,20 +73,20 @@ export default async (req: Request, context: Context) => {
           <h2 id="more-guides" class="text-xl font-semibold mb-3">More Zanzibar guides</h2>
           <ul class="space-y-2">${more
             .slice(0, 6)
-            .map((g) => `<li><a class="text-[#0E6E6E] font-medium" href="/travel-guide/${esc(encodeURIComponent(g.slug))}">${esc(g.title)}</a></li>`)
+            .map((g) => `<li><a class="text-[#0A66B2] font-medium" href="/travel-guide/${esc(encodeURIComponent(g.slug))}">${esc(g.title)}</a></li>`)
             .join("")}</ul>
-          <p class="mt-3"><a class="text-[#0E6E6E] font-semibold" href="/travel-guide/all">All travel guides</a></p>
+          <p class="mt-3"><a class="text-[#0A66B2] font-semibold" href="/travel-guide/all">All travel guides</a></p>
         </nav>`
     : "";
   const body = `
       <article class="text-left" data-ssr>
         <nav class="text-sm text-gray-500 mb-4"><a href="/">Home</a> › <a href="/travel-guide">Travel guide</a> › ${esc(p.title)}</nav>
         <h1 class="text-3xl md:text-5xl mb-3">${esc(p.title)}</h1>
-        <p class="text-sm text-gray-500 mb-6">By <a class="text-[#0E6E6E]" href="/about">ZanziBiz</a>${published ? ` · Published <time datetime="${published}">${esc(longDate(published))}</time>` : ""}${modified && modified !== published ? ` · Updated <time datetime="${modified}">${esc(longDate(modified))}</time>` : ""}</p>
-        ${p.excerpt ? `<aside class="bg-[#FFF8E1] border-l-4 border-[#F2694B] rounded-xl p-5 mb-8" aria-label="Summary"><p class="font-semibold text-[#1D2A2E] mb-1">In short</p><p class="text-lg text-[#1D2A2E] m-0">${esc(p.excerpt)}</p></aside>` : ""}
+        <p class="text-sm text-gray-500 mb-6">By <a class="text-[#0A66B2]" href="/about">ZanziBiz</a>${published ? ` · Published <time datetime="${published}">${esc(longDate(published))}</time>` : ""}${modified && modified !== published ? ` · Updated <time datetime="${modified}">${esc(longDate(modified))}</time>` : ""}</p>
+        ${p.excerpt ? `<aside class="bg-[#FFF8E1] border-l-4 border-[#FCD116] rounded-xl p-5 mb-8" aria-label="Summary"><p class="font-semibold text-[#15191C] mb-1">In short</p><p class="text-lg text-[#15191C] m-0">${esc(p.excerpt)}</p></aside>` : ""}
         ${p.featured_image ? `<img src="${esc(p.featured_image)}" alt="${esc(p.title)}" class="w-full max-h-[460px] object-cover rounded-2xl mb-8" loading="eager" fetchpriority="high" decoding="async">` : ""}
         <div class="prose prose-lg max-w-none">${safeHtml(p.content).replace(/\n{2,}/g, "</p><p>").replace(/^(?!<)/, "<p>")}</div>
-        <p class="mt-10 pt-6 border-t border-gray-200 text-xs text-gray-500">Written and published by <a class="text-[#0E6E6E]" href="/about">ZanziBiz</a>, the Zanzibar business directory and travel guide.${modified ? ` Last updated <time datetime="${modified}">${esc(longDate(modified))}</time>.` : ""} Prices and schedules in Zanzibar change often; check with the operator before you book. Spotted something out of date? <a class="text-[#0E6E6E]" href="/contact">Tell us</a>.</p>
+        <p class="mt-10 pt-6 border-t border-gray-200 text-xs text-gray-500">Written and published by <a class="text-[#0A66B2]" href="/about">ZanziBiz</a>, the Zanzibar business directory and travel guide.${modified ? ` Last updated <time datetime="${modified}">${esc(longDate(modified))}</time>.` : ""} Prices and schedules in Zanzibar change often; check with the operator before you book. Spotted something out of date? <a class="text-[#0A66B2]" href="/contact">Tell us</a>.</p>
         ${moreHtml}
       </article>`;
   let html = rewriteHead(page, {

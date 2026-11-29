@@ -7,41 +7,41 @@
     <title>Login - ZanziBiz</title>
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0E6E6E">
+    <meta name="theme-color" content="#0A66B2">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-family: 'Figtree', system-ui, sans-serif;
             background-color: #FFFFFF;
-            color: #1D2A2E;
+            color: #15191C;
         }
         h1,h2,h3,h4 {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            color: #1D2A2E;
+            font-family: 'Figtree', system-ui, sans-serif;
+            color: #15191C;
             letter-spacing: -0.02em;
         }
         .form-input {
             background: #FFFFFF;
             border: 1.5px solid #EBEBEB;
             border-radius: 10px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #1D2A2E;
+            font-family: 'Figtree', sans-serif;
+            color: #15191C;
             transition: all 0.2s ease;
             padding: 12px 16px;
             width: 100%;
         }
         .form-input:focus {
             outline: none;
-            border-color: #0E6E6E;
+            border-color: #0A66B2;
             background: #FFFFFF;
             box-shadow: 0 0 0 3px rgba(200,137,42,0.1);
             transform: none;
@@ -50,10 +50,10 @@
             color: #9AABB8;
         }
         .btn-primary {
-            background: #F2694B;
-            color: #1D2A2E;
+            background: #FCD116;
+            color: #15191C;
             border-radius: 10px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-weight: 700;
             font-size: 15px;
             padding: 12px 28px;
@@ -64,7 +64,7 @@
             width: 100%;
         }
         .btn-primary:hover {
-            background: #E0553A;
+            background: #E8BE00;
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(200,137,42,0.4);
         }
@@ -81,19 +81,19 @@
         <div class="hidden lg:flex lg:w-1/2 hero-pattern relative overflow-hidden">
             <div class="absolute inset-0 flex items-center justify-center">
                 <div class="text-center p-12">
-                    <h1 class="font-display text-5xl font-bold text-[#1D2A2E] mb-6">Welcome Back to ZanziBiz</h1>
+                    <h1 class="font-display text-5xl font-bold text-[#15191C] mb-6">Welcome Back to ZanziBiz</h1>
                     <p class="text-xl text-gray-600 mb-8">Connect with local businesses and discover opportunities across Zanzibar</p>
                     <div class="grid grid-cols-3 gap-6 mt-12">
                         <div class="text-center">
-                            <div class="text-4xl font-bold text-[#0E6E6E] mb-2">1000+</div>
+                            <div class="text-4xl font-bold text-[#0A66B2] mb-2">1000+</div>
                             <div class="text-sm text-gray-600">Businesses</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-4xl font-bold text-[#1A7F45] mb-2">5000+</div>
+                            <div class="text-4xl font-bold text-[#12803E] mb-2">5000+</div>
                             <div class="text-sm text-gray-600">Users</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-4xl font-bold text-[#1A7F45] mb-2">10k+</div>
+                            <div class="text-4xl font-bold text-[#12803E] mb-2">10k+</div>
                             <div class="text-sm text-gray-600">Reviews</div>
                         </div>
                     </div>
@@ -104,8 +104,8 @@
         <div class="w-full lg:w-1/2 flex items-center justify-center p-8">
             <div class="w-full max-w-md" style="background: #FFFFFF; border-radius: 20px; padding: 48px; box-shadow: 0 4px 40px rgba(27,58,75,0.08); border: 1px solid #EBEBEB;">
                 <div class="text-center mb-8">
-                    <span class="zb-logo mx-auto mb-4" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
-                    <h2 class="font-display text-3xl font-bold text-[#1D2A2E] mb-2">Sign In</h2>
+                    <span class="zb-logo mx-auto mb-4" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <h2 class="font-display text-3xl font-bold text-[#15191C] mb-2">Sign In</h2>
                     <p class="text-gray-600">Access your ZanziBiz account</p>
                 </div>
 
@@ -115,33 +115,33 @@
 
                 <form id="loginForm" class="space-y-6">
                     <div>
-                        <label class="block text-sm font-semibold text-[#1D2A2E] mb-2">Email Address</label>
+                        <label class="block text-sm font-semibold text-[#15191C] mb-2">Email Address</label>
                         <input
                             type="email"
                             id="email"
                             required
-                            class="form-input focus:ring-2 focus:ring-[#0E6E6E]"
+                            class="form-input focus:ring-2 focus:ring-[#0A66B2]"
                             placeholder="you@example.com"
                         >
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold text-[#1D2A2E] mb-2">Password</label>
+                        <label class="block text-sm font-semibold text-[#15191C] mb-2">Password</label>
                         <input
                             type="password"
                             id="password"
                             required
-                            class="form-input focus:ring-2 focus:ring-[#0E6E6E]"
+                            class="form-input focus:ring-2 focus:ring-[#0A66B2]"
                             placeholder="••••••••"
                         >
                     </div>
 
                     <div class="flex items-center justify-between">
                         <label class="flex items-center">
-                            <input type="checkbox" class="w-4 h-4 text-[#0E6E6E] border-[#EBEBEB] rounded focus:ring-[#0E6E6E]">
+                            <input type="checkbox" class="w-4 h-4 text-[#0A66B2] border-[#EBEBEB] rounded focus:ring-[#0A66B2]">
                             <span class="ml-2 text-sm text-gray-600">Remember me</span>
                         </label>
-                        <a href="forgot-password.html" class="text-sm text-[#0E6E6E] hover:text-[#0A5656] transition-colors">Forgot password?</a>
+                        <a href="forgot-password.html" class="text-sm text-[#0A66B2] hover:text-[#08528F] transition-colors">Forgot password?</a>
                     </div>
 
                     <button
@@ -154,13 +154,13 @@
                 </form>
 
                 <div class="mt-6 text-center">
-                    <p class="text-gray-600">Don't have an account? <a href="signup.html" class="text-[#0E6E6E] hover:text-[#0A5656] font-semibold transition-colors">Sign Up</a></p>
+                    <p class="text-gray-600">Don't have an account? <a href="signup.html" class="text-[#0A66B2] hover:text-[#08528F] font-semibold transition-colors">Sign Up</a></p>
                 </div>
 
                 <div class="mt-8 pt-6 border-t border-gray-200">
                     <p class="text-center text-sm text-gray-500 mb-4">Or continue with</p>
                     <div class="grid grid-cols-2 gap-4">
-                        <button class="flex items-center justify-center px-4 py-2 border border-[#EBEBEB] rounded-lg hover:bg-gray-50 hover:border-[#0E6E6E] transition-colors">
+                        <button class="flex items-center justify-center px-4 py-2 border border-[#EBEBEB] rounded-lg hover:bg-gray-50 hover:border-[#0A66B2] transition-colors">
                             <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -169,7 +169,7 @@
                             </svg>
                             <span class="text-sm font-medium">Google</span>
                         </button>
-                        <button class="flex items-center justify-center px-4 py-2 border border-[#EBEBEB] rounded-lg hover:bg-gray-50 hover:border-[#0E6E6E] transition-colors">
+                        <button class="flex items-center justify-center px-4 py-2 border border-[#EBEBEB] rounded-lg hover:bg-gray-50 hover:border-[#0A66B2] transition-colors">
                             <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                             </svg>
@@ -179,7 +179,7 @@
                 </div>
 
                 <div class="mt-8 text-center">
-                    <a href="../index.html" class="text-sm text-[#6B7A8D] hover:text-[#0E6E6E] transition-colors">← Back to Home</a>
+                    <a href="../index.html" class="text-sm text-[#6B7A8D] hover:text-[#0A66B2] transition-colors">← Back to Home</a>
                 </div>
             </div>
         </div>

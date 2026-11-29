@@ -20,22 +20,22 @@
     <script type="application/ld+json" id="structured-data">{}</script>
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0E6E6E">
+    <meta name="theme-color" content="#0A66B2">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
     <style>
-        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #FFFFFF; color: #1D2A2E; }
-        h1,h2,h3,h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1D2A2E; }
-        .brand-orange { color: #0E6E6E; }
-        .bg-brand-orange { background-color: #F2694B; }
-        .bg-brand-dark { background-color: #1D2A2E; }
-        .border-brand-orange { border-color: #0E6E6E; }
+        body { font-family: 'Figtree', system-ui, sans-serif; background-color: #FFFFFF; color: #15191C; }
+        h1,h2,h3,h4 { font-family: 'Figtree', system-ui, sans-serif; color: #15191C; }
+        .brand-orange { color: #0A66B2; }
+        .bg-brand-orange { background-color: #FCD116; }
+        .bg-brand-dark { background-color: #15191C; }
+        .border-brand-orange { border-color: #0A66B2; }
     </style>
 </head>
 <body class="min-h-screen">
@@ -45,12 +45,12 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="/" class="flex items-center gap-2">
-                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                 </a>
                 <div class="flex items-center gap-3 text-sm">
-                    <a href="/" class="text-gray-600 hover:text-[#0E6E6E] transition-colors">Directory</a>
-                    <a href="/travel-guide" class="text-gray-600 hover:text-[#0E6E6E] transition-colors">Travel Guide</a>
-                    <a href="/auth/login.html" class="bg-[#0E6E6E] text-white px-4 py-2 rounded-lg hover:opacity-90 transition-opacity font-medium">Sign In</a>
+                    <a href="/" class="text-gray-600 hover:text-[#0A66B2] transition-colors">Directory</a>
+                    <a href="/travel-guide" class="text-gray-600 hover:text-[#0A66B2] transition-colors">Travel Guide</a>
+                    <a href="/auth/login.html" class="bg-[#0A66B2] text-white px-4 py-2 rounded-lg hover:opacity-90 transition-opacity font-medium">Sign In</a>
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
 
     <!-- Loading state -->
     <div id="loading-state" class="max-w-5xl mx-auto px-4 py-20 text-center"><!--ssr:start-->
-        <div class="inline-block w-10 h-10 border-4 border-gray-200 border-t-[#0E6E6E] rounded-full animate-spin mb-4"></div>
+        <div class="inline-block w-10 h-10 border-4 border-gray-200 border-t-[#0A66B2] rounded-full animate-spin mb-4"></div>
         <p class="text-gray-500">Loading listing…</p><!--ssr:end-->
     </div>
 
@@ -67,7 +67,7 @@
         <div class="text-6xl mb-4">🔍</div>
         <h2 class="text-2xl font-bold text-gray-800 mb-2">Listing Not Found</h2>
         <p class="text-gray-500 mb-6">This listing may have been removed or the URL is incorrect.</p>
-        <a href="/" class="inline-block bg-[#0E6E6E] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">Browse All Listings</a>
+        <a href="/" class="inline-block bg-[#0A66B2] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">Browse All Listings</a>
     </div>
 
     <!-- Listing content -->
@@ -77,9 +77,9 @@
         <div class="bg-white border-b border-gray-100">
             <div class="max-w-5xl mx-auto px-4 py-3">
                 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-gray-500">
-                    <a href="/" class="hover:text-[#0E6E6E] transition-colors">Home</a>
+                    <a href="/" class="hover:text-[#0A66B2] transition-colors">Home</a>
                     <span>/</span>
-                    <a id="bc-category" href="/" class="hover:text-[#0E6E6E] transition-colors capitalize">Directory</a>
+                    <a id="bc-category" href="/" class="hover:text-[#0A66B2] transition-colors capitalize">Directory</a>
                     <span>/</span>
                     <span id="bc-title" class="text-gray-800 font-medium truncate max-w-xs"></span>
                 </nav>
@@ -98,9 +98,9 @@
                             <button type="button" id="main-open" class="block w-full h-full cursor-zoom-in" aria-label="Open photo full screen">
                                 <img id="main-image" src="" alt="" class="w-full h-full object-contain">
                             </button>
-                            <button type="button" id="gal-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#1D2A2E] text-xl font-bold hover:bg-white" aria-label="Previous photo">&#8249;</button>
-                            <button type="button" id="gal-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#1D2A2E] text-xl font-bold hover:bg-white" aria-label="Next photo">&#8250;</button>
-                            <span id="gal-count" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#0B3C49]/80 text-white text-sm font-semibold"></span>
+                            <button type="button" id="gal-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#15191C] text-xl font-bold hover:bg-white" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" id="gal-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#15191C] text-xl font-bold hover:bg-white" aria-label="Next photo">&#8250;</button>
+                            <span id="gal-count" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#15191C]/80 text-white text-sm font-semibold"></span>
                         </div>
                         <div id="image-thumbs" class="flex gap-2 mt-2 overflow-x-auto"></div>
                     </div>
@@ -117,25 +117,25 @@
                     <div class="flex items-start gap-3 mb-4">
                         <div class="flex-1">
                             <div class="flex flex-wrap gap-2 items-center mb-2">
-                                <span id="badge-category" class="text-xs font-semibold bg-[#0E6E6E]/10 text-[#0E6E6E] px-3 py-1 rounded-full capitalize"></span>
+                                <span id="badge-category" class="text-xs font-semibold bg-[#0A66B2]/10 text-[#0A66B2] px-3 py-1 rounded-full capitalize"></span>
                                 <span id="badge-status" class="hidden text-xs font-semibold bg-amber-100 text-amber-700 px-3 py-1 rounded-full"></span>
                                 <span id="badge-verified" class="hidden text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1 rounded-full flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                                     Verified
                                 </span>
                             </div>
-                            <h1 id="listing-title" class="text-3xl font-bold text-[#1D2A2E] leading-tight"></h1>
+                            <h1 id="listing-title" class="text-3xl font-bold text-[#15191C] leading-tight"></h1>
                             <p id="listing-business" class="text-gray-500 text-sm mt-1 hidden"></p>
                         </div>
                     </div>
 
                     <!-- Answer-first summary, built only from fields the business filled in -->
-                    <p id="listing-summary" class="hidden text-base text-[#1D2A2E] leading-relaxed mb-5"></p>
+                    <p id="listing-summary" class="hidden text-base text-[#15191C] leading-relaxed mb-5"></p>
 
                     <!-- Rating -->
                     <div id="rating-section" class="hidden flex items-center gap-2 mb-4">
                         <div class="flex items-center gap-1">
-                            <svg class="w-5 h-5 text-[#0E6E6E] fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-5 h-5 text-[#0A66B2] fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                             <span id="rating-value" class="font-bold text-gray-800"></span>
                         </div>
                         <span id="rating-count" class="text-gray-500 text-sm"></span>
@@ -143,19 +143,19 @@
 
                     <!-- Description -->
                     <div id="description-section" class="hidden mb-6">
-                        <h2 class="text-lg font-semibold text-[#1D2A2E] mb-2">About</h2>
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-2">About</h2>
                         <p id="listing-description" class="text-gray-700 leading-relaxed"></p>
                     </div>
 
                     <!-- Business hours -->
                     <div id="hours-section" class="hidden mb-6 bg-white rounded-xl p-5 border border-gray-100">
-                        <h2 class="text-lg font-semibold text-[#1D2A2E] mb-3">Business Hours</h2>
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-3">Business Hours</h2>
                         <div id="hours-list" class="space-y-1 text-sm text-gray-700"></div>
                     </div>
 
                     <!-- Features -->
                     <div id="features-section" class="hidden mb-6">
-                        <h2 class="text-lg font-semibold text-[#1D2A2E] mb-3">Features</h2>
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-3">Features</h2>
                         <div id="features-list" class="flex flex-wrap gap-2"></div>
                     </div>
 
@@ -166,7 +166,7 @@
 
                     <!-- Contact card -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                        <h2 class="font-semibold text-[#1D2A2E] mb-4">Contact & Location</h2>
+                        <h2 class="font-semibold text-[#15191C] mb-4">Contact & Location</h2>
 
                         <div id="contact-location" class="space-y-3 text-sm">
                             <!-- populated by JS -->
@@ -179,18 +179,18 @@
 
                     <!-- Trust box -->
                     <div id="trust-box" class="hidden bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                        <h2 id="trust-title" class="font-semibold text-[#0B3C49] mb-3">Listing details</h2>
+                        <h2 id="trust-title" class="font-semibold text-[#15191C] mb-3">Listing details</h2>
                         <ul id="trust-list" class="space-y-2 text-sm text-gray-700"></ul>
                     </div>
                     <!-- Price -->
-                    <div id="price-card" class="hidden bg-[#0B3C49] text-white rounded-2xl p-5">
+                    <div id="price-card" class="hidden bg-[#15191C] text-white rounded-2xl p-5">
                         <p class="text-white/70 text-xs uppercase tracking-wide mb-1">Starting Price</p>
                         <p id="price-value" class="text-3xl font-bold"></p>
                     </div>
 
                     <!-- Category links -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                        <h3 class="font-semibold text-[#1D2A2E] mb-3 text-sm">Browse More</h3>
+                        <h3 class="font-semibold text-[#15191C] mb-3 text-sm">Browse More</h3>
                         <div id="related-links" class="space-y-2 text-sm"></div>
                     </div>
 
@@ -200,42 +200,42 @@
     </div>
 
     <!-- Sticky contact bar (phones) -->
-    <div id="contact-bar" class="hidden lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-white border-t border-[#E7E1D8] px-4 pt-3 pb-5 items-center gap-3" style="box-shadow:0 -6px 20px rgba(11,60,73,.08)">
-        <span class="flex flex-col flex-grow min-w-0"><strong id="cb-title" class="text-[15px] text-[#0B3C49] truncate"></strong><span id="cb-sub" class="text-xs text-gray-500 truncate"></span></span>
-        <a id="cb-call" href="#" class="hidden w-12 h-12 rounded-full border-[1.5px] border-[#C9D3D5] items-center justify-center text-[#0B3C49]" aria-label="Call"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
-        <a id="cb-wa" href="#" target="_blank" rel="noopener" class="hidden h-12 px-5 rounded-full bg-[#1F7A50] text-white font-bold items-center gap-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</a>
+    <div id="contact-bar" class="hidden lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-white border-t border-[#E6E0D3] px-4 pt-3 pb-5 items-center gap-3" style="box-shadow:0 -6px 20px rgba(21,25,28,.08)">
+        <span class="flex flex-col flex-grow min-w-0"><strong id="cb-title" class="text-[15px] text-[#15191C] truncate"></strong><span id="cb-sub" class="text-xs text-gray-500 truncate"></span></span>
+        <a id="cb-call" href="#" class="hidden w-12 h-12 rounded-full border-[1.5px] border-[#CFCAC0] items-center justify-center text-[#15191C]" aria-label="Call"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
+        <a id="cb-wa" href="#" target="_blank" rel="noopener" class="hidden h-12 px-5 rounded-full bg-[#12803E] text-white font-bold items-center gap-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</a>
     </div>
 
     <!-- Footer -->
     <!-- zb-browse-links -->
-    <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+    <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Figtree',system-ui,sans-serif">
         <div style="max-width:80rem;margin:0 auto;padding:28px 16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
             <div>
-                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/directory/accommodation" style="color:#0E6E6E">Accommodation</a></li>
-                    <li><a href="/directory/activities" style="color:#0E6E6E">Tours &amp; activities</a></li>
-                    <li><a href="/directory/automotive" style="color:#0E6E6E">Car hire &amp; transport</a></li>
-                    <li><a href="/directory/business" style="color:#0E6E6E">Local services</a></li>
-                    <li><a href="/directory/events" style="color:#0E6E6E">Events</a></li>
-                    <li><a href="/directory/jobs" style="color:#0E6E6E">Jobs</a></li>
+                    <li><a href="/directory/accommodation" style="color:#0A66B2">Accommodation</a></li>
+                    <li><a href="/directory/activities" style="color:#0A66B2">Tours &amp; activities</a></li>
+                    <li><a href="/directory/automotive" style="color:#0A66B2">Car hire &amp; transport</a></li>
+                    <li><a href="/directory/business" style="color:#0A66B2">Local services</a></li>
+                    <li><a href="/directory/events" style="color:#0A66B2">Events</a></li>
+                    <li><a href="/directory/jobs" style="color:#0A66B2">Jobs</a></li>
                 </ul>
             </div>
             <div>
-                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0E6E6E">Flights to Zanzibar</a></li>
-                    <li><a href="/travel-guide/where-to-stay" style="color:#0E6E6E">Where to stay</a></li>
-                    <li><a href="/travel-guide/hotels" style="color:#0E6E6E">Hotels &amp; resorts</a></li>
-                    <li><a href="/travel-guide/tours" style="color:#0E6E6E">Tours &amp; day trips</a></li>
-                    <li><a href="/travel-guide/airport-transfers" style="color:#0E6E6E">Airport transfers</a></li>
-                    <li><a href="/travel-guide" style="color:#0E6E6E">All guides</a></li>
+                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0A66B2">Flights to Zanzibar</a></li>
+                    <li><a href="/travel-guide/where-to-stay" style="color:#0A66B2">Where to stay</a></li>
+                    <li><a href="/travel-guide/hotels" style="color:#0A66B2">Hotels &amp; resorts</a></li>
+                    <li><a href="/travel-guide/tours" style="color:#0A66B2">Tours &amp; day trips</a></li>
+                    <li><a href="/travel-guide/airport-transfers" style="color:#0A66B2">Airport transfers</a></li>
+                    <li><a href="/travel-guide" style="color:#0A66B2">All guides</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-        <footer class="bg-[#0B3C49] text-white mt-16 py-8">
+        <footer class="bg-[#15191C] text-white mt-16 py-8">
         <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/70">
             <div class="flex items-center gap-2">
                 <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-8 w-auto opacity-80">
@@ -472,7 +472,7 @@
                     document.getElementById('gal-count').textContent = `${cur + 1} / ${photos.length}`;
                     document.getElementById('lb-count').textContent = `${cur + 1} / ${photos.length}`;
                     thumbs.querySelectorAll('button').forEach((b, j) => {
-                        b.classList.toggle('border-[#0E6E6E]', j === cur);
+                        b.classList.toggle('border-[#0A66B2]', j === cur);
                         b.classList.toggle('border-transparent', j !== cur);
                         b.setAttribute('aria-current', j === cur ? 'true' : 'false');
                     });
@@ -481,7 +481,7 @@
                 };
                 if (many) {
                     thumbs.innerHTML = photos.map((url, i) => `
-                        <button type="button" class="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-transparent hover:border-[#0E6E6E] transition-colors" aria-label="Show photo ${i + 1}">
+                        <button type="button" class="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-transparent hover:border-[#0A66B2] transition-colors" aria-label="Show photo ${i + 1}">
                             <img loading="lazy" decoding="async" src="${esc(url)}" alt="" class="w-full h-full object-cover">
                         </button>
                     `).join('');
@@ -549,28 +549,28 @@
             const contactItems = [];
             if (l.location) contactItems.push(`
                 <div class="flex items-start gap-2 text-gray-700">
-                    <svg class="w-4 h-4 text-[#0E6E6E] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <svg class="w-4 h-4 text-[#0A66B2] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span>${esc(areaLabel(l.location) || 'Zanzibar')}${l.address ? ', ' + esc(l.address) : ''}${areaLabel(l.location) ? ', Zanzibar' : ''}</span>
                 </div>
             `);
             if (l.phone) contactItems.push(`
                 <div class="flex items-center gap-2 text-gray-700">
-                    <svg class="w-4 h-4 text-[#0E6E6E] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    <a href="tel:${esc(String(l.phone).replace(/[^\d+]/g, ''))}" class="hover:text-[#0E6E6E] transition-colors">${esc(l.phone)}</a>
+                    <svg class="w-4 h-4 text-[#0A66B2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <a href="tel:${esc(String(l.phone).replace(/[^\d+]/g, ''))}" class="hover:text-[#0A66B2] transition-colors">${esc(l.phone)}</a>
                 </div>
             `);
             if (l.email) contactItems.push(`
                 <div class="flex items-center gap-2 text-gray-700">
-                    <svg class="w-4 h-4 text-[#0E6E6E] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <a href="mailto:${esc(l.email)}" class="hover:text-[#0E6E6E] transition-colors truncate">${esc(l.email)}</a>
+                    <svg class="w-4 h-4 text-[#0A66B2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <a href="mailto:${esc(l.email)}" class="hover:text-[#0A66B2] transition-colors truncate">${esc(l.email)}</a>
                 </div>
             `);
             if (l.website) {
                 const url = /^https?:\/\//i.test(l.website) ? l.website : 'https://' + l.website;
                 contactItems.push(`
                     <div class="flex items-center gap-2 text-gray-700">
-                        <svg class="w-4 h-4 text-[#0E6E6E] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
-                        <a href="${esc(url)}" target="_blank" rel="nofollow noopener" class="hover:text-[#0E6E6E] transition-colors truncate">${esc(l.website.replace(/^https?:\/\//, ''))}</a>
+                        <svg class="w-4 h-4 text-[#0A66B2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                        <a href="${esc(url)}" target="_blank" rel="nofollow noopener" class="hover:text-[#0A66B2] transition-colors truncate">${esc(l.website.replace(/^https?:\/\//, ''))}</a>
                     </div>
                 `);
             }
@@ -580,19 +580,19 @@
             const btns = [];
             if (l.whatsapp) {
                 let wa = String(l.whatsapp).replace(/\D/g, ''); if (wa.startsWith('0')) wa = '255' + wa.slice(1);
-                btns.push(`<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-[#1F7A50] hover:bg-[#196642] text-white px-4 py-3 rounded-full font-semibold transition-colors text-sm">
+                btns.push(`<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-[#12803E] hover:bg-[#0E6A33] text-white px-4 py-3 rounded-full font-semibold transition-colors text-sm">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.975-1.305A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
                     WhatsApp
                 </a>`);
             }
             if (l.phone) {
-                btns.push(`<a href="tel:${esc(String(l.phone).replace(/[^\d+]/g, ''))}" class="flex items-center justify-center gap-2 w-full bg-white border-[1.5px] border-[#C9D3D5] text-[#0B3C49] hover:border-[#0B3C49] px-4 py-3 rounded-full font-semibold transition-colors text-sm">
+                btns.push(`<a href="tel:${esc(String(l.phone).replace(/[^\d+]/g, ''))}" class="flex items-center justify-center gap-2 w-full bg-white border-[1.5px] border-[#CFCAC0] text-[#15191C] hover:border-[#15191C] px-4 py-3 rounded-full font-semibold transition-colors text-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                     Call
                 </a>`);
             }
             if (l.email) {
-                btns.push(`<a href="mailto:${esc(l.email)}" class="flex items-center justify-center gap-2 w-full border-2 border-[#0E6E6E] text-[#0E6E6E] hover:bg-[#0E6E6E] hover:text-white px-4 py-3 rounded-full font-semibold transition-colors text-sm">
+                btns.push(`<a href="mailto:${esc(l.email)}" class="flex items-center justify-center gap-2 w-full border-2 border-[#0A66B2] text-[#0A66B2] hover:bg-[#0A66B2] hover:text-white px-4 py-3 rounded-full font-semibold transition-colors text-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     Email
                 </a>`);
@@ -621,7 +621,7 @@
                 if (l.whatsapp || l.phone) items.push('Contact by ' + [l.whatsapp && 'WhatsApp', l.phone && 'phone'].filter(Boolean).join(' and '));
                 if (l.created_at) items.push('On ZanziBiz since ' + new Date(l.created_at).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
                 if (items.length) {
-                    document.getElementById('trust-list').innerHTML = items.map(t => `<li class="flex gap-2"><span class="text-[#0E6E6E] font-bold" aria-hidden="true">✓</span>${esc(t)}</li>`).join('');
+                    document.getElementById('trust-list').innerHTML = items.map(t => `<li class="flex gap-2"><span class="text-[#0A66B2] font-bold" aria-hidden="true">✓</span>${esc(t)}</li>`).join('');
                     document.getElementById('trust-box').classList.remove('hidden');
                 }
             }
@@ -636,7 +636,7 @@
             document.getElementById('related-links').innerHTML = RELATED_CATEGORIES
                 .filter(c => c.key !== l.category)
                 .slice(0, 5)
-                .map(c => `<a href="/directory/${c.key}" class="flex items-center justify-between text-gray-600 hover:text-[#0E6E6E] transition-colors py-1 border-b border-gray-50 last:border-0">
+                .map(c => `<a href="/directory/${c.key}" class="flex items-center justify-between text-gray-600 hover:text-[#0A66B2] transition-colors py-1 border-b border-gray-50 last:border-0">
                     <span>${c.label}</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>`)

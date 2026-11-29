@@ -106,10 +106,10 @@ export default async (req: Request, context: Context) => {
           <ul class="grid sm:grid-cols-2 gap-2">${related
             .map((r) => {
               const a = areaLabel(r.location);
-              return `<li><a class="text-[#0E6E6E] font-medium" href="/business/${esc(encodeURIComponent(r.slug))}">${esc(r.title)}</a>${a ? ` <span class="text-gray-500 text-sm">· ${esc(a)}</span>` : ""}</li>`;
+              return `<li><a class="text-[#0A66B2] font-medium" href="/business/${esc(encodeURIComponent(r.slug))}">${esc(r.title)}</a>${a ? ` <span class="text-gray-500 text-sm">· ${esc(a)}</span>` : ""}</li>`;
             })
             .join("")}</ul>
-          <p class="mt-3"><a class="text-[#0E6E6E] font-semibold" href="/directory/${esc(l.category)}">See all ${esc(cat)} listings</a></p>
+          <p class="mt-3"><a class="text-[#0A66B2] font-semibold" href="/directory/${esc(l.category)}">See all ${esc(cat)} listings</a></p>
         </nav>`
     : "";
 
@@ -122,9 +122,9 @@ export default async (req: Request, context: Context) => {
         ${images.length > 1 ? `<div class="flex gap-2 overflow-x-auto mb-6">${images.slice(1).map((src, i) => `<img src="${esc(src)}" alt="${esc(l.title)} photo ${i + 2}" class="flex-shrink-0 w-24 h-24 object-cover rounded-lg" loading="lazy" decoding="async">`).join("")}</div>` : images[0] ? `<div class="mb-4"></div>` : ""}
         <h1 class="text-3xl md:text-4xl mb-2">${esc(l.title)}</h1>
         <p class="text-gray-600 mb-4">${esc(cat)} · ${esc(area)}${facts.verified ? " · Verified" : ""}</p>
-        <p class="text-lg text-[#1D2A2E] mb-6" data-summary="listing">${esc(summary)}</p>
+        <p class="text-lg text-[#15191C] mb-6" data-summary="listing">${esc(summary)}</p>
         <div class="flex flex-wrap gap-3 mb-6">
-          ${wa ? `<a class="px-5 py-3 rounded-full bg-[#1A7F45] text-white font-semibold" href="https://wa.me/${wa}">WhatsApp</a>` : ""}
+          ${wa ? `<a class="px-5 py-3 rounded-full bg-[#12803E] text-white font-semibold" href="https://wa.me/${wa}">WhatsApp</a>` : ""}
           ${l.phone ? `<a class="px-5 py-3 rounded-full border border-gray-300 font-semibold" href="tel:${esc(l.phone)}">Call ${esc(l.phone)}</a>` : ""}
           ${l.website ? `<a class="px-5 py-3 rounded-full border border-gray-300 font-semibold" href="${esc(/^https?:\/\//i.test(l.website) ? l.website : `https://${l.website}`)}" rel="nofollow noopener">Website</a>` : ""}
         </div>
@@ -136,7 +136,7 @@ export default async (req: Request, context: Context) => {
         </section>
         ${faqHtml(faqs, `Questions about ${l.title}`)}
         ${relatedHtml}
-        <p class="mt-8 text-xs text-gray-500">Details on this page are supplied by the business${facts.verified ? " and the profile has been verified by the ZanziBiz team" : ""}${facts.updated ? `; last updated ${esc(longDate(facts.updated))}` : ""}. Check prices and hours with the business before you travel. Source: <a class="text-[#0E6E6E]" href="${esc(url)}">ZanziBiz, the Zanzibar business directory</a>. <a class="text-[#0E6E6E]" href="/about#listings">How listings work</a>.</p>
+        <p class="mt-8 text-xs text-gray-500">Details on this page are supplied by the business${facts.verified ? " and the profile has been verified by the ZanziBiz team" : ""}${facts.updated ? `; last updated ${esc(longDate(facts.updated))}` : ""}. Check prices and hours with the business before you travel. Source: <a class="text-[#0A66B2]" href="${esc(url)}">ZanziBiz, the Zanzibar business directory</a>. <a class="text-[#0A66B2]" href="/about#listings">How listings work</a>.</p>
       </article>`;
 
   let html = rewriteHead(page, {

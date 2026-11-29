@@ -204,7 +204,7 @@ export function factsHtml(f: ListingFacts): string {
   rows.push(["Verified by ZanziBiz", f.verified ? "Yes" : "No, details are supplied by the business"]);
   if (f.updated) rows.push(["Listing last updated", `<time datetime="${f.updated}">${esc(longDate(f.updated))}</time>`]);
   return `<dl class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-x-6 gap-y-2 text-sm">${rows
-    .map(([k, v]) => `<dt class="font-semibold text-[#1D2A2E]">${k}</dt><dd class="text-gray-700 m-0">${v}</dd>`)
+    .map(([k, v]) => `<dt class="font-semibold text-[#15191C]">${k}</dt><dd class="text-gray-700 m-0">${v}</dd>`)
     .join("")}</dl>`;
 }
 

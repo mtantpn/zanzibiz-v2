@@ -87,7 +87,7 @@ function card(l: any) {
   const tel = String(l.phone || "").replace(/[^\d+]/g, "");
   const area = areaLabel(l.location) || "Zanzibar";
   const tick = l.business_profiles?.verified
-    ? `<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0E6E6E"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    ? `<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0A66B2"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
     : "";
   return `
             <article class="zb-card">
@@ -189,9 +189,9 @@ export default async (req: Request, context: Context) => {
     ? rows.map(card).join("")
     : `
             <div class="col-span-full text-center py-16">
-                <h2 class="font-heading text-xl font-bold text-[#1D2A2E] mb-2">No listings yet</h2>
+                <h2 class="font-heading text-xl font-bold text-[#15191C] mb-2">No listings yet</h2>
                 <p class="text-gray-500 text-sm mb-5">Be the first to list your business in this category.</p>
-                <a href="/auth/signup.html" class="inline-block bg-[#F2694B] text-[#1D2A2E] px-5 py-2.5 rounded-xl font-semibold text-sm">List your business</a>
+                <a href="/auth/signup.html" class="inline-block bg-[#FCD116] text-[#15191C] px-5 py-2.5 rounded-xl font-semibold text-sm">List your business</a>
             </div>`;
 
   let html = rewriteHead(page, {

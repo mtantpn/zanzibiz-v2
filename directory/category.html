@@ -18,7 +18,7 @@
     <meta name="twitter:image" id="twitterImage" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#0E6E6E">
+    <meta name="theme-color" content="#0A66B2">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
@@ -35,12 +35,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
 
     <style>
-        .font-heading { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-        .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-heading { font-family: 'Figtree', system-ui, sans-serif; }
+        .font-body { font-family: 'Figtree', sans-serif; }
         .listing-card {
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -57,19 +57,19 @@
         @keyframes shimmer { to { background-position: -200% 0; } }
     </style>
 </head>
-<body class="font-body" style="background-color: #FFFFFF; color: #1D2A2E;">
+<body class="font-body" style="background-color: #FFFFFF; color: #15191C;">
     <nav class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 sm:h-24">
                 <a href="/" class="flex items-center space-x-2">
-                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                 </a>
                 <div class="hidden md:flex items-center space-x-6">
-                    <a href="/" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">Home</a>
-                    <a href="/travel-guide" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">Travel Guide</a>
-                    <a href="/directory" class="text-[#0E6E6E] font-semibold">Directory</a>
-                    <a href="/about" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">About</a>
-                    <a href="/contact" class="text-gray-600 hover:text-[#0E6E6E] transition-colors font-medium">Contact</a>
+                    <a href="/" class="text-gray-600 hover:text-[#0A66B2] transition-colors font-medium">Home</a>
+                    <a href="/travel-guide" class="text-gray-600 hover:text-[#0A66B2] transition-colors font-medium">Travel Guide</a>
+                    <a href="/directory" class="text-[#0A66B2] font-semibold">Directory</a>
+                    <a href="/about" class="text-gray-600 hover:text-[#0A66B2] transition-colors font-medium">About</a>
+                    <a href="/contact" class="text-gray-600 hover:text-[#0A66B2] transition-colors font-medium">Contact</a>
                 </div>
             </div>
         </div>
@@ -79,11 +79,11 @@
     <div class="bg-white border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav id="breadcrumb" class="flex text-sm text-gray-500 gap-2 items-center">
-                <a href="/" class="hover:text-[#0E6E6E] transition-colors">Home</a>
+                <a href="/" class="hover:text-[#0A66B2] transition-colors">Home</a>
                 <span>/</span>
-                <a href="/directory" class="hover:text-[#0E6E6E] transition-colors">Directory</a>
+                <a href="/directory" class="hover:text-[#0A66B2] transition-colors">Directory</a>
                 <span>/</span>
-                <span id="breadcrumbCategory" class="text-[#1D2A2E] font-medium">Category</span>
+                <span id="breadcrumbCategory" class="text-[#15191C] font-medium">Category</span>
             </nav>
         </div>
     </div>
@@ -93,7 +93,7 @@
         <div class="max-w-5xl mx-auto">
             <div class="flex items-center gap-3 mb-3">
                 <span id="categoryIcon" class="text-3xl"></span>
-                <h1 id="pageHeading" class="font-heading text-3xl sm:text-4xl font-bold text-[#1D2A2E]">Zanzibar Business Directory</h1>
+                <h1 id="pageHeading" class="font-heading text-3xl sm:text-4xl font-bold text-[#15191C]">Zanzibar Business Directory</h1>
             </div>
             <p id="pageSubheading" class="text-gray-600 text-base"></p>
         </div>
@@ -102,9 +102,9 @@
     <!-- Not found state (hidden by default) -->
     <div id="notFoundState" class="hidden max-w-2xl mx-auto text-center px-4 py-24">
         <p class="text-5xl mb-4">&#128269;</p>
-        <h2 class="font-heading text-2xl font-bold text-[#1D2A2E] mb-3">Category not found</h2>
+        <h2 class="font-heading text-2xl font-bold text-[#15191C] mb-3">Category not found</h2>
         <p class="text-gray-500 mb-6">The category you're looking for doesn't exist. Browse all categories in our directory.</p>
-        <a href="/directory" class="inline-block bg-[#0B3C49] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#2d5a6e] transition-colors">View All Categories</a>
+        <a href="/directory" class="inline-block bg-[#15191C] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#2d5a6e] transition-colors">View All Categories</a>
     </div>
 
     <!-- Main listings content -->
@@ -113,40 +113,40 @@
         <!-- Static crawlable listings for search engines; JS replaces with live data -->
         <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><!--ssr:start-->
             <a href="/business/tiki-beach-club-resort-1781949552213" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Tiki Beach Club &amp; Resort</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Paje</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Tiki Beach Club &amp; Resort</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Paje</p></div>
             </a>
             <a href="/business/stone-town-heritage-house" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Stone Town Heritage House</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Stone Town</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Stone Town Heritage House</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Stone Town</p></div>
             </a>
             <a href="/business/family-paradise-resort" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Family Paradise Resort</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Kiwengwa</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Family Paradise Resort</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Kiwengwa</p></div>
             </a>
             <a href="/business/jozani-forest-monkey-tour" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Jozani Forest Monkey Tour</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Jozani</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Jozani Forest Monkey Tour</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Jozani</p></div>
             </a>
             <a href="/business/sunset-dhow-cruise-experience" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Sunset Dhow Cruise Experience</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Stone Town</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Sunset Dhow Cruise Experience</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Stone Town</p></div>
             </a>
             <a href="/business/proud-zanzibar-tours-1774934113113" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Proud Zanzibar Tours</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Stone Town</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Proud Zanzibar Tours</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Stone Town</p></div>
             </a>
             <a href="/business/nathero-car-rental-1776695285351" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Nathero Car Rental</h3><p class="text-xs text-gray-400 mt-1">Automotive &middot; East Coast</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Nathero Car Rental</h3><p class="text-xs text-gray-400 mt-1">Automotive &middot; East Coast</p></div>
             </a>
             <a href="/business/u-trip-1776695089031" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">U Trip Transport</h3><p class="text-xs text-gray-400 mt-1">Automotive &middot; East Coast</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">U Trip Transport</h3><p class="text-xs text-gray-400 mt-1">Automotive &middot; East Coast</p></div>
             </a>
             <a href="/business/zanzibar-wellness-spa-massage" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                <div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
-                <div class="p-5"><h3 class="font-heading font-bold text-[#1D2A2E] text-base">Zanzibar Wellness Spa &amp; Massage</h3><p class="text-xs text-gray-400 mt-1">Business &middot; Paje</p></div>
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Zanzibar Wellness Spa &amp; Massage</h3><p class="text-xs text-gray-400 mt-1">Business &middot; Paje</p></div>
             </a><!--ssr:end-->
         </div>
 
@@ -156,58 +156,58 @@
         <!-- Empty state -->
         <div id="emptyState" class="hidden text-center py-20">
             <p class="text-4xl mb-4">&#128203;</p>
-            <h3 class="font-heading text-xl font-bold text-[#1D2A2E] mb-2">No listings yet</h3>
+            <h3 class="font-heading text-xl font-bold text-[#15191C] mb-2">No listings yet</h3>
             <p class="text-gray-500 text-sm mb-5">Be the first to list your business in this category.</p>
-            <a href="/" class="inline-block bg-[#0E6E6E] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#b07822] transition-colors">View All Listings</a>
+            <a href="/" class="inline-block bg-[#0A66B2] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#b07822] transition-colors">View All Listings</a>
         </div>
 
         <!-- Other categories -->
         <div id="otherCategories" class="mt-16 pt-12 border-t border-gray-200">
-            <h2 class="font-heading text-xl font-bold text-[#1D2A2E] mb-6">Browse Other Categories</h2>
+            <h2 class="font-heading text-xl font-bold text-[#15191C] mb-6">Browse Other Categories</h2>
             <div id="otherCategoriesGrid" class="flex flex-wrap gap-3">
-                <a href="/directory/accommodation" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors">Accommodation</a>
-                <a href="/directory/activities" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors">Tours &amp; Activities</a>
-                <a href="/directory/automotive" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors">Automotive &amp; Transport</a>
-                <a href="/directory/business" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors">Local Services</a>
-                <a href="/directory/events" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors">Events</a>
-                <a href="/directory/jobs" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors">Jobs</a>
+                <a href="/directory/accommodation" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Accommodation</a>
+                <a href="/directory/activities" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Tours &amp; Activities</a>
+                <a href="/directory/automotive" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Automotive &amp; Transport</a>
+                <a href="/directory/business" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Local Services</a>
+                <a href="/directory/events" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Events</a>
+                <a href="/directory/jobs" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Jobs</a>
             </div>
         </div>
     </main>
 
     <!-- zb-browse-links -->
-    <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+    <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Figtree',system-ui,sans-serif">
         <div style="max-width:80rem;margin:0 auto;padding:28px 16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
             <div>
-                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/directory/accommodation" style="color:#0E6E6E">Accommodation</a></li>
-                    <li><a href="/directory/activities" style="color:#0E6E6E">Tours &amp; activities</a></li>
-                    <li><a href="/directory/automotive" style="color:#0E6E6E">Car hire &amp; transport</a></li>
-                    <li><a href="/directory/business" style="color:#0E6E6E">Local services</a></li>
-                    <li><a href="/directory/events" style="color:#0E6E6E">Events</a></li>
-                    <li><a href="/directory/jobs" style="color:#0E6E6E">Jobs</a></li>
+                    <li><a href="/directory/accommodation" style="color:#0A66B2">Accommodation</a></li>
+                    <li><a href="/directory/activities" style="color:#0A66B2">Tours &amp; activities</a></li>
+                    <li><a href="/directory/automotive" style="color:#0A66B2">Car hire &amp; transport</a></li>
+                    <li><a href="/directory/business" style="color:#0A66B2">Local services</a></li>
+                    <li><a href="/directory/events" style="color:#0A66B2">Events</a></li>
+                    <li><a href="/directory/jobs" style="color:#0A66B2">Jobs</a></li>
                 </ul>
             </div>
             <div>
-                <p style="font-weight:700;color:#1D2A2E;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
                 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
-                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0E6E6E">Flights to Zanzibar</a></li>
-                    <li><a href="/travel-guide/where-to-stay" style="color:#0E6E6E">Where to stay</a></li>
-                    <li><a href="/travel-guide/hotels" style="color:#0E6E6E">Hotels &amp; resorts</a></li>
-                    <li><a href="/travel-guide/tours" style="color:#0E6E6E">Tours &amp; day trips</a></li>
-                    <li><a href="/travel-guide/airport-transfers" style="color:#0E6E6E">Airport transfers</a></li>
-                    <li><a href="/travel-guide" style="color:#0E6E6E">All guides</a></li>
+                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0A66B2">Flights to Zanzibar</a></li>
+                    <li><a href="/travel-guide/where-to-stay" style="color:#0A66B2">Where to stay</a></li>
+                    <li><a href="/travel-guide/hotels" style="color:#0A66B2">Hotels &amp; resorts</a></li>
+                    <li><a href="/travel-guide/tours" style="color:#0A66B2">Tours &amp; day trips</a></li>
+                    <li><a href="/travel-guide/airport-transfers" style="color:#0A66B2">Airport transfers</a></li>
+                    <li><a href="/travel-guide" style="color:#0A66B2">All guides</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-        <footer class="bg-[#0B3C49] text-white mt-10">
+        <footer class="bg-[#15191C] text-white mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex flex-col md:flex-row justify-between gap-8">
                 <div>
-                    <span class="zb-logo zb-logo--light zb-logo--lg mb-3" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0E6E6E"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#F2694B"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <span class="zb-logo zb-logo--light zb-logo--lg mb-3" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                     <p class="text-white/60 text-sm max-w-xs">Zanzibar's trusted business directory and travel guide.</p>
                 </div>
                 <div class="flex flex-wrap gap-x-10 gap-y-4">
@@ -326,7 +326,7 @@
         const href = `/business/${encodeURIComponent(listing.slug || listing.id)}`;
         const area = areaLabel(listing.location) || 'Zanzibar';
         const catLabel = (CATEGORIES[listing.category] && CATEGORIES[listing.category].label) || '';
-        const verified = listing.business_profiles?.verified ? '<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0E6E6E"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
+        const verified = listing.business_profiles?.verified ? '<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0A66B2"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
         return `
         <article class="zb-card" onclick="if(!event.target.closest('a,button'))location.href='${href}'">
             <div class="zb-card-photo">
@@ -477,7 +477,7 @@
             .forEach(([key, data]) => {
                 const a = document.createElement('a');
                 a.href = `/directory/${key}`;
-                a.className = 'inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#1D2A2E] hover:border-[#0E6E6E] hover:text-[#0E6E6E] transition-colors';
+                a.className = 'inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors';
                 a.textContent = `${data.icon} ${data.label}`;
                 otherGrid.appendChild(a);
             });
