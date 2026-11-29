@@ -1317,12 +1317,10 @@
         import { supabase, getBoostedListings, getRegularListings, getListingsCount, getListings, signOut } from './lib/supabase.js';
         import { initPWA } from './lib/pwa.js';
         import { initLanguage, setLanguage, getCurrentLanguage, t } from './lib/i18n.js';
-        import { initLiveInfoWidget } from './lib/live-info-widget.js';
 
         // Ensure DOM is ready before initializing
         function initializeApp() {
             initPWA();
-            initLiveInfoWidget();
             initLanguage();
         }
 

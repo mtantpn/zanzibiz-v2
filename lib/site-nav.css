@@ -4,8 +4,8 @@
 .zb-nav[data-active="webstart"],.zb-nav[data-active="about"]{--ac:#12803E}
 .zb-nav[data-active="directory"]{--ac:#15191C}
 .zb-nav .hidden{display:none!important}
-.zb-nav-in{max-width:1240px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:24px}
-@media(min-width:1024px){.zb-nav-in{padding:0 24px;height:66px}}
+.zb-nav-in{max-width:1280px;margin:0 auto;padding:0 16px;min-height:60px;display:flex;flex-wrap:wrap;align-items:center;column-gap:20px}
+@media(min-width:1024px){.zb-nav-in{padding:0 24px;min-height:66px}}
 .zb-nav-brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
 .zb-nav .zb-logo{display:inline-flex;align-items:center;gap:.4rem;line-height:1}
 .zb-nav .zb-logo svg{height:1.85rem;width:auto}
@@ -63,3 +63,36 @@
   .zb-nav-burger,.zb-nav-panel{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.zb-nav *{transition:none!important}}
+
+/* Stone Town time, weather and currency: inline on wide screens, a slim row below the menu on smaller ones */
+.zb-nav-info{order:10;flex-basis:calc(100% + 32px);display:flex;align-items:center;justify-content:center;gap:6px;height:36px;margin:0 -16px;padding:0 10px;border-top:1px solid #E6E0D3;background:#FBF8F1;font-size:12.5px;color:#3A4247}
+.zb-info-chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 8px;border-radius:999px;color:#3A4247;font:500 12.5px/1 'Figtree',system-ui,sans-serif}
+.zb-info-chip b{font-weight:700;color:#15191C}
+.zb-info-chip svg{width:14px;height:14px;fill:none;stroke:#0A66B2;stroke-width:2;stroke-linecap:round;flex-shrink:0}
+.zb-info-chip:nth-child(2) svg{stroke:#E8BE00}
+.zb-info-lbl{display:none}
+.zb-info-fxwrap{position:relative}
+.zb-info-fxbtn{background:#fff;border:1px solid #E6E0D3;cursor:pointer}
+.zb-info-fxbtn b{color:#12803E}
+.zb-info-fxbtn:hover{border-color:#15191C}
+.zb-info-chev{stroke:#5B6368!important;width:12px!important;height:12px!important}
+.zb-fx{width:250px;padding:14px;right:-40px}
+.zb-fx-h{margin:0 0 10px;font:700 14px/1.2 'Bricolage Grotesque','Figtree',sans-serif;color:#15191C}
+.zb-fx-row{display:flex;gap:6px}
+.zb-fx-row input{flex:1;min-width:0;border:1px solid #D9D2C3;border-radius:8px;padding:9px 10px;font:600 15px/1 'Figtree',system-ui,sans-serif;color:#15191C}
+.zb-fx-row input:focus,.zb-fx-row select:focus{outline:2px solid #0A66B2;outline-offset:1px}
+.zb-fx-row select{border:1px solid #D9D2C3;border-radius:8px;padding:0 8px;font:600 14px 'Figtree',system-ui,sans-serif;background:#fff;color:#15191C}
+.zb-fx-cur{display:flex;align-items:center;padding:0 10px;font:600 14px 'Figtree',sans-serif;color:#5B6368}
+.zb-fx-out{margin:10px 0;font:500 14px 'Figtree',sans-serif;color:#3A4247}
+.zb-fx-out b{font-size:20px;color:#12803E}
+.zb-fx-note{margin:10px 0 0;font-size:11.5px;color:#5B6368;line-height:1.4}
+@media(min-width:360px){.zb-info-lbl{display:inline}}
+@media(min-width:420px){.zb-nav-info{gap:10px}}
+@media(min-width:1024px) and (max-width:1179px){.zb-nav-info{flex-basis:calc(100% + 48px);margin:0 -24px}}
+@media(min-width:1180px){
+  .zb-nav-info{order:0;flex-basis:auto;height:auto;margin:0 0 0 auto;padding:0;border:0;background:none;gap:4px}
+  .zb-nav-end{margin-left:8px}
+  .zb-info-lbl{display:none}
+  .zb-fx{right:0}
+}
+@media(max-width:1179px){.zb-nav-in{column-gap:16px}}
