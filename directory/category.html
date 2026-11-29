@@ -151,7 +151,7 @@
         </div>
 
         <!-- Listings grid (populated by JS) -->
-        <div id="listingsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="listingsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
         <!-- Empty state -->
         <div id="emptyState" class="hidden text-center py-20">
@@ -316,46 +316,34 @@
     }
 
     function renderListingCard(listing) {
-        const img = listing.images && listing.images[0] ? listing.images[0] : '';
-        const photoCount = Array.isArray(listing.images) ? listing.images.filter(Boolean).length : 0;
-        // No photo: show the business initials on a yellow tile instead of a
-        // stock photo that has nothing to do with the business.
-        const initials = String(listing.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-
+        const imgs = Array.isArray(listing.images) ? listing.images.filter(Boolean) : [];
+        const title = escapeHtml(listing.title);
+        const initials = escapeHtml(String(listing.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase());
         const rating = getStarRating(listing.reviews);
-        const ratingHtml = rating
-            ? `<div class="flex items-center gap-1 mt-1">${renderStars(parseFloat(rating.avg))}<span class="text-xs text-gray-500 ml-1">${rating.avg} (${rating.count})</span></div>`
-            : '';
-
-        const verified = listing.business_profiles?.verified
-            ? `<span class="inline-flex items-center gap-1 text-xs bg-green-50 text-green-700 border border-green-100 rounded-full px-2 py-0.5"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Verified</span>`
-            : '';
-
-        const boosted = listing.status === 'boosted' || listing.status === 'featured'
-            ? `<span class="text-xs bg-[#0E6E6E]/10 text-[#0E6E6E] border border-[#0E6E6E]/20 rounded-full px-2 py-0.5 font-medium">Featured</span>`
-            : '';
-
-        const slug = listing.slug || listing.id;
-        const url = `/business/${slug}`;
-
+        const featured = listing.status === 'boosted' || listing.status === 'featured';
+        let wa = String(listing.whatsapp || listing.phone || '').replace(/\D/g, ''); if (wa.startsWith('0')) wa = '255' + wa.slice(1);
+        const tel = String(listing.phone || '').replace(/[^\d+]/g, '');
+        const href = `/business/${encodeURIComponent(listing.slug || listing.id)}`;
+        const area = areaLabel(listing.location) || 'Zanzibar';
+        const catLabel = (CATEGORIES[listing.category] && CATEGORIES[listing.category].label) || '';
+        const verified = listing.business_profiles?.verified ? '<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0E6E6E"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
         return `
-        <a href="${url}" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-            <div class="h-44 bg-cover bg-center relative ${img ? '' : 'bg-[#D8F1EE] flex items-center justify-center'}" ${img ? `style="background-image: url('${encodeURI(img)}')"` : ''}>
-                ${img ? '' : `<span class="text-4xl font-extrabold text-[#1D2A2E]/70" aria-hidden="true">${escapeHtml(initials)}</span>`}
-                ${boosted ? `<div class="absolute top-3 right-3">${boosted}</div>` : ''}
-                ${photoCount > 1 ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-[#0B3C49]/80 text-white text-xs font-semibold">${photoCount} photos</span>` : ''}
+        <article class="zb-card" onclick="if(!event.target.closest('a,button'))location.href='${href}'">
+            <div class="zb-card-photo">
+                ${imgs[0] ? `<img src="${escapeHtml(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
+                ${featured ? '<span class="zb-card-pill">Featured</span>' : ''}
+                ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
             </div>
-            <div class="p-5">
-                <h3 class="font-heading font-bold text-[#1D2A2E] text-base line-clamp-1">${escapeHtml(listing.title)}</h3>
-                ${ratingHtml}
-                ${areaLabel(listing.location) ? `<p class="text-xs text-gray-400 mt-1">&#128205; ${escapeHtml(areaLabel(listing.location))}</p>` : ''}
-                ${listing.description ? `<p class="text-sm text-gray-500 mt-2 line-clamp-2">${escapeHtml(listing.description)}</p>` : ''}
-                <div class="flex items-center gap-2 mt-3">
-                    ${verified}
-                    <span class="text-[#0E6E6E] text-sm font-semibold ml-auto">View →</span>
+            <div class="zb-card-body">
+                <div class="zb-card-meta"><span>${escapeHtml(catLabel ? catLabel + ' · ' + area : area)}</span>${rating ? `<span class="zb-card-rating">★ ${rating.avg} <span>(${rating.count})</span></span>` : ''}</div>
+                <h3 class="zb-card-title"><a href="${href}">${title}</a>${verified}</h3>
+                ${listing.description ? `<p class="zb-card-desc">${escapeHtml(listing.description)}</p>` : ''}
+                <div class="zb-card-actions">
+                    ${wa ? `<a class="zb-btn-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</a>` : `<a class="zb-btn-view" href="${href}">View details</a>`}
+                    ${tel ? `<a class="zb-btn-call" href="tel:${escapeHtml(tel)}" aria-label="Call ${title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>` : ''}
                 </div>
             </div>
-        </a>`;
+        </article>`;
     }
 
     function areaLabel(v) {
@@ -448,7 +436,7 @@
         const { data: listings, error } = await supabase
             .from('listings')
             .select(`
-                id, title, slug, description, category, location, images, status,
+                id, title, slug, description, category, location, images, status, phone, whatsapp, created_at,
                 business_profiles(verified),
                 reviews(rating)
             `)

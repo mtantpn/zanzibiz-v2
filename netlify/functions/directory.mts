@@ -78,23 +78,34 @@ function metaDescription(c: Cat, n: number) {
 }
 
 function card(l: any) {
-  const img = Array.isArray(l.images) ? l.images.find(Boolean) : "";
-  const count = Array.isArray(l.images) ? l.images.filter(Boolean).length : 0;
+  const imgs: string[] = Array.isArray(l.images) ? l.images.filter(Boolean) : [];
   const initials = String(l.title || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w: string) => w[0]).join("").toUpperCase();
+  const href = `/business/${esc(encodeURIComponent(l.slug || l.id))}`;
+  const featured = l.status === "boosted" || l.status === "featured";
+  let wa = String(l.whatsapp || l.phone || "").replace(/\D/g, "");
+  if (wa.startsWith("0")) wa = "255" + wa.slice(1);
+  const tel = String(l.phone || "").replace(/[^\d+]/g, "");
+  const area = areaLabel(l.location) || "Zanzibar";
+  const tick = l.business_profiles?.verified
+    ? `<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0E6E6E"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    : "";
   return `
-            <a href="/business/${esc(encodeURIComponent(l.slug || l.id))}" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
-                ${
-                  img
-                    ? `<div class="relative"><img src="${esc(img)}" alt="${esc(l.title)}" width="600" height="352" loading="lazy" decoding="async" class="w-full h-44 object-cover">${count > 1 ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-full bg-[#0B3C49]/80 text-white text-xs font-semibold">${count} photos</span>` : ""}</div>`
-                    : `<div class="h-44 bg-[#D8F1EE] flex items-center justify-center"><span class="text-4xl font-extrabold text-[#1D2A2E]/70" aria-hidden="true">${esc(initials)}</span></div>`
-                }
-                <div class="p-5">
-                    <h3 class="font-heading font-bold text-[#1D2A2E] text-base line-clamp-1">${esc(l.title)}</h3>
-                    ${areaLabel(l.location) ? `<p class="text-xs text-gray-400 mt-1">${esc(areaLabel(l.location))}</p>` : ""}
-                    ${l.description ? `<p class="text-sm text-gray-500 mt-2 line-clamp-2">${esc(plain(l.description, 140))}</p>` : ""}
-                    ${l.business_profiles?.verified ? `<p class="text-xs text-green-700 mt-3">Verified</p>` : ""}
+            <article class="zb-card">
+                <div class="zb-card-photo">
+                    ${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(l.title)}" width="600" height="450" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${esc(initials)}</span>`}
+                    ${featured ? `<span class="zb-card-pill">Featured</span>` : ""}
+                    ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ""}
                 </div>
-            </a>`;
+                <div class="zb-card-body">
+                    <div class="zb-card-meta"><span>${esc(area)}</span></div>
+                    <h3 class="zb-card-title"><a href="${href}">${esc(l.title)}</a>${tick}</h3>
+                    ${l.description ? `<p class="zb-card-desc">${esc(plain(l.description, 140))}</p>` : ""}
+                    <div class="zb-card-actions">
+                        ${wa ? `<a class="zb-btn-wa" href="https://wa.me/${wa}" rel="nofollow noopener">WhatsApp</a>` : `<a class="zb-btn-view" href="${href}">View details</a>`}
+                        ${tel ? `<a class="zb-btn-call" href="tel:${esc(tel)}" aria-label="Call ${esc(l.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>` : ""}
+                    </div>
+                </div>
+            </article>`;
 }
 
 // Fill the elements the page script would otherwise fill after loading.
@@ -129,7 +140,7 @@ export default async (req: Request, context: Context) => {
   let rows: any[] = [];
   try {
     rows = await db(
-      `listings?select=id,title,slug,description,location,images,status,business_profiles(verified)` +
+      `listings?select=id,title,slug,description,location,images,status,phone,whatsapp,business_profiles(verified)` +
         `&category=eq.${encodeURIComponent(key)}&status=in.(active,boosted,featured)` +
         `&order=status.desc,created_at.desc&limit=60`,
     );
