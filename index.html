@@ -625,37 +625,77 @@
 </script>
 
     <style>
-      /* V2 homepage hero */
-      .v2-hero{background:#fff;padding:96px 16px 32px}
-      .v2-hero-grid{max-width:1280px;margin:0 auto;display:grid;gap:28px;align-items:center}
-      @media(min-width:1024px){.v2-hero{padding:120px 24px 48px}.v2-hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}}
-      .v2-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4B5563}
-      .v2-flag{width:28px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1EB53A 0 33%,#1D2A2E 33% 66%,#00A3DD 66%)}
-      .v2-h1{font-size:clamp(36px,5.2vw,64px);line-height:1.03;letter-spacing:-.03em;color:#1D2A2E;margin:14px 0 16px;max-width:15ch}
-      .v2-mark{background:linear-gradient(transparent 62%,#F2694B 62% 92%,transparent 92%)}
-      .v2-lede{font-size:18px;line-height:1.55;color:#4B5563;max-width:52ch;margin-bottom:24px}
-      .v2-search{display:grid;gap:8px;background:#fff;border:1px solid #E5E7EB;border-radius:24px;padding:8px;box-shadow:0 6px 24px rgba(17,24,39,.10)}
+      /* V3 homepage: Lagoon & Coral */
+      .v3-hero{position:relative;overflow:hidden;background:#0B3C49;padding:120px 16px 112px;text-align:center}
+      @media(min-width:1024px){.v3-hero{padding:168px 24px 150px}}
+      .v3-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+      .v3-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,60,73,.55) 0%,rgba(11,60,73,.35) 45%,rgba(11,60,73,.85) 100%)}
+      .v3-hero-inner{position:relative;z-index:1;max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+      .v3-h1{font-size:clamp(34px,5.4vw,60px);line-height:1.06;letter-spacing:-.03em;color:#fff;margin:0 0 16px;max-width:17ch}
+      .v3-lede{font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:#E3F2F0;max-width:58ch;margin:0 0 28px}
+      .v3-hero .v2-search{width:100%;max-width:820px;text-align:left}
+      .v3-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:#CFE7E4}
+      .v3-proof li::before{content:"✓";color:#7FD3C8;font-weight:800;margin-right:6px}
+      .v3-credit{position:absolute;right:14px;top:72px;z-index:1;font-size:11px;color:rgba(255,255,255,.75)}
+      .v2-search{display:grid;gap:8px;background:#fff;border-radius:24px;padding:8px;box-shadow:0 14px 40px rgba(7,32,40,.35)}
       @media(min-width:640px){.v2-search{grid-template-columns:1.5fr 1fr auto;border-radius:999px;padding:6px 6px 6px 8px;align-items:center}}
-      .v2-field{display:block;padding:8px 16px;border-radius:999px}
-      .v2-field:focus-within{background:#F7F7F7}
-      .v2-field span{display:block;font-size:12px;font-weight:700;color:#1D2A2E}
-      .v2-field input,.v2-field select{width:100%;border:0;background:transparent;font-size:15px;color:#1D2A2E;padding:2px 0;outline:none}
-      @media(min-width:640px){.v2-field-where{border-left:1px solid #E5E7EB;border-radius:0}}
-      .v2-search-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:#F2694B;color:#1D2A2E;font-weight:700;font-size:16px;cursor:pointer;transition:background .15s}
-      .v2-search-btn:hover{background:#E0553A}
+      .v2-field{display:block;padding:8px 18px;border-radius:999px}
+      .v2-field:focus-within{background:#FAF7F2}
+      .v2-field span{display:block;font-size:12px;font-weight:700;color:#0B3C49}
+      .v2-field input,.v2-field select{width:100%;border:0;background:transparent;font-size:16px;color:#1D2A2E;padding:2px 0;outline:none}
+      @media(min-width:640px){.v2-field-where{border-left:1px solid #E7E1D8;border-radius:0}}
+      .v2-search-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:#0E6E6E;color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:background .15s}
+      .v2-search-btn:hover{background:#0A5656}
       .v2-search-btn svg{width:20px;height:20px}
-      .v2-popular{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#6B7280}
-      .v2-popular .quick-chip{background:#fff;border:1px solid #E5E7EB;color:#1D2A2E;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
-      .v2-popular .quick-chip:hover{border-color:#1D2A2E}
-      .v2-proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-size:14px;color:#4B5563;list-style:none;padding:0}
-      .v2-proof b{color:#1D2A2E}
-      .v2-hero-photo{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#E5E7EB}
-      @media(min-width:1024px){.v2-hero-photo{aspect-ratio:4/5}}
-      .v2-hero-photo img{width:100%;height:100%;object-fit:cover}
-      .v2-hero-photo figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap}
-      .v2-place{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1D2A2E;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
-      .v2-place svg{width:14px;height:14px}
-      .v2-credit{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+      .v3-cats-wrap{position:relative;z-index:2;max-width:1240px;margin:-64px auto 0;padding:0 16px}
+      .v3-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid #E7E1D8;border-radius:24px;padding:16px 12px;box-shadow:0 10px 28px rgba(11,60,73,.10)}
+      .v3-cats::-webkit-scrollbar{display:none}
+      @media(min-width:1024px){.v3-cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:20px}}
+      .v3-cat{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px 4px;border-radius:16px;color:#1D2A2E;font-size:13px;font-weight:600;text-align:center;text-decoration:none;transition:background .15s}
+      .v3-cat:hover{background:#FAF7F2;color:#0B3C49}
+      .v3-cat-ic{width:54px;height:54px;border-radius:999px;background:#D8F1EE;color:#0B3C49;display:flex;align-items:center;justify-content:center}
+      .v3-cat-ic svg{width:25px;height:25px}
+      .v3-areas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+      .v3-areas b{font-size:14px;color:#0B3C49;margin-right:4px}
+      .v3-areas a{font-size:14px;font-weight:600;color:#0B3C49;background:#fff;border:1px solid #E7E1D8;border-radius:999px;padding:8px 16px;text-decoration:none}
+      .v3-areas a:hover{border-color:#0E6E6E;color:#0E6E6E}
+      .v3-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+      .v3-head h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;color:#0B3C49;margin:0}
+      .v3-head p{margin:6px 0 0;font-size:15px;color:#5D6B70}
+      .v3-head a{font-weight:700;color:#0E6E6E}
+      .v3-trust{display:grid;gap:12px;grid-template-columns:repeat(1,minmax(0,1fr))}
+      @media(min-width:768px){.v3-trust{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      .v3-trust div{background:#fff;border:1px solid #E7E1D8;border-radius:18px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+      .v3-trust svg{flex-shrink:0;width:40px;height:40px;padding:9px;border-radius:999px;background:#D8F1EE;color:#0B3C49}
+      .v3-trust h3{font-size:16px;color:#0B3C49;margin:0 0 4px}
+      .v3-trust p{font-size:14px;color:#5D6B70;margin:0;line-height:1.5}
+      .zb-card{background:#fff;border:1px solid #E7E1D8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .15s,transform .15s}
+      .zb-card:hover{box-shadow:0 10px 28px rgba(11,60,73,.12);transform:translateY(-2px)}
+      .zb-card-photo{position:relative;aspect-ratio:4/3;background:#D8F1EE;display:flex;align-items:center;justify-content:center}
+      .zb-card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .zb-card-initials{font-size:40px;font-weight:800;color:rgba(11,60,73,.6)}
+      .zb-card-pill{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;color:#1D2A2E;background:#fff;border-radius:999px;padding:5px 10px}
+      .zb-card-count{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:700;color:#fff;background:rgba(11,60,73,.85);border-radius:999px;padding:4px 10px}
+      .zb-card-save{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0B3C49;display:flex;align-items:center;justify-content:center;cursor:pointer}
+      .zb-card-save svg{width:20px;height:20px}
+      .zb-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+      .zb-card-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5D6B70}
+      .zb-card-rating{font-weight:700;color:#1D2A2E;white-space:nowrap}.zb-card-rating span{font-weight:500;color:#5D6B70}
+      .zb-card-title{font-size:17px;font-weight:700;line-height:1.3;color:#1D2A2E;margin:0;display:flex;align-items:center;gap:6px}
+      .zb-card-title a{color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .zb-card-tick{width:16px;height:16px;flex-shrink:0}
+      .zb-card-desc{font-size:13px;color:#5D6B70;margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+      .zb-card-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+      .zb-btn-wa,.zb-btn-view{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+      .zb-btn-wa{background:#1F7A50;color:#fff}.zb-btn-wa:hover{background:#196642;color:#fff}
+      .zb-btn-view{background:#D8F1EE;color:#0B3C49}
+      .zb-btn-wa svg,.zb-btn-call svg{width:17px;height:17px}
+      .zb-btn-call{width:44px;height:44px;flex-shrink:0;border:1.5px solid #C9D3D5;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#0B3C49}
+      .v3-owner{background:#0B3C49;border-radius:28px;padding:40px 24px;display:flex;gap:36px;flex-wrap:wrap;align-items:center}
+      @media(min-width:768px){.v3-owner{padding:56px}}
+      .v3-owner ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;flex:1 1 320px}
+      .v3-owner li{display:flex;gap:14px;align-items:center;color:#fff;font-size:17px;font-weight:600}
+      .v3-owner li span{width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#0E6E6E;display:flex;align-items:center;justify-content:center;font-weight:800}
     </style>
 </head>
 
@@ -794,15 +834,13 @@
         </div>
     </nav>
 
-    <!-- Hero: split layout, local photo (V2 design) -->
-    <section id="hero" class="v2-hero">
-        <div class="v2-hero-grid">
-            <div class="v2-hero-copy">
-                <span class="v2-eyebrow"><span class="v2-flag" aria-hidden="true"></span>Zanzibar’s local business directory</span>
-                <h1 class="v2-h1">Find trusted <span class="v2-mark">local</span> businesses in Zanzibar</h1>
-                <p class="v2-lede">Restaurants, tours, hotels, taxis and local services across Stone Town, Paje, Nungwi and beyond. Message them on WhatsApp in one tap.</p>
-
-                <form class="v2-search" role="search" onsubmit="event.preventDefault(); performSearch();">
+    <!-- Hero: search first, full-bleed local photo (V3 Lagoon & Coral) -->
+    <section id="hero" class="v3-hero">
+        <img class="v3-hero-bg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/1280px-Harvesting_seaweed_in_Jambiani.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/960px-Harvesting_seaweed_in_Jambiani.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/1920px-Harvesting_seaweed_in_Jambiani.jpg 1920w" sizes="100vw" alt="" fetchpriority="high" width="1920" height="1280">
+        <div class="v3-hero-inner">
+            <h1 class="v3-h1">Find and message Zanzibar’s local businesses</h1>
+            <p class="v3-lede">Stays, tours, food, car hire and local services across Stone Town, Nungwi, Paje and beyond. Contact them directly on WhatsApp, with no booking fees.</p>
+            <form class="v2-search" role="search" onsubmit="event.preventDefault(); performSearch();">
                     <label class="v2-field">
                         <span>What</span>
                         <input type="text" id="searchInput" data-i18n-placeholder="hero.searchPlaceholder" placeholder="Restaurant, taxi, fundi…" autocomplete="off">
@@ -810,7 +848,7 @@
                     <label class="v2-field v2-field-where">
                         <span>Where</span>
                         <select id="locationSelect">
-                            <option value="">All Zanzibar</option>
+                            <option value="">Anywhere in Zanzibar</option>
                             <option value="stone-town" data-i18n="locations.stoneTown">Stone Town</option>
                             <option value="nungwi" data-i18n="locations.nungwi">Nungwi</option>
                             <option value="paje" data-i18n="locations.paje">Paje</option>
@@ -823,167 +861,179 @@
                         <span>Search</span>
                     </button>
                 </form>
-
-                <div class="v2-popular">
-                    <span>Popular:</span>
-                    <a href="/directory/business" class="quick-chip" onclick="event.preventDefault(); filterByCategory('business')">Restaurants</a>
-                    <a href="/directory/activities" class="quick-chip" onclick="event.preventDefault(); filterByCategory('activities')">Tours</a>
-                    <a href="/directory/accommodation" class="quick-chip" onclick="event.preventDefault(); filterByCategory('accommodation')">Hotels</a>
-                    <a href="/directory/automotive" class="quick-chip" onclick="event.preventDefault(); filterByCategory('automotive')">Taxis</a>
-                    <a href="/directory/events" class="quick-chip" onclick="event.preventDefault(); filterByCategory('events')">Events</a>
-                </div>
-
-                <ul class="v2-proof">
-                    <li><b>Free</b> for local businesses</li>
-                    <li><b>WhatsApp</b> on every listing</li>
-                    <li><b>Unguja</b> &amp; Pemba</li>
-                </ul>
-            </div>
-            <figure class="v2-hero-photo">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/1280px-Harvesting_seaweed_in_Jambiani.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/960px-Harvesting_seaweed_in_Jambiani.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/1280px-Harvesting_seaweed_in_Jambiani.jpg 1280w" sizes="(min-width: 1024px) 45vw, 100vw" alt="Women harvesting seaweed in the lagoon at Jambiani, Zanzibar" fetchpriority="high" width="1280" height="853">
-                <figcaption>
-                    <span class="v2-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Seaweed farmers, Jambiani</span>
-                    <a class="v2-credit" href="https://commons.wikimedia.org/wiki/File:Harvesting_seaweed_in_Jambiani.jpg" rel="noopener">Photo: Yann Macherez, CC BY-SA 4.0</a>
-                </figcaption>
-            </figure>
+            <ul class="v3-proof">
+                <li>Free for local businesses</li>
+                <li>WhatsApp on every listing</li>
+                <li>Unguja &amp; Pemba</li>
+            </ul>
         </div>
+        <a class="v3-credit" href="https://commons.wikimedia.org/wiki/File:Harvesting_seaweed_in_Jambiani.jpg" rel="noopener">Seaweed farmers, Jambiani. Photo: Yann Macherez, CC BY-SA 4.0</a>
     </section>
 
-    <section class="py-12 px-4 bg-white" id="categories">
+    <section id="categories" class="v3-cats-wrap" aria-labelledby="catsHeading">
+        <h2 id="catsHeading" class="sr-only">Browse by category</h2>
+        <nav class="v3-cats" aria-label="Categories">
+            <a href="/directory/business" class="v3-cat" onclick="event.preventDefault(); filterByCategory('business')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg></span>Eat &amp; drink</a>
+            <a href="/directory/accommodation" class="v3-cat" onclick="event.preventDefault(); filterByCategory('accommodation')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 18v-5a3 3 0 0 0-3-3h-7v4M7 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg></span>Stay</a>
+            <a href="/directory/activities" class="v3-cat" onclick="event.preventDefault(); filterByCategory('activities')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Tours &amp; activities</a>
+            <a href="/directory/automotive" class="v3-cat" onclick="event.preventDefault(); filterByCategory('automotive')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16v-5l2-5h10l2 5v5M3 16h18v2H3zM7 13h1M16 13h1"/></svg></span>Car hire &amp; taxis</a>
+            <a href="/directory/business" class="v3-cat" onclick="event.preventDefault(); filterByCategory('services')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 0-2-2z"/></svg></span>Services</a>
+            <a href="/directory/jobs" class="v3-cat" onclick="event.preventDefault(); filterByCategory('jobs')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span>Jobs</a>
+            <a href="/directory/events" class="v3-cat" onclick="event.preventDefault(); filterByCategory('events')"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>Events</a>
+            <a href="/travel-guide" class="v3-cat"><span class="v3-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg></span>Travel guide</a>
+        </nav>
+        <div class="v3-areas"><b>Browse by area</b><a href="#searchResultsSection" onclick="event.preventDefault(); document.getElementById('locationSelect').value='stone-town'; performSearch();">Stone Town</a><a href="#searchResultsSection" onclick="event.preventDefault(); document.getElementById('locationSelect').value='nungwi'; performSearch();">Nungwi</a><a href="#searchResultsSection" onclick="event.preventDefault(); document.getElementById('locationSelect').value='kendwa'; performSearch();">Kendwa</a><a href="#searchResultsSection" onclick="event.preventDefault(); document.getElementById('locationSelect').value='paje'; performSearch();">Paje</a><a href="#searchResultsSection" onclick="event.preventDefault(); document.getElementById('locationSelect').value='jambiani'; performSearch();">Jambiani</a></div>
+    </section>
+
+    <!-- Category Results Section (Initially Hidden) -->
+    <section class="py-16 px-4" style="background:#FFFFFF;display: none;" id="categoryResultsSection">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-8">
-                <span class="section-label">Explore Zanzibar</span>
-                <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-3">What are you looking for?</h2>
-                <p class="text-gray-500 text-base">Tap a category to browse verified local listings</p>
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2" id="categoryTitle">Category Results</h2>
+                    <p class="text-gray-600" id="categoryDescription">Browsing selected category</p>
+                </div>
+                <button onclick="clearCategoryFilter()" class="text-[#0E6E6E] hover:text-[#0E6E6E]/80 font-semibold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    Clear Filter
+                </button>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-                <!-- Eat & Drink -->
-                <a href="/directory/business" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('business')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#FEF3E8;color:#0E6E6E">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3C4.1 16 4.9 18 6.6 18H17"/>
-                            <circle cx="9" cy="20" r="1" stroke="currentColor" stroke-width="1.5"/>
-                            <circle cx="16" cy="20" r="1" stroke="currentColor" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Eat &amp; Drink</h3>
-                    <p class="text-xs text-gray-400 text-center">Restaurants &amp; cafes</p>
-                </a>
+            <div id="categoryLoadingMessage" class="text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#0E6E6E] border-t-transparent"></div>
+                <p class="mt-4 text-gray-600">Loading listings...</p>
+            </div>
 
-                <!-- Stay -->
-                <a href="/directory/accommodation" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('accommodation')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#E8F0FE;color:#1D2A2E">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21h18M6 21V10l6-6 6 6v11M9 21v-4h6v4"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Stay</h3>
-                    <p class="text-xs text-gray-400 text-center">Hotels &amp; guesthouses</p>
-                </a>
-
-                <!-- Things To Do -->
-                <a href="/directory/activities" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('activities')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#E8F8F4;color:#1A7F45">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 18c0-1.5 1-2.5 2-3 1.5-.5 3.5-1 5-2.5S12 9 13 7.5c1-1.5 2.5-2.5 4-2.5"/>
-                            <ellipse cx="17.5" cy="5.5" rx="1.5" ry="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 19c2-1 4-1.5 6-1.5s4 .5 6 1.5 4 1.5 6 1.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Things To Do</h3>
-                    <p class="text-xs text-gray-400 text-center">Tours &amp; activities</p>
-                </a>
-
-                <!-- Transport -->
-                <a href="/directory/automotive" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('automotive')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#F0F4FF;color:#1D2A2E">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 11L8.5 7h7L17 11M5 11h14a1 1 0 011 1v5H4v-5a1 1 0 011-1z"/>
-                            <circle cx="7.5" cy="17" r="1.5" stroke="currentColor" stroke-width="1.5"/>
-                            <circle cx="16.5" cy="17" r="1.5" stroke="currentColor" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Transport</h3>
-                    <p class="text-xs text-gray-400 text-center">Taxis &amp; rentals</p>
-                </a>
-
-                <!-- Services -->
-                <a href="/directory/business" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('services')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#FEF3E8;color:#0E6E6E">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Services</h3>
-                    <p class="text-xs text-gray-400 text-center">Local professionals</p>
-                </a>
-
-                <!-- Jobs -->
-                <a href="/directory/jobs" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('jobs')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#FDF0F0;color:#D93025">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="4" y="8" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2M4 12h16"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Jobs</h3>
-                    <p class="text-xs text-gray-400 text-center">Work opportunities</p>
-                </a>
-
-                <!-- Events -->
-                <a href="/directory/events" class="category-card p-5 cursor-pointer block" onclick="event.preventDefault(); filterByCategory('events')">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#FFF3E0;color:#E07040">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 3v3m10-3v3M3 10h18"/>
-                            <circle cx="8" cy="14" r="1" fill="currentColor" stroke="none"/>
-                            <circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/>
-                            <circle cx="16" cy="14" r="1" fill="currentColor" stroke="none"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Events</h3>
-                    <p class="text-xs text-gray-400 text-center">What's on</p>
-                </a>
-
-                <!-- Local Info -->
-                <a href="/travel-guide" class="category-card p-5 cursor-pointer block">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:#F0F4F8;color:#6B7A8D">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-brand-gray text-center text-sm mb-1">Local Info</h3>
-                    <p class="text-xs text-gray-400 text-center">Guides &amp; tips</p>
-                </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="categoryListings" style="display: none;">
             </div>
         </div>
     </section>
 
-    <!-- WebStart Promo Band -->
-    <section class="ws-band py-10 px-4">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12 relative z-10">
-            <div class="flex-1 text-center md:text-left">
-                <span class="inline-block text-xs font-bold uppercase tracking-widest mb-3" style="color:#0E6E6E;letter-spacing:0.15em">For Zanzibar Businesses</span>
-                <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-3 leading-snug">
-                    Need a website for your hotel, restaurant, tour, or local service?
-                </h2>
-                <p class="text-white/65 text-base mb-6 max-w-xl">
-                    Get a professionally designed website built for Zanzibar from just <strong class="text-white/90">30,000 TZS/month</strong>. Fast, mobile-first, and ready to bring you new customers.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                    <a href="/webstart" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all" style="background:#F2694B;color:#1D2A2E" onmouseover="this.style.background='#E0553A'" onmouseout="this.style.background='#F2694B'">
-                        Start Your Website
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="/webstart#examples" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold border border-white/20 text-white/80 hover:bg-white/8 transition-colors">
-                        See Examples
-                    </a>
+    <!-- Search Results Section (Initially Hidden) -->
+    <section class="py-16 px-4" style="background:#FFFFFF;display: none;" id="searchResultsSection">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2">Search Results</h2>
+                    <p class="text-gray-600" id="searchDescription">Results for your search</p>
+                </div>
+                <button onclick="clearSearch()" class="text-[#0E6E6E] hover:text-[#0E6E6E]/80 font-semibold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    Clear Search
+                </button>
+            </div>
+
+            <div id="searchLoadingMessage" class="text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#0E6E6E] border-t-transparent"></div>
+                <p class="mt-4 text-gray-600">Searching...</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="searchListings" style="display: none;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Boosted & Featured Listings Hero Section -->
+    <section class="pt-14 pb-6 px-4" id="boostedSection">
+        <div class="max-w-7xl mx-auto">
+            <div class="v3-head">
+                <div>
+                    <h2>Featured in Zanzibar</h2>
+                    <p>Businesses that pay to appear here, always labelled. <a href="/webstart">How featuring works</a></p>
                 </div>
             </div>
-            <div class="hidden md:flex items-center justify-center w-48 flex-shrink-0">
-                <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10" style="width:160px;height:160px">
-                    <img loading="lazy" decoding="async" width="320" height="320" src="https://images.pexels.com/photos/1267357/pexels-photo-1267357.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="Zanzibar business website" class="w-full h-full object-cover">
+
+            <div id="boostedLoadingMessage" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="/business/nails-artist-1781101942970" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
+                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Nails Artist</h3><p class="text-xs text-gray-500 mt-1">Business &middot; Nungwi</p></div>
+                </a>
+                <a href="/business/reservation-executive-1773859129790" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
+                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Reservation Executive</h3><p class="text-xs text-gray-500 mt-1">Jobs &middot; Stone Town</p></div>
+                </a>
+                <a href="/business/web-designer-1773857964056" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
+                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Web Designer</h3><p class="text-xs text-gray-500 mt-1">Jobs &middot; Stone Town</p></div>
+                </a>
+                <a href="/business/safari-1773857277811" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
+                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Safari Tours</h3><p class="text-xs text-gray-500 mt-1">Activities &middot; Stone Town</p></div>
+                </a>
+                <a href="/business/tour-organizer-1773857358727" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
+                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Tour Organizer</h3><p class="text-xs text-gray-500 mt-1">Activities &middot; Stone Town</p></div>
+                </a>
+                <a href="/business/tiki-beach-club-resort-1781949552213" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
+                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Tiki Beach Club &amp; Resort</h3><p class="text-xs text-gray-500 mt-1">Accommodation &middot; Paje</p></div>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="boostedListings" style="display: none;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Regular Listings Section -->
+    <section class="py-10 px-4" id="regularSection">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl md:text-3xl font-bold mb-2" style="color:#0B3C49">All Zanzibar businesses</h2>
+                    <p class="text-gray-600" id="listingCount">Browse our complete Zanzibar business directory</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm text-gray-600">View:</span>
+                    <button id="gridViewBtn" class="p-2 rounded-lg bg-gray-100 hover:bg-brand-orange hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM13 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2z"/>
+                        </svg>
+                    </button>
+                    <button id="listViewBtn" class="p-2 rounded-lg hover:bg-brand-orange hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="regularLoadingMessage" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="/business/stone-town-heritage-house" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Stone Town Heritage House</p><p class="text-xs text-gray-400 mt-0.5">Accommodation &middot; Stone Town</p></div></a>
+                <a href="/business/family-paradise-resort" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Family Paradise Resort</p><p class="text-xs text-gray-400 mt-0.5">Accommodation &middot; Kiwengwa</p></div></a>
+                <a href="/business/nathero-car-rental-1776695285351" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Nathero Car Rental</p><p class="text-xs text-gray-400 mt-0.5">Automotive &middot; East Coast</p></div></a>
+                <a href="/business/proud-zanzibar-tours-1774934113113" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Proud Zanzibar Tours</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Stone Town</p></div></a>
+                <a href="/business/ocean-breeze-diving-center" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Ocean Breeze Diving Center</p><p class="text-xs text-gray-400 mt-0.5">Business &middot; Nungwi</p></div></a>
+                <a href="/business/zanzibar-wellness-spa-massage" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Zanzibar Wellness Spa &amp; Massage</p><p class="text-xs text-gray-400 mt-0.5">Business &middot; Paje</p></div></a>
+                <a href="/business/zanzibar-spice-paradise-tours" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Zanzibar Spice Paradise Tours</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Stone Town</p></div></a>
+                <a href="/business/u-trip-1776695089031" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">U Trip Transport</p><p class="text-xs text-gray-400 mt-0.5">Automotive &middot; East Coast</p></div></a>
+                <a href="/business/captain-safari-blue-1776700057250" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Captain Safari Blue</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Safari Blue</p></div></a>
+                <a href="/business/jozani-forest-monkey-tour" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Jozani Forest Monkey Tour</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Jozani</p></div></a>
+                <a href="/business/paradise-beach-bungalows" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Paradise Beach Bungalows</p><p class="text-xs text-gray-400 mt-0.5">Accommodation &middot; Paje</p></div></a>
+                <a href="/business/sunset-dhow-cruise-experience" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Sunset Dhow Cruise Experience</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Stone Town</p></div></a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="regularListingsGrid" style="display: none;">
+            </div>
+
+            <div class="space-y-3" id="regularListingsList" style="display: none;">
+            </div>
+
+            <!-- Pagination -->
+            <div id="paginationContainer" class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4" style="display: none;">
+                <p class="text-sm text-gray-600" id="paginationInfo"></p>
+                <div class="flex items-center gap-2">
+                    <button id="prevPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                        ← Previous
+                    </button>
+                    <div id="pageNumbers" class="flex items-center gap-1"></div>
+                    <button id="nextPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                        Next →
+                    </button>
                 </div>
             </div>
         </div>
@@ -1065,54 +1115,69 @@
         </div>
     </section>
 
-    <!-- Category Results Section (Initially Hidden) -->
-    <section class="py-16 px-4" style="background:#FFFFFF;display: none;" id="categoryResultsSection">
+    <!-- Blog Snippet Section -->
+    <section class="py-6 px-4" style="background:#F7F7F7" id="blogSnippetSection">
         <div class="max-w-7xl mx-auto">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2" id="categoryTitle">Category Results</h2>
-                    <p class="text-gray-600" id="categoryDescription">Browsing selected category</p>
-                </div>
-                <button onclick="clearCategoryFilter()" class="text-[#0E6E6E] hover:text-[#0E6E6E]/80 font-semibold flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                    Clear Filter
-                </button>
-            </div>
-
-            <div id="categoryLoadingMessage" class="text-center py-12">
-                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#0E6E6E] border-t-transparent"></div>
-                <p class="mt-4 text-gray-600">Loading listings...</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="categoryListings" style="display: none;">
+            <div id="blogSnippetContent" class="hidden">
+                <!-- Blog snippet will be dynamically inserted here -->
             </div>
         </div>
     </section>
 
-    <!-- Search Results Section (Initially Hidden) -->
-    <section class="py-16 px-4" style="background:#FFFFFF;display: none;" id="searchResultsSection">
+    <section class="py-10 px-4" id="about">
         <div class="max-w-7xl mx-auto">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2">Search Results</h2>
-                    <p class="text-gray-600" id="searchDescription">Results for your search</p>
+            <h2 class="sr-only">Why use ZanziBiz</h2>
+            <div class="v3-trust">
+                <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span><h3>Checked contact details</h3><p>We confirm each business’s phone and WhatsApp number before it goes live.</p></span></div>
+                <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg><span><h3>Message them directly</h3><p>WhatsApp or call the business yourself. No middleman and no booking fees.</p></span></div>
+                <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span><h3>Local to Zanzibar</h3><p>Only businesses on Unguja and Pemba, sorted by area so you can find what’s near you.</p></span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-4" id="ownerCta">
+        <div class="max-w-7xl mx-auto v3-owner">
+            <div style="flex:1 1 420px">
+                <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#7FD3C8">For business owners</p>
+                <h2 class="text-3xl md:text-4xl mb-6" style="color:#fff;line-height:1.15">Own a business in Zanzibar? Get found by visitors.</h2>
+                <div class="flex flex-wrap gap-3">
+                    <a href="/auth/signup.html" class="inline-block px-7 py-3.5 rounded-full font-bold" style="background:#F2694B;color:#1D2A2E">List your business free</a>
+                    <a href="/webstart" class="inline-block px-7 py-3.5 rounded-full font-bold" style="color:#fff;border:1.5px solid #7FD3C8">Get a website with WebStart</a>
                 </div>
-                <button onclick="clearSearch()" class="text-[#0E6E6E] hover:text-[#0E6E6E]/80 font-semibold flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                    Clear Search
-                </button>
             </div>
+            <ol>
+                <li><span>1</span>Add your business in a few minutes</li>
+                <li><span>2</span>We check your contact details</li>
+                <li><span>3</span>Customers message you on WhatsApp</li>
+            </ol>
+        </div>
+    </section>
 
-            <div id="searchLoadingMessage" class="text-center py-12">
-                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#0E6E6E] border-t-transparent"></div>
-                <p class="mt-4 text-gray-600">Searching...</p>
+    <!-- WebStart Promo Band -->
+    <section class="ws-band py-10 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12 relative z-10">
+            <div class="flex-1 text-center md:text-left">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest mb-3" style="color:#0E6E6E;letter-spacing:0.15em">For Zanzibar Businesses</span>
+                <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-3 leading-snug">
+                    Need a website for your hotel, restaurant, tour, or local service?
+                </h2>
+                <p class="text-white/65 text-base mb-6 max-w-xl">
+                    Get a professionally designed website built for Zanzibar from just <strong class="text-white/90">30,000 TZS/month</strong>. Fast, mobile-first, and ready to bring you new customers.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                    <a href="/webstart" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all" style="background:#F2694B;color:#1D2A2E" onmouseover="this.style.background='#E0553A'" onmouseout="this.style.background='#F2694B'">
+                        Start Your Website
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="/webstart#examples" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold border border-white/20 text-white/80 hover:bg-white/8 transition-colors">
+                        See Examples
+                    </a>
+                </div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="searchListings" style="display: none;">
+            <div class="hidden md:flex items-center justify-center w-48 flex-shrink-0">
+                <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10" style="width:160px;height:160px">
+                    <img loading="lazy" decoding="async" width="320" height="320" src="https://images.pexels.com/photos/1267357/pexels-photo-1267357.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="Zanzibar business website" class="w-full h-full object-cover">
+                </div>
             </div>
         </div>
     </section>
@@ -1210,185 +1275,6 @@
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Boosted & Featured Listings Hero Section -->
-    <section class="py-12 px-4" style="background:#FFFFFF" id="boostedSection">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-10">
-                <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full mb-4" style="background:linear-gradient(135deg,#1D2A2E,#2E3A3F);color:white">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                    <span class="font-bold" style="font-family:'Plus Jakarta Sans',sans-serif">FEATURED</span>
-                </div>
-                <h2 class="font-display text-3xl md:text-5xl font-bold text-brand-gray mb-3">Boosted & Featured Businesses</h2>
-                <p class="text-gray-600 text-lg">Top businesses with verified quality and service</p>
-            </div>
-
-            <div id="boostedLoadingMessage" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <a href="/business/nails-artist-1781101942970" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
-                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Nails Artist</h3><p class="text-xs text-gray-500 mt-1">Business &middot; Nungwi</p></div>
-                </a>
-                <a href="/business/reservation-executive-1773859129790" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
-                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Reservation Executive</h3><p class="text-xs text-gray-500 mt-1">Jobs &middot; Stone Town</p></div>
-                </a>
-                <a href="/business/web-designer-1773857964056" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
-                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Web Designer</h3><p class="text-xs text-gray-500 mt-1">Jobs &middot; Stone Town</p></div>
-                </a>
-                <a href="/business/safari-1773857277811" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
-                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Safari Tours</h3><p class="text-xs text-gray-500 mt-1">Activities &middot; Stone Town</p></div>
-                </a>
-                <a href="/business/tour-organizer-1773857358727" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
-                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Tour Organizer</h3><p class="text-xs text-gray-500 mt-1">Activities &middot; Stone Town</p></div>
-                </a>
-                <a href="/business/tiki-beach-club-resort-1781949552213" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                    <div class="h-40 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-40"></div>
-                    <div class="p-4"><h3 class="font-semibold text-[#1D2A2E]">Tiki Beach Club &amp; Resort</h3><p class="text-xs text-gray-500 mt-1">Accommodation &middot; Paje</p></div>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="boostedListings" style="display: none;">
-            </div>
-        </div>
-    </section>
-
-    <!-- Blog Snippet Section -->
-    <section class="py-6 px-4" style="background:#F7F7F7" id="blogSnippetSection">
-        <div class="max-w-7xl mx-auto">
-            <div id="blogSnippetContent" class="hidden">
-                <!-- Blog snippet will be dynamically inserted here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Regular Listings Section -->
-    <section class="py-12 px-4 bg-white" id="regularSection">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray mb-2">Complete Business Directory</h2>
-                    <p class="text-gray-600" id="listingCount">Browse our complete Zanzibar business directory</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span class="text-sm text-gray-600">View:</span>
-                    <button id="gridViewBtn" class="p-2 rounded-lg bg-gray-100 hover:bg-brand-orange hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM13 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2z"/>
-                        </svg>
-                    </button>
-                    <button id="listViewBtn" class="p-2 rounded-lg hover:bg-brand-orange hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <div id="regularLoadingMessage" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <a href="/business/stone-town-heritage-house" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Stone Town Heritage House</p><p class="text-xs text-gray-400 mt-0.5">Accommodation &middot; Stone Town</p></div></a>
-                <a href="/business/family-paradise-resort" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Family Paradise Resort</p><p class="text-xs text-gray-400 mt-0.5">Accommodation &middot; Kiwengwa</p></div></a>
-                <a href="/business/nathero-car-rental-1776695285351" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Nathero Car Rental</p><p class="text-xs text-gray-400 mt-0.5">Automotive &middot; East Coast</p></div></a>
-                <a href="/business/proud-zanzibar-tours-1774934113113" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Proud Zanzibar Tours</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Stone Town</p></div></a>
-                <a href="/business/ocean-breeze-diving-center" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Ocean Breeze Diving Center</p><p class="text-xs text-gray-400 mt-0.5">Business &middot; Nungwi</p></div></a>
-                <a href="/business/zanzibar-wellness-spa-massage" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Zanzibar Wellness Spa &amp; Massage</p><p class="text-xs text-gray-400 mt-0.5">Business &middot; Paje</p></div></a>
-                <a href="/business/zanzibar-spice-paradise-tours" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Zanzibar Spice Paradise Tours</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Stone Town</p></div></a>
-                <a href="/business/u-trip-1776695089031" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">U Trip Transport</p><p class="text-xs text-gray-400 mt-0.5">Automotive &middot; East Coast</p></div></a>
-                <a href="/business/captain-safari-blue-1776700057250" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Captain Safari Blue</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Safari Blue</p></div></a>
-                <a href="/business/jozani-forest-monkey-tour" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Jozani Forest Monkey Tour</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Jozani</p></div></a>
-                <a href="/business/paradise-beach-bungalows" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Paradise Beach Bungalows</p><p class="text-xs text-gray-400 mt-0.5">Accommodation &middot; Paje</p></div></a>
-                <a href="/business/sunset-dhow-cruise-experience" class="block bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"><div class="h-28 bg-gradient-to-br from-[#0B3C49] to-[#2d5a6e] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-10 opacity-30"></div><div class="p-3"><p class="font-semibold text-sm text-[#1D2A2E] line-clamp-1">Sunset Dhow Cruise Experience</p><p class="text-xs text-gray-400 mt-0.5">Activities &middot; Stone Town</p></div></a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="regularListingsGrid" style="display: none;">
-            </div>
-
-            <div class="space-y-3" id="regularListingsList" style="display: none;">
-            </div>
-
-            <!-- Pagination -->
-            <div id="paginationContainer" class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4" style="display: none;">
-                <p class="text-sm text-gray-600" id="paginationInfo"></p>
-                <div class="flex items-center gap-2">
-                    <button id="prevPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
-                        ← Previous
-                    </button>
-                    <div id="pageNumbers" class="flex items-center gap-1"></div>
-                    <button id="nextPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
-                        Next →
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-16 px-4" style="background:#F7F7F7" id="about">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-4" data-i18n="about.title">Why Choose ZanziBiz?</h2>
-                <p class="text-gray-600 text-lg" data-i18n="about.subtitle">The best way to discover local businesses in Zanzibar. <a href="/auth/signup.html" class="font-medium transition-colors" style="color:#0E6E6E">List your business</a> or <a href="/directory" class="font-medium transition-colors" style="color:#1A7F45">browse our directory</a> to get started.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style="background:#FEF3E8">
-                        <svg class="w-10 h-10" style="color:#0E6E6E" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-2xl font-bold text-brand-gray mb-3" data-i18n="about.feature1Title">Verified Businesses</h3>
-                    <p class="text-gray-600" data-i18n="about.feature1Desc">All <a href="/directory" class="hover:underline" style="color:#0E6E6E">listings</a> are verified to ensure quality and authenticity. <a href="/travel-guide" class="hover:underline" style="color:#1A7F45">Learn more</a> about our verification process.</p>
-                </div>
-
-                <div class="text-center">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style="background:#E8F8F4">
-                        <svg class="w-10 h-10" style="color:#1A7F45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-2xl font-bold text-brand-gray mb-3" data-i18n="about.feature2Title">Real Reviews</h3>
-                    <p class="text-gray-600" data-i18n="about.feature2Desc">Read genuine reviews from real customers to make informed decisions</p>
-                </div>
-
-                <div class="text-center">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style="background:#FEF3E8">
-                        <svg class="w-10 h-10" style="color:#0E6E6E" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-2xl font-bold text-brand-gray mb-3" data-i18n="about.feature3Title">Quick & Easy</h3>
-                    <p class="text-gray-600" data-i18n="about.feature3Desc">Find what you need instantly with our powerful search and filters</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Second WebStart CTA -->
-    <section class="py-10 px-4" style="background:#F7F7F7">
-        <div class="max-w-3xl mx-auto text-center">
-            <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#0E6E6E">Zanzibar WebStart</p>
-            <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray mb-3">Get your business online today</h2>
-            <p class="text-gray-500 mb-6">Professional websites for Zanzibar hotels, restaurants, tour operators &amp; local services. Starting at 30,000 TZS/month.</p>
-            <a href="/webstart" class="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold transition-colors" style="background:#1D2A2E;color:white" onmouseover="this.style.background='#111618'" onmouseout="this.style.background='#1D2A2E'">
-                Learn More About WebStart
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-        </div>
-    </section>
-
-    <section class="py-16 px-4" style="background:#F2694B;color:#1D2A2E">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl md:text-4xl mb-4" style="color:#1D2A2E" data-i18n="cta.title">Ready to Grow Your Business?</h2>
-            <p class="text-lg md:text-xl mb-8" style="color:#1D2A2E" data-i18n="cta.description">Join hundreds of businesses already on ZanziBiz and reach thousands of potential customers</p>
-            <a href="/auth/signup.html" class="inline-block px-8 py-4 rounded-full font-semibold transition-colors" style="background:#1D2A2E;color:#fff" data-i18n="cta.button">
-                List Your Business Free
-            </a>
         </div>
     </section>
 
@@ -1865,89 +1751,55 @@
             return badges;
         }
 
-        function renderBoostedCard(listing) {
+        const zbEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        const ZB_CATS = { business: 'Eat & drink', accommodation: 'Stay', activities: 'Tours & activities', automotive: 'Car hire & taxis', services: 'Services', jobs: 'Jobs', events: 'Events', 'real-estate': 'Real estate', shopping: 'Shopping', health: 'Health' };
+        const ZB_AREAS = { 'stone-town': 'Stone Town', nungwi: 'Nungwi', kendwa: 'Kendwa', paje: 'Paje', jambiani: 'Jambiani', matemwe: 'Matemwe', michamvi: 'Michamvi', fumba: 'Fumba', kiwengwa: 'Kiwengwa', bwejuu: 'Bwejuu' };
+        function zbWa(n) { let d = String(n || '').replace(/\D/g, ''); if (!d) return ''; if (d.startsWith('0')) d = '255' + d.slice(1); return d; }
+        function zbRating(listing) {
+            const r = Array.isArray(listing.reviews) ? listing.reviews.map(x => Number(x.rating)).filter(x => x > 0) : [];
+            if (!r.length) return '';
+            return `<span class="zb-card-rating">★ ${(r.reduce((a, b) => a + b, 0) / r.length).toFixed(1)} <span>(${r.length})</span></span>`;
+        }
+        function v3Card(listing, featured) {
             listingsCache.set(listing.id, listing);
+            const imgs = Array.isArray(listing.images) ? listing.images.filter(Boolean) : [];
+            const title = zbEsc(listing.title);
+            const cat = zbEsc(ZB_CATS[listing.category] || String(listing.category || '').replace(/-/g, ' '));
+            const area = zbEsc(ZB_AREAS[listing.location] || listing.location || 'Zanzibar');
+            const initials = zbEsc(String(listing.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase());
+            const pill = featured || listing.status === 'boosted' || listing.status === 'featured'
+                ? '<span class="zb-card-pill">Featured</span>'
+                : (isNewListing(listing.created_at) ? '<span class="zb-card-pill">New</span>' : '');
+            const wa = zbWa(listing.whatsapp || listing.phone);
+            const tel = String(listing.phone || '').replace(/[^\d+]/g, '');
+            const verified = listing.business_profiles?.verified ? '<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0E6E6E"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
+            const href = `/business/${encodeURIComponent(listing.slug || listing.id)}`;
             return `
-                <div class="boosted-card bg-white rounded-xl overflow-hidden cursor-pointer" onclick="viewListingDetail('${listing.id}')">
-                    <div class="h-56 bg-gradient-to-br from-gray-200 to-gray-300 relative">
-                        ${listing.images && listing.images[0] ?
-                            `<img src="${listing.images[0]}" alt="${listing.title}" class="w-full h-full object-cover" loading="lazy">` :
-                            `<div class="w-full h-full flex items-center justify-center bg-[#D8F1EE]">
-                                <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="w-32 h-32 object-contain opacity-60">
-                            </div>`
-                        }
-                        ${renderBadges(listing)}
-                        <button onclick="event.stopPropagation(); toggleFavorite('${listing.id}')" id="fav-btn-${listing.id}" class="favorite-btn absolute bottom-3 right-3 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-10">
-                            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                            </svg>
+                <article class="zb-card" onclick="viewListingDetail('${listing.id}')">
+                    <div class="zb-card-photo">
+                        ${imgs[0] ? `<img src="${zbEsc(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
+                        ${pill}
+                        ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
+                        <button type="button" onclick="event.stopPropagation(); toggleFavorite('${listing.id}')" id="fav-btn-${listing.id}" class="favorite-btn zb-card-save" aria-label="Save ${title}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
                         </button>
                     </div>
-                    <div class="p-6">
-                        <div class="flex items-start justify-between mb-3">
-                            <h3 class="font-bold text-xl text-brand-gray"><a href="/business/${listing.slug || listing.id}" class="hover:text-[#0E6E6E] transition-colors" onclick="event.preventDefault(); viewListingDetail('${listing.id}')">${listing.title}</a></h3>
-                            ${listing.business_profiles?.verified ?
-                                '<svg class="w-6 h-6 text-brand-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>' :
-                                ''
-                            }
-                        </div>
-                        <p class="text-gray-600 mb-4 line-clamp-3">${listing.description || 'No description available'}</p>
-                        <div class="flex items-center justify-between text-sm mb-4">
-                            <span class="text-gray-600 capitalize font-medium">${listing.category}</span>
-                            <span class="text-gray-600">${listing.location || 'Zanzibar'}</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-4 border-t border-gray-200">
-                            <div class="flex items-center space-x-1">
-                                <svg class="w-5 h-5 text-[#0E6E6E] fill-current" viewBox="0 0 20 20">
-                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                                </svg>
-                                <span class="font-bold text-lg">${listing.rating || '4.5'}</span>
-                                <span class="text-gray-500">(${listing.review_count || 0})</span>
-                            </div>
-                            <button onclick='viewListingDetail(${JSON.stringify(listing)})' class="bg-brand-orange text-[#1D2A2E] px-6 py-2 rounded-lg hover:bg-[#E0553A]/90 transition-colors font-semibold">
-                                View Details
-                            </button>
+                    <div class="zb-card-body">
+                        <div class="zb-card-meta"><span>${cat} · ${area}</span>${zbRating(listing)}</div>
+                        <h3 class="zb-card-title"><a href="${href}" onclick="event.preventDefault(); event.stopPropagation(); viewListingDetail('${listing.id}')">${title}</a>${verified}</h3>
+                        ${listing.description ? `<p class="zb-card-desc">${zbEsc(listing.description)}</p>` : ''}
+                        <div class="zb-card-actions">
+                            ${wa ? `<a class="zb-btn-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</a>` : `<a class="zb-btn-view" href="${href}" onclick="event.stopPropagation()">View details</a>`}
+                            ${tel ? `<a class="zb-btn-call" href="tel:${zbEsc(tel)}" aria-label="Call ${title}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>` : ''}
                         </div>
                     </div>
-                </div>
+                </article>
             `;
         }
 
-        function renderGridCard(listing) {
-            listingsCache.set(listing.id, listing);
-            return `
-                <div class="listing-card bg-white rounded-xl shadow-sm overflow-hidden cursor-pointer" onclick="viewListingDetail('${listing.id}')">
-                    <div class="h-40 bg-gradient-to-br from-gray-200 to-gray-300 relative">
-                        ${listing.images && listing.images[0] ?
-                            `<img src="${listing.images[0]}" alt="${listing.title}" class="w-full h-full object-cover" loading="lazy">` :
-                            `<div class="w-full h-full flex items-center justify-center bg-[#D8F1EE]">
-                                <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="w-20 h-20 object-contain opacity-60">
-                            </div>`
-                        }
-                        ${renderBadges(listing)}
-                        <button onclick="event.stopPropagation(); toggleFavorite('${listing.id}')" id="fav-btn-${listing.id}" class="favorite-btn absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-10">
-                            <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-start justify-between mb-2">
-                            <h3 class="font-semibold text-base text-brand-gray line-clamp-1"><a href="/business/${listing.slug || listing.id}" class="hover:text-[#0E6E6E] transition-colors" onclick="event.preventDefault(); viewListingDetail('${listing.id}')">${listing.title}</a></h3>
-                            ${listing.business_profiles?.verified ?
-                                '<svg class="w-4 h-4 text-brand-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>' :
-                                ''
-                            }
-                        </div>
-                        <p class="text-gray-600 text-xs mb-2 line-clamp-2">${listing.description || 'No description'}</p>
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-gray-500 capitalize">${listing.category}</span>
-                            <span class="text-gray-500">${listing.location || 'Zanzibar'}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
+        function renderBoostedCard(listing) { return v3Card(listing, true); }
+
+        function renderGridCard(listing) { return v3Card(listing, false); }
 
         function renderListCard(listing) {
             listingsCache.set(listing.id, listing);
@@ -1981,8 +1833,7 @@
                                 <svg class="w-4 h-4 text-[#0E6E6E] fill-current" viewBox="0 0 20 20">
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                                 </svg>
-                                <span class="font-semibold">${listing.rating || '4.5'}</span>
-                                <span class="text-gray-500 text-xs">(${listing.review_count || 0})</span>
+                                <span class="font-semibold">${zbRating(listing) || 'New'}</span>
                             </div>
                             <a href="#" class="text-[#0E6E6E] hover:text-[#0E6E6E]/80 font-medium text-sm">View Details →</a>
                         </div>
@@ -1993,7 +1844,7 @@
 
         async function loadBoostedListings() {
             try {
-                const listings = await getBoostedListings({ limit: 6 });
+                const listings = await getBoostedListings({ limit: 8 });
                 const container = document.getElementById('boostedListings');
                 const loading = document.getElementById('boostedLoadingMessage');
 
