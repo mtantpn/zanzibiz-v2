@@ -11,7 +11,7 @@ const CATEGORIES: [string, string][] = [
   ["accommodation", "Accommodation"],
   ["activities", "Activities & Tours"],
   ["business", "Business & Services"],
-  ["automotive", "Automotive"],
+  ["automotive", "Car hire & taxis"],
   ["events", "Events"],
   ["jobs", "Jobs"],
   ["useful-info", "Useful Info"],

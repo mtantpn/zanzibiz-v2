@@ -586,8 +586,16 @@
                     "@type": "ImageObject",
                     "url": "https://zanzibiz.com/brand/icon-512.png"
                 },
-                "description": "Zanzibar's local business directory and travel guide.",
-                "areaServed": { "@type": "AdministrativeArea", "name": "Zanzibar, Tanzania" },
+                "description": "ZanziBiz is an online directory of small businesses in Zanzibar, Tanzania, with a free travel guide for visitors.",
+                "email": "hello@zanzibiz.com",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "customer support",
+                    "email": "hello@zanzibiz.com",
+                    "telephone": "+255651532484",
+                    "availableLanguage": ["English"]
+                },
+                "areaServed": { "@type": "Place", "name": "Zanzibar, Tanzania" },
                 "sameAs": [
                     "https://www.facebook.com/zanzibiz",
                     "https://www.instagram.com/zanzibiz",
@@ -615,13 +623,17 @@
     </script>
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L"></script>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-VG23SGJ38L');
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
 </script>
 
     <style>
@@ -1426,7 +1438,7 @@
             </div>
 
             <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-white/60 text-sm" data-i18n="footer.copyright">&copy; 2025 ZanziBiz. All rights reserved. Made with love in Zanzibar</p>
+                <p class="text-white/60 text-sm" data-i18n="footer.copyright">&copy; 2026 ZanziBiz. All rights reserved. Made with love in Zanzibar</p>
                 <!-- Social links in footer -->
                 <div class="flex items-center gap-4">
                     <a href="https://www.facebook.com/zanzibiz" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white/40 hover:text-white transition-colors">

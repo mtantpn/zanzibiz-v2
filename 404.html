@@ -20,6 +20,18 @@
         .zb-search input { flex: 1; min-width: 0; border: 1px solid #E5E7EB; border-radius: 999px; padding: 12px 18px; font-size: 16px; }
         .zb-search button { background: #FCD116; color: #15191C; font-weight: 700; border-radius: 999px; padding: 12px 22px; }
     </style>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
+</script>
 </head>
 <body>
     <nav class="bg-white shadow-sm">

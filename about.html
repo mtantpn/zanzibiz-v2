@@ -45,7 +45,7 @@
                 "@id": "https://zanzibiz.com/#organization",
                 "name": "ZanziBiz",
                 "url": "https://zanzibiz.com/",
-                "logo": "https://zanzibiz.com/brand/icon-512.png",
+                "logo": { "@type": "ImageObject", "url": "https://zanzibiz.com/brand/icon-512.png" },
                 "description": "ZanziBiz is an online directory of small businesses in Zanzibar, Tanzania, with a free travel guide for visitors.",
                 "email": "hello@zanzibiz.com",
                 "contactPoint": {
@@ -56,7 +56,7 @@
                     "availableLanguage": ["English"]
                 },
                 "areaServed": { "@type": "Place", "name": "Zanzibar, Tanzania" },
-                "sameAs": ["https://www.facebook.com/zanzibiz", "https://www.instagram.com/zanzibiz"]
+                "sameAs": ["https://www.facebook.com/zanzibiz", "https://www.instagram.com/zanzibiz", "https://www.tiktok.com/@zanzibiz.com"]
             },
             {
                 "@type": "AboutPage",
@@ -71,6 +71,18 @@
         ]
     }
     </script>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
+</script>
 </head>
 <body>
     <nav class="bg-white shadow-sm sticky top-0 z-50">
@@ -188,7 +200,7 @@
                 <a href="/terms" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Terms</a>
                 <a href="/affiliate" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
             </div>
-            <div class="mt-4 text-center text-xs" style="color: #64748B;">&copy; 2025 ZanziBiz. All rights reserved.</div>
+            <div class="mt-4 text-center text-xs" style="color: #64748B;">&copy; 2026 ZanziBiz. All rights reserved.</div>
         </div>
     </footer>
 </body>

@@ -2,7 +2,7 @@
 // links 301 here, see public/_redirects) with the full article
 // text and Article structured data. Unknown slugs get a real 404.
 import type { Config, Context } from "@netlify/functions";
-import { db, esc, plain, safeHtml, rewriteHead, fillPlaceholder, template, htmlResponse, SITE } from "./_lib/seo.mts";
+import { db, esc, plain, safeHtml, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
 import { ORG_ID, isoDate, longDate } from "./_lib/aio.mts";
 
 export default async (req: Request, context: Context) => {
@@ -16,7 +16,7 @@ export default async (req: Request, context: Context) => {
     );
   } catch (err) {
     console.error("guide render:", err);
-    return htmlResponse(page, 200, 60);
+    return unavailableResponse(page); // temporary: crawlers retry, visitors still get the client-side page
   }
   const p = rows[0];
   if (!p) {
@@ -100,6 +100,9 @@ export default async (req: Request, context: Context) => {
     jsonLd: [article, crumbs],
   });
   html = fillPlaceholder(html, body);
+  // The server article has the page's h1; the client view's title (unused
+  // when the page is server-rendered) must not be a second one.
+  html = html.replace(/<h1 id="postTitle"([^>]*)><\/h1>/, '<div id="postTitle"$1></div>');
   return htmlResponse(html);
 };
 

@@ -1353,6 +1353,18 @@
     .hero-trust-pill .pill-dot,.hero-trust-pill .pill-dot.green{background:#5DD28A!important;border-radius:1px!important}
     .stats-bar,.hero-stats{background:#FBF8F1!important}
   </style>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
+</script>
 </head>
 <body>
 
@@ -2075,7 +2087,7 @@
         <a href="#faq">FAQ</a>
         <a href="https://wa.me/255651532484?text=Hello%20ZanziBiz%2C%20I%20am%20interested%20in%20Zanzibar%20WebStart.%20I%20would%20like%20a%20website%20for%20my%20business.%20My%20business%20name%20is%3A" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div class="footer-copy">&copy; 2025 ZanziBiz. All rights reserved.</div>
+      <div class="footer-copy">&copy; 2026 ZanziBiz. All rights reserved.</div>
     </div>
   </div>
 </footer>

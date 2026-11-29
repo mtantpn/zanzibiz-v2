@@ -37,6 +37,18 @@
         .bg-brand-dark { background-color: #15191C; }
         .border-brand-orange { border-color: #0A66B2; }
     </style>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
+</script>
 </head>
 <body class="min-h-screen">
 
@@ -118,7 +130,7 @@
                         <div class="flex-1">
                             <div class="flex flex-wrap gap-2 items-center mb-2">
                                 <span id="badge-category" class="text-xs font-semibold bg-[#0A66B2]/10 text-[#0A66B2] px-3 py-1 rounded-full capitalize"></span>
-                                <span id="badge-status" class="hidden text-xs font-semibold bg-amber-100 text-amber-700 px-3 py-1 rounded-full"></span>
+                                <span id="badge-status" class="hidden text-xs font-bold uppercase tracking-wider bg-[#FCD116] text-[#15191C] px-2 py-1 rounded"></span>
                                 <span id="badge-verified" class="hidden text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1 rounded-full flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                                     Verified
@@ -260,20 +272,20 @@
         );
 
         const CATEGORY_LABELS = {
-            business: 'Business & Services',
-            activities: 'Activities & Tours',
+            business: 'Local Services',
+            activities: 'Tours & Activities',
             accommodation: 'Accommodation',
-            automotive: 'Automotive',
+            automotive: 'Car hire & taxis',
             jobs: 'Jobs',
             events: 'Events',
             'useful-info': 'Useful Info',
         };
 
         const RELATED_CATEGORIES = [
-            { key: 'business', label: 'Business & Services' },
-            { key: 'activities', label: 'Activities & Tours' },
+            { key: 'business', label: 'Local Services' },
+            { key: 'activities', label: 'Tours & Activities' },
             { key: 'accommodation', label: 'Accommodation' },
-            { key: 'automotive', label: 'Automotive' },
+            { key: 'automotive', label: 'Car hire & taxis' },
             { key: 'jobs', label: 'Jobs' },
             { key: 'events', label: 'Events' },
         ];
@@ -288,7 +300,7 @@
         // Set when netlify/functions/business.mts rendered this page: its head,
         // canonical and JSON-LD are already right, so the script leaves them.
         const SSR = document.documentElement.hasAttribute('data-ssr');
-        const SCHEMA_TYPE = { accommodation: 'LodgingBusiness', activities: 'TouristAttraction', automotive: 'AutomotiveBusiness' };
+        const SCHEMA_TYPE = { accommodation: 'LodgingBusiness', activities: 'TravelAgency', automotive: 'AutoRental' };
 
         function setMeta(name, value, attr = 'name') {
             let el = document.querySelector(`meta[${attr}="${name}"]`);
@@ -329,7 +341,7 @@
                     business_profiles(business_name, verified),
                     reviews(rating)
                 `)
-                .eq('slug', slug)
+                .eq(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug) ? 'id' : 'slug', slug)
                 .in('status', ['active', 'boosted', 'featured'])
                 .maybeSingle();
 
@@ -357,10 +369,28 @@
         }
 
         function renderListing(l) {
-            document.getElementById('loading-state').classList.add('hidden');
-            document.getElementById('listing-content').classList.remove('hidden');
+            const loadingState = document.getElementById('loading-state');
+            const content = document.getElementById('listing-content');
+            // Server-rendered page: keep its key facts, FAQ and related links
+            // (below the interactive view) and drop the rest, so the page has
+            // one h1 and nothing important is hidden.
+            const extra = loadingState.querySelector('[data-ssr-extra]');
+            if (extra) {
+                const wrap = document.createElement('div');
+                wrap.className = 'max-w-5xl mx-auto px-4 pb-16 text-left';
+                wrap.appendChild(extra);
+                content.appendChild(wrap);
+            }
+            loadingState.remove();
+            const t = document.querySelector('#listing-title[data-h1]');
+            if (t) {
+                const h1 = document.createElement('h1');
+                h1.id = t.id; h1.className = t.className;
+                t.replaceWith(h1);
+            }
+            content.classList.remove('hidden');
 
-            const canonicalUrl = `https://zanzibiz.com/business/${l.slug}`;
+            const canonicalUrl = `https://zanzibiz.com/business/${encodeURIComponent(l.slug || l.id)}`;
             const categoryLabel = CATEGORY_LABELS[l.category] || l.category;
             const rating = avgRating(l.reviews);
             const reviewCount = l.reviews ? l.reviews.length : 0;
@@ -431,7 +461,7 @@
             document.getElementById('badge-category').textContent = categoryLabel;
             if (l.status === 'boosted' || l.status === 'featured') {
                 const bs = document.getElementById('badge-status');
-                bs.textContent = l.status === 'boosted' ? '⭐ Boosted' : '✨ Featured';
+                bs.textContent = 'Featured (paid)';
                 bs.classList.remove('hidden');
             }
             if (isVerified) document.getElementById('badge-verified').classList.remove('hidden');

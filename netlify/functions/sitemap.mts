@@ -19,7 +19,7 @@ export default async () => {
   let dbOk = true;
   const [listings, posts] = await Promise.all([
     db<any[]>("listings?select=slug,category,updated_at&status=in.(active,boosted,featured)&slug=not.is.null&order=updated_at.desc&limit=5000").catch(() => ((dbOk = false), [])),
-    db<any[]>("blog_posts?select=slug,updated_at&status=eq.published&order=updated_at.desc&limit=5000").catch(() => []),
+    db<any[]>("blog_posts?select=slug,updated_at&status=eq.published&slug=not.is.null&order=updated_at.desc&limit=5000").catch(() => ((dbOk = false), [])),
   ]);
   // Only categories with at least one listing: empty ones are noindex.
   const catLastmod = new Map<string, string>();

@@ -139,3 +139,23 @@ export function htmlResponse(body: string, status = 200, maxAge = 300) {
     },
   });
 }
+
+/**
+ * The database could not be reached. Serve the client-side page so visitors
+ * still get the listing once their browser loads it, but tell crawlers and
+ * the CDN this is temporary: 503 + Retry-After, never cached, and without the
+ * template's placeholder canonical (which points at the hub page).
+ */
+export function unavailableResponse(page: string) {
+  const body = page.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>\s*/gi, "");
+  return new Response(body, {
+    status: 503,
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "netlify-cdn-cache-control": "no-store",
+      "retry-after": "120",
+      ...stagingHeaders(),
+    },
+  });
+}

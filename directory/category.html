@@ -56,6 +56,18 @@
         }
         @keyframes shimmer { to { background-position: -200% 0; } }
     </style>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
+</script>
 </head>
 <body class="font-body" style="background-color: #FFFFFF; color: #15191C;">
     <nav class="bg-white shadow-sm sticky top-0 z-50">
@@ -167,7 +179,7 @@
             <div id="otherCategoriesGrid" class="flex flex-wrap gap-3">
                 <a href="/directory/accommodation" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Accommodation</a>
                 <a href="/directory/activities" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Tours &amp; Activities</a>
-                <a href="/directory/automotive" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Automotive &amp; Transport</a>
+                <a href="/directory/automotive" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Car hire &amp; taxis</a>
                 <a href="/directory/business" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Local Services</a>
                 <a href="/directory/events" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Events</a>
                 <a href="/directory/jobs" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Jobs</a>
@@ -216,7 +228,7 @@
                         <ul class="space-y-1 text-sm text-white/60">
                             <li><a href="/directory/accommodation" class="hover:text-white transition-colors">Accommodation</a></li>
                             <li><a href="/directory/activities" class="hover:text-white transition-colors">Activities</a></li>
-                            <li><a href="/directory/automotive" class="hover:text-white transition-colors">Automotive</a></li>
+                            <li><a href="/directory/automotive" class="hover:text-white transition-colors">Car hire &amp; taxis</a></li>
                             <li><a href="/directory/business" class="hover:text-white transition-colors">Services</a></li>
                         </ul>
                     </div>
@@ -247,6 +259,7 @@
 
     const CATEGORIES = {
         accommodation: {
+            h1: 'Hotels, guesthouses and villas',
             seoTitle: 'Zanzibar Accommodation: Hotels & Guesthouses | ZanziBiz',
             label: 'Accommodation',
             icon: '🏨',
@@ -254,6 +267,7 @@
             og: 'https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop'
         },
         activities: {
+            h1: 'Tours and activities',
             seoTitle: 'Zanzibar Tour Operators & Activities | ZanziBiz',
             label: 'Tours & Activities',
             icon: '🤿',
@@ -261,13 +275,15 @@
             og: 'https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop'
         },
         automotive: {
+            h1: 'Car hire, taxis and transfers',
             seoTitle: 'Zanzibar Car Hire, Taxis & Transport | ZanziBiz',
-            label: 'Automotive & Transport',
+            label: 'Car hire & taxis',
             icon: '🚗',
             description: 'Car hire, scooter rental, tuk-tuks, taxis and airport transfers in Zanzibar.',
             og: 'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop'
         },
         business: {
+            h1: 'Local services and shops',
             seoTitle: 'Local Services & Businesses in Zanzibar | ZanziBiz',
             label: 'Local Services',
             icon: '🏪',
@@ -275,6 +291,7 @@
             og: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop'
         },
         events: {
+            h1: 'Events and what’s on',
             seoTitle: "Events in Zanzibar: Festivals & What's On | ZanziBiz",
             label: 'Events',
             icon: '🎉',
@@ -282,6 +299,7 @@
             og: 'https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop'
         },
         jobs: {
+            h1: 'Jobs and vacancies',
             seoTitle: 'Jobs in Zanzibar: Vacancies & Careers | ZanziBiz',
             label: 'Jobs',
             icon: '💼',
@@ -289,6 +307,7 @@
             og: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop'
         },
         'useful-info': {
+            h1: 'Useful info',
             seoTitle: 'Useful Info for Zanzibar | ZanziBiz',
             label: 'Useful Info',
             icon: 'ℹ️',
@@ -374,7 +393,7 @@
         document.getElementById('twitterDescription').setAttribute('content', description);
         document.getElementById('twitterImage').setAttribute('content', categoryData.og);
 
-        document.getElementById('pageHeading').innerHTML = '<em>' + categoryData.label.replace(/[<>&]/g,'') + '</em> in Zanzibar';
+        document.getElementById('pageHeading').innerHTML = '<em>' + categoryData.h1 + '</em> in Zanzibar';
         document.getElementById('categoryIcon').textContent = categoryData.icon;
         document.getElementById('pageSubheading').textContent = `${listingCount} listing${listingCount !== 1 ? 's' : ''} — ${categoryData.description}`;
         document.getElementById('breadcrumbCategory').textContent = categoryData.label;

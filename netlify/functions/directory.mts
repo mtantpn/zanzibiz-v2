@@ -4,11 +4,13 @@
 // The page script (directory/category.html) still runs and swaps in the
 // interactive grid, using the same titles and structured data.
 import type { Config, Context } from "@netlify/functions";
-import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE } from "./_lib/seo.mts";
+import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
 import { areaLabel } from "./_lib/aio.mts";
 
 interface Cat {
   label: string;
+  /** Page heading in the words people search with ("… in Zanzibar" is added). */
+  h1: string;
   icon: string;
   title: string;
   description: string;
@@ -21,6 +23,7 @@ const pexels = (id: number) =>
 // Keep in step with CATEGORIES in directory/category.html.
 const CATEGORIES: Record<string, Cat> = {
   accommodation: {
+    h1: "Hotels, guesthouses and villas",
     label: "Accommodation",
     icon: "🏨",
     title: "Zanzibar Accommodation: Hotels & Guesthouses | ZanziBiz",
@@ -28,6 +31,7 @@ const CATEGORIES: Record<string, Cat> = {
     og: pexels(261102),
   },
   activities: {
+    h1: "Tours and activities",
     label: "Tours & Activities",
     icon: "🤿",
     title: "Zanzibar Tour Operators & Activities | ZanziBiz",
@@ -35,13 +39,15 @@ const CATEGORIES: Record<string, Cat> = {
     og: pexels(1001682),
   },
   automotive: {
-    label: "Automotive & Transport",
+    h1: "Car hire, taxis and transfers",
+    label: "Car hire & taxis",
     icon: "🚗",
     title: "Zanzibar Car Hire, Taxis & Transport | ZanziBiz",
     description: "Car hire, scooter rental, tuk-tuks, taxis and airport transfers in Zanzibar.",
     og: pexels(2116475),
   },
   business: {
+    h1: "Local services and shops",
     label: "Local Services",
     icon: "🏪",
     title: "Local Services & Businesses in Zanzibar | ZanziBiz",
@@ -49,6 +55,7 @@ const CATEGORIES: Record<string, Cat> = {
     og: pexels(3184291),
   },
   events: {
+    h1: "Events and what’s on",
     label: "Events",
     icon: "🎉",
     title: "Events in Zanzibar: Festivals & What's On | ZanziBiz",
@@ -56,6 +63,7 @@ const CATEGORIES: Record<string, Cat> = {
     og: pexels(1190297),
   },
   jobs: {
+    h1: "Jobs and vacancies",
     label: "Jobs",
     icon: "💼",
     title: "Jobs in Zanzibar: Vacancies & Careers | ZanziBiz",
@@ -63,6 +71,7 @@ const CATEGORIES: Record<string, Cat> = {
     og: pexels(3184465),
   },
   "useful-info": {
+    h1: "Useful info",
     label: "Useful Info",
     icon: "ℹ️",
     title: "Useful Info for Zanzibar | ZanziBiz",
@@ -146,12 +155,12 @@ export default async (req: Request, context: Context) => {
     );
   } catch (err) {
     console.error("directory render:", err);
-    return htmlResponse(page, 200, 60); // fall back to the client-side page
+    return unavailableResponse(page); // temporary: crawlers retry, visitors still get the client-side page
   }
 
   const n = rows.length;
   const description = metaDescription(cat, n);
-  const heading = `${cat.label} in Zanzibar`;
+  const heading = `${cat.h1} in Zanzibar`;
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -207,7 +216,7 @@ export default async (req: Request, context: Context) => {
     jsonLd: [ld],
   });
   html = fillPlaceholder(html, body);
-  html = html.replace(/(<h1\b[^>]*\bid="pageHeading"[^>]*>)[\s\S]*?(<\/h1>)/i, (_m, open, close) => `${open}<em>${esc(cat.label)}</em> in Zanzibar${close}`);
+  html = html.replace(/(<h1\b[^>]*\bid="pageHeading"[^>]*>)[\s\S]*?(<\/h1>)/i, (_m, open, close) => `${open}<em>${esc(cat.h1)}</em> in Zanzibar${close}`);
   html = setText(html, "breadcrumbCategory", cat.label);
   html = setText(html, "pageSubheading", `${n} listing${n !== 1 ? "s" : ""} — ${cat.description}`);
   return htmlResponse(html);
