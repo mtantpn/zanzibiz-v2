@@ -125,7 +125,13 @@ export async function template(req: Request, path: string): Promise<string> {
 /** Staging copies must never be indexed: the static _headers rule does not reach function responses. */
 export function stagingHeaders(): Record<string, string> {
   const flag = (globalThis as any).Netlify?.env?.get?.("STAGING") ?? process.env.STAGING;
-  return flag === "1" ? { "x-robots-tag": "noindex, nofollow" } : {};
+  return {
+    // Same basic security headers as public/_headers (which does not reach functions).
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-frame-options": "SAMEORIGIN",
+    ...(flag === "1" ? { "x-robots-tag": "noindex, nofollow" } : {}),
+  };
 }
 
 export function htmlResponse(body: string, status = 200, maxAge = 300) {
