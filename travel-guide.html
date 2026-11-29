@@ -757,7 +757,6 @@
         .btn-aff{border-radius:6px!important}
         .btn-aff-navy{background:#15191C!important}
         .kiwi-widget-panel{border-radius:10px!important}
-        @media(max-width:480px){nav a[href="/auth/login.html"]{display:none!important}}
     </style>
 <!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
 <script>
@@ -775,31 +774,7 @@
 <body>
 
     <!-- NAV -->
-    <nav style="background:white;border-bottom:1px solid rgba(228,217,204,0.6);position:sticky;top:0;z-index:50;">
-        <div style="max-width:1280px;margin:0 auto;padding:0 20px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;height:80px;">
-                <a href="/" style="display:flex;align-items:center;flex-shrink:0;">
-                    <span class="zb-logo" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
-                </a>
-                <div style="display:none;" class="hidden md:flex" id="desktopNav">
-                    <div style="display:flex;align-items:center;gap:28px;">
-                        <a href="/" style="font-size:13.5px;font-weight:500;color:#4A5568;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#4A5568'">Home</a>
-                        <a href="/#categories" style="font-size:13.5px;font-weight:500;color:#4A5568;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#4A5568'">Categories</a>
-                        <a href="/directory" style="font-size:13.5px;font-weight:500;color:#4A5568;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#4A5568'">Business Directory</a>
-                        <a href="/travel-guide" style="font-size:13.5px;font-weight:700;color:#0A66B2;text-decoration:none;">Travel Guide</a>
-                        <a href="/webstart" style="font-size:13.5px;font-weight:500;color:#4A5568;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#4A5568'">WebStart</a>
-                    </div>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;">
-                    <a href="/auth/login.html" style="font-size:13.5px;font-weight:500;color:#4A5568;text-decoration:none;padding:8px 12px;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#4A5568'">Sign In</a>
-                    <a href="/auth/signup.html" style="font-size:13.5px;font-weight:700;background:#FCD116;color:#15191C;padding:10px 18px;border-radius:9px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='#E8BE00'" onmouseout="this.style.background='#FCD116'">List Your Business</a>
-                </div>
-            </div>
-        </div>
-        <style>
-            @media (min-width: 768px) { #desktopNav { display: flex !important; } }
-        </style>
-    </nav>
+    <!--zb:nav active="guide"-->
 
     <!-- ══════════════════════════════════
          HERO

@@ -1,9 +1,36 @@
 import { defineConfig } from 'vite';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
+import { readFileSync } from 'node:fs';
+
+// One top menu for every public page. A page asks for it with
+// <!--zb:nav active="directory|guide|webstart|about" lang-->
+// (lang adds the English/Kiswahili switch, used where the page has translations).
+function siteNav() {
+  const read = (f) => readFileSync(new URL(`./partials/${f}`, import.meta.url), 'utf8');
+  return {
+    name: 'zb-site-nav',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace(/<!--zb:nav([^>]*?)-->/g, (_, args) => {
+          const active = (args.match(/active="([a-z]+)"/) || [])[1] || '';
+          const lang = /\blang\b/.test(args);
+          let out = read('site-nav.html')
+            .replace('{{active}}', active)
+            .replace('{{lang}}', lang ? read('site-nav-lang.html').trim() : '')
+            .replace('{{mlang}}', lang ? read('site-nav-mlang.html').trim() : '');
+          if (active) out = out.replace(new RegExp(`data-nav="${active}"`, 'g'), `data-nav="${active}" aria-current="page"`);
+          return out;
+        });
+      },
+    },
+  };
+}
 
 export default defineConfig({
   root: '.',
+  plugins: [siteNav()],
   css: {
     postcss: {
       plugins: [

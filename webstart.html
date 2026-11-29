@@ -1334,6 +1334,18 @@
       .process-steps { grid-template-columns: 1fr; gap: 1.5rem; }
       .process-steps::before { display: none; }
     }
+    /* Page bar under the shared top menu */
+    .ws-sub{background:#15191C;border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:40}
+    .ws-sub-in{display:flex;align-items:center;gap:20px;height:52px}
+    .ws-sub-label{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:#fff;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+    .ws-sub-label em{font-style:normal;color:#5DD28A}
+    .ws-sub-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+    .ws-sub-links::-webkit-scrollbar{display:none}
+    .ws-sub-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;font-weight:600;padding:7px 10px;border-radius:6px;white-space:nowrap}
+    .ws-sub-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+    .ws-sub-cta{background:#12803E;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px;white-space:nowrap}
+    .ws-sub-cta:hover{background:#0E6A33}
+    @media(max-width:640px){.ws-sub-label,.ws-sub-cta{display:none}.ws-sub-in{height:46px}}
   </style>
   <style>
     /* Studio personality: black, drafting grid, green lead, square edges */
@@ -1369,37 +1381,19 @@
 <body>
 
 <!-- ── NAV ── -->
-<header class="nav" id="mainNav">
-  <div class="container">
-    <div class="nav-inner">
-      <a href="/" class="nav-brand">
-        <span class="nav-brand-name">Zanzibar WebStart</span>
-        <span class="nav-brand-sub">by ZanziBiz</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="/" class="nav-dir-link">&#8592; ZanziBiz Directory</a>
-        <a href="#work">Work</a>
-        <a href="#included">What's Included</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://wa.me/255651532484?text=Hello%20ZanziBiz%2C%20I%20am%20interested%20in%20Zanzibar%20WebStart.%20I%20would%20like%20a%20website%20for%20my%20business.%20My%20business%20name%20is%3A" target="_blank" rel="noopener" class="nav-cta">Start on WhatsApp</a>
-      </nav>
-      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<!--zb:nav active="webstart"-->
+<div class="ws-sub" id="mainNav">
+  <div class="container ws-sub-in">
+    <span class="ws-sub-label">WebStart <em>studio</em></span>
+    <nav class="ws-sub-links" aria-label="On this page">
+      <a href="#work">Work</a>
+      <a href="#included">What's included</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://wa.me/255651532484?text=Hello%20ZanziBiz%2C%20I%20am%20interested%20in%20Zanzibar%20WebStart.%20I%20would%20like%20a%20website%20for%20my%20business.%20My%20business%20name%20is%3A" target="_blank" rel="noopener" class="ws-sub-cta">Start on WhatsApp</a>
   </div>
-</header>
-
-<div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
-  <a href="/" class="mobile-nav-link mobile-dir-link">&#8592; ZanziBiz Directory</a>
-  <a href="#work" class="mobile-nav-link">Work</a>
-  <a href="#included" class="mobile-nav-link">What's Included</a>
-  <a href="#pricing" class="mobile-nav-link">Pricing</a>
-  <a href="#process" class="mobile-nav-link">Process</a>
-  <a href="#faq" class="mobile-nav-link">FAQ</a>
-  <a href="https://wa.me/255651532484?text=Hello%20ZanziBiz%2C%20I%20am%20interested%20in%20Zanzibar%20WebStart.%20I%20would%20like%20a%20website%20for%20my%20business.%20My%20business%20name%20is%3A" target="_blank" rel="noopener" class="mobile-nav-cta mobile-nav-link">Start on WhatsApp</a>
 </div>
 
 <!-- ── HERO ── -->
@@ -2107,22 +2101,8 @@
   /* ── NAV scroll shadow ── */
   const nav = document.getElementById('mainNav');
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
+    nav?.classList.toggle('scrolled', window.scrollY > 20);
   }, { passive: true });
-
-  /* ── Hamburger ── */
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-  hamburger.addEventListener('click', () => {
-    const open = mobileNav.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', open);
-  });
-  mobileNav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    });
-  });
 
   /* ── Hero entrance with anime.js ── */
   if (!prefersReducedMotion && typeof anime !== 'undefined') {
