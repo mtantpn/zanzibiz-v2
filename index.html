@@ -1142,11 +1142,11 @@
     </section>
 
     <!-- Listing Detail Modal -->
-    <div id="listingDetailModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4" style="display: none;">
+    <div id="listingDetailModal" class="fixed inset-0 bg-black bg-opacity-50 z-[80] hidden items-center justify-center p-4" style="display: none;">
         <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
-                <h2 class="font-display text-2xl font-bold text-brand-gray" id="modalListingTitle">Loading...</h2>
-                <button onclick="closeListingDetail()" class="text-gray-400 hover:text-gray-600 p-2">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-gray min-w-0 truncate" id="modalListingTitle">Loading...</h2>
+                <button type="button" onclick="closeListingDetail()" aria-label="Close" class="flex-shrink-0 ml-3 w-10 h-10 rounded-full flex items-center justify-center bg-[#F3EFE6] text-[#15191C] hover:bg-[#15191C] hover:text-white transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
