@@ -68,6 +68,7 @@ export default defineConfig({
         blog: 'blog.html',
         blogPost: 'blog-post.html',
         webstart: 'webstart.html',
+        zanzistory: 'zanzistory.html',
         travelGuide: 'travel-guide.html',
         travelGuideFlights: 'travel-guide/flights-to-zanzibar.html',
         travelGuideWhereToStay: 'travel-guide/where-to-stay.html',

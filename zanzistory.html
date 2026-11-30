@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZanziStory: Zanzibar Comics &amp; Island Heroes | ZanziBiz</title>
+    <meta name="description" content="ZanziStory is a comic series set in Zanzibar. Meet the island heroes, from a Stone Town bajaji driver to a Darajani spice seller, and read new episodes first on ZanziBiz.">
+    <link rel="canonical" href="https://zanzibiz.com/zanzistory">
+    <meta property="og:title" content="ZanziStory: Zanzibar comics">
+    <meta property="og:description" content="Comics set in Zanzibar, with island heroes and real local places.">
+    <meta property="og:url" content="https://zanzibiz.com/zanzistory">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ZanziBiz">
+    <meta property="og:image" content="https://zanzibiz.com/brand/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="ZanziStory: Zanzibar comics">
+    <meta name="twitter:description" content="Comics set in Zanzibar, with island heroes and real local places.">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <style>
+        :root { --ink:#15191C; --paper:#FBF8F1; --blue:#0A66B2; --green:#12803E; --yellow:#FCD116; --sky:#E6F0FA; --mint:#E5F3EA; --butter:#FFF4C2; }
+        body { font-family:'Figtree',system-ui,sans-serif; background:var(--paper); color:var(--ink); }
+        .zs-sfx { font-family:'Bangers','Bricolage Grotesque',system-ui,sans-serif; font-weight:400; letter-spacing:.04em; }
+        .zs-dots { background-image:radial-gradient(rgba(21,25,28,.16) 1.2px,transparent 1.3px); background-size:9px 9px; }
+        .zs-panel { position:relative; background:#fff; border:3px solid var(--ink); border-radius:4px; box-shadow:6px 6px 0 var(--ink); }
+        .zs-cap { display:inline-block; background:var(--yellow); border:2.5px solid var(--ink); padding:4px 10px; font:800 12px/1.2 'Figtree',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+
+        /* Hero: one big panel split into a comic strip */
+        .zs-hero { padding:32px 16px 56px; }
+        @media(min-width:1024px){ .zs-hero { padding:56px 24px 80px; } }
+        .zs-hero-grid { max-width:1180px; margin:0 auto; display:grid; gap:20px; }
+        @media(min-width:900px){ .zs-hero-grid { grid-template-columns:1.15fr .85fr; gap:24px; } }
+        .zs-title-panel { padding:28px 24px 30px; background:var(--sky); overflow:hidden; }
+        @media(min-width:640px){ .zs-title-panel { padding:40px 40px 44px; } }
+        .zs-title-panel::after { content:""; position:absolute; inset:0; pointer-events:none; background-image:radial-gradient(rgba(10,102,178,.22) 1.4px,transparent 1.5px); background-size:10px 10px; -webkit-mask-image:linear-gradient(135deg,transparent 45%,#000 100%); mask-image:linear-gradient(135deg,transparent 45%,#000 100%); }
+        .zs-h1 { font-family:'Bangers',sans-serif; font-weight:400; font-size:clamp(64px,13vw,132px); line-height:.86; letter-spacing:.02em; margin:16px 0 6px; color:var(--ink); text-shadow:4px 4px 0 var(--yellow); }
+        .zs-h1 span { color:var(--blue); }
+        .zs-sub { font:700 clamp(18px,2.4vw,22px)/1.3 'Bricolage Grotesque',sans-serif; margin:0 0 10px; }
+        .zs-lead { font-size:17px; line-height:1.6; color:#3A4247; max-width:38ch; margin:0 0 24px; position:relative; z-index:1; }
+        .zs-btns { display:flex; flex-wrap:wrap; gap:12px; position:relative; z-index:1; }
+        .zs-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border:2.5px solid var(--ink); border-radius:4px; font:800 15px/1 'Figtree',sans-serif; text-decoration:none; color:var(--ink); background:#fff; box-shadow:4px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s; }
+        .zs-btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+        .zs-btn--y { background:var(--yellow); }
+        .zs-btn--g { background:var(--green); color:#fff; }
+        .zs-side { display:grid; gap:20px; grid-template-rows:auto auto; }
+        .zs-bubble-panel { padding:26px 22px 22px; background:#fff; min-height:190px; display:flex; flex-direction:column; justify-content:flex-end; }
+        .zs-bubble { position:relative; background:#fff; border:2.5px solid var(--ink); border-radius:22px; padding:14px 18px; font:700 18px/1.35 'Bricolage Grotesque',sans-serif; max-width:300px; margin-bottom:22px; }
+        .zs-bubble::after { content:""; position:absolute; left:34px; bottom:-16px; width:22px; height:22px; background:#fff; border-right:2.5px solid var(--ink); border-bottom:2.5px solid var(--ink); transform:skewX(-35deg) rotate(30deg); }
+        .zs-bubble small { display:block; font:600 13px 'Figtree',sans-serif; color:#5B6368; margin-top:4px; }
+        .zs-speaker { font:800 14px 'Figtree',sans-serif; display:flex; align-items:center; gap:10px; }
+        .zs-face { width:44px; height:44px; border:2.5px solid var(--ink); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Bangers',sans-serif; font-size:22px; background:var(--yellow); }
+        .zs-burst-panel { background:var(--green); min-height:170px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+        .zs-burst-panel::before { content:""; position:absolute; inset:-40%; background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.14) 0 8deg,transparent 8deg 18deg); }
+        .zs-burst { position:relative; width:220px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center;
+            background:var(--yellow); border:3px solid var(--ink);
+            clip-path:polygon(50% 0,60% 18%,80% 6%,78% 28%,100% 26%,86% 45%,100% 62%,78% 66%,84% 90%,62% 78%,50% 100%,40% 80%,16% 92%,22% 68%,0 64%,14% 46%,0 26%,22% 28%,18% 6%,40% 18%); }
+        .zs-burst span { font-family:'Bangers',sans-serif; font-size:34px; line-height:.95; letter-spacing:.03em; }
+        .zs-burst small { display:block; font:800 12px 'Figtree',sans-serif; letter-spacing:.1em; }
+
+        /* Section heads */
+        .zs-sec { max-width:1180px; margin:0 auto; padding:0 16px 64px; }
+        @media(min-width:1024px){ .zs-sec { padding:0 24px 88px; } }
+        .zs-h2 { font-family:'Bangers',sans-serif; font-weight:400; font-size:clamp(40px,6vw,60px); letter-spacing:.03em; line-height:.95; margin:12px 0 8px; }
+        .zs-sec-lead { color:#3A4247; font-size:16.5px; line-height:1.6; max-width:56ch; margin:0 0 28px; }
+
+        /* Heroes */
+        .zs-cast { display:grid; gap:22px; grid-template-columns:1fr; }
+        @media(min-width:640px){ .zs-cast { grid-template-columns:1fr 1fr; } }
+        @media(min-width:1024px){ .zs-cast { grid-template-columns:repeat(4,1fr); } }
+        .zs-hero-card { display:flex; flex-direction:column; }
+        .zs-hero-card:nth-child(odd) { transform:rotate(-.6deg); }
+        .zs-hero-card:nth-child(even) { transform:rotate(.6deg); }
+        .zs-portrait { height:170px; border-bottom:3px solid var(--ink); display:flex; align-items:flex-end; justify-content:space-between; padding:14px; position:relative; overflow:hidden; }
+        .zs-portrait .zs-big { font-family:'Bangers',sans-serif; font-size:120px; line-height:.75; color:#fff; -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; }
+        .zs-portrait .zs-cap { position:absolute; top:12px; left:12px; }
+        .zs-portrait svg { width:64px; height:64px; stroke:var(--ink); stroke-width:2.2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+        .zs-card-body { padding:16px 16px 18px; flex:1; display:flex; flex-direction:column; }
+        .zs-name { font:800 22px/1.1 'Bricolage Grotesque',sans-serif; margin:0; letter-spacing:-.02em; }
+        .zs-role { font:700 13px 'Figtree',sans-serif; color:var(--blue); margin:4px 0 10px; text-transform:uppercase; letter-spacing:.08em; }
+        .zs-quote { margin:auto 0 0; padding:10px 12px; background:var(--paper); border:2px dashed var(--ink); border-radius:14px; font:600 14.5px/1.45 'Figtree',sans-serif; }
+        .bg-sky { background:var(--sky); } .bg-mint { background:var(--mint); } .bg-butter { background:var(--butter); } .bg-rose { background:#FBE6E0; }
+
+        /* Episodes */
+        .zs-eps { display:grid; gap:22px; }
+        @media(min-width:900px){ .zs-eps { grid-template-columns:1.3fr 1fr 1fr; } }
+        .zs-ep { min-height:240px; display:flex; flex-direction:column; justify-content:space-between; padding:20px; overflow:hidden; }
+        .zs-ep--next { background:var(--ink); color:#fff; }
+        .zs-ep--next .zs-h3 { color:#fff; }
+        .zs-ep--next::before { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(252,209,22,.28) 1.3px,transparent 1.4px); background-size:10px 10px; }
+        .zs-ep > * { position:relative; }
+        .zs-h3 { font-family:'Bangers',sans-serif; font-weight:400; font-size:34px; letter-spacing:.03em; line-height:1; margin:10px 0 6px; }
+        .zs-ep p { margin:0; font-size:15px; line-height:1.55; }
+        .zs-ep--locked { background:#fff; }
+        .zs-ep--locked .zs-h3 { color:#9AA1A6; }
+        .zs-lock { display:inline-flex; align-items:center; gap:6px; font:800 12px 'Figtree',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#5B6368; }
+        .zs-lock svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
+
+        /* Feature your business */
+        .zs-feature { display:grid; gap:24px; align-items:center; padding:26px 22px; background:var(--yellow); }
+        @media(min-width:900px){ .zs-feature { grid-template-columns:1.4fr 1fr; padding:40px; } }
+        .zs-steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:s; }
+        .zs-steps li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; background:#fff; border:2.5px solid var(--ink); border-radius:4px; padding:10px 12px; font:600 15px/1.4 'Figtree',sans-serif; }
+        .zs-steps li::before { content:counter(s); font-family:'Bangers',sans-serif; font-size:24px; line-height:1; min-width:22px; color:var(--blue); }
+
+        @media(prefers-reduced-motion:no-preference){
+            .zs-pop { animation:zsPop .5s cubic-bezier(.2,1.4,.4,1) both; }
+            .zs-pop:nth-child(2) { animation-delay:.08s; } .zs-pop:nth-child(3) { animation-delay:.16s; }
+            @keyframes zsPop { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": "https://zanzibiz.com/zanzistory#page",
+        "url": "https://zanzibiz.com/zanzistory",
+        "name": "ZanziStory: Zanzibar comics",
+        "description": "A comic series set in Zanzibar, with island heroes and real local places.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://zanzibiz.com/#website" },
+        "publisher": { "@id": "https://zanzibiz.com/#organization" },
+        "dateModified": "2026-11-30"
+    }
+    </script>
+<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-VG23SGJ38L');
+  }
+</script>
+</head>
+<body>
+    <!--zb:nav active="story"-->
+
+    <main>
+    <section class="zs-hero zs-dots" aria-labelledby="zsTitle">
+        <div class="zs-hero-grid">
+            <div class="zs-panel zs-title-panel zs-pop">
+                <span class="zs-cap">Hadithi za Kisiwa · Stories of the island</span>
+                <h1 class="zs-h1" id="zsTitle">Zanzi<span>Story</span></h1>
+                <p class="zs-sub">Comics set in Zanzibar, starring the people who make the island run.</p>
+                <p class="zs-lead">Bajaji rides through Stone Town, spice stalls at Darajani and carved doors that open onto big adventures. New episodes appear here first.</p>
+                <div class="zs-btns">
+                    <a class="zs-btn zs-btn--y" href="#heroes">Meet the heroes</a>
+                    <a class="zs-btn zs-btn--g" href="https://wa.me/255651532484?text=Hi%20ZanziBiz%21%20Please%20send%20me%20new%20ZanziStory%20episodes." target="_blank" rel="noopener">Get new episodes on WhatsApp</a>
+                </div>
+            </div>
+            <div class="zs-side">
+                <div class="zs-panel zs-bubble-panel zs-pop">
+                    <div class="zs-bubble">Karibu! Hop in, I know every shortcut in Stone Town.<small>Karibu means welcome in Kiswahili.</small></div>
+                    <div class="zs-speaker"><span class="zs-face" aria-hidden="true">J</span> Juma, bajaji driver</div>
+                </div>
+                <div class="zs-panel zs-burst-panel zs-pop">
+                    <div class="zs-burst"><div><span class="zs-sfx">Episode 1</span><small>Coming soon</small></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="zs-sec" id="heroes" aria-labelledby="zsHeroesH">
+        <span class="zs-cap">The cast</span>
+        <h2 class="zs-h2" id="zsHeroesH">Meet the island heroes</h2>
+        <p class="zs-sec-lead">Every story follows Zanzibar people you could meet tomorrow, and the real places and small businesses around them.</p>
+        <div class="zs-cast">
+            <article class="zs-panel zs-hero-card">
+                <div class="zs-portrait bg-butter"><span class="zs-cap">Stone Town</span><span class="zs-big" aria-hidden="true">J</span>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V30a10 10 0 0 1 10-10h22l10 12v12"/><path d="M8 44h48"/><circle cx="18" cy="48" r="5"/><circle cx="46" cy="48" r="5"/><path d="M28 20v12h22"/></svg></div>
+                <div class="zs-card-body">
+                    <h3 class="zs-name">Juma</h3>
+                    <p class="zs-role">Bajaji driver</p>
+                    <p class="zs-quote">“Pole pole! The best stories happen in traffic.”</p>
+                </div>
+            </article>
+            <article class="zs-panel zs-hero-card">
+                <div class="zs-portrait bg-mint"><span class="zs-cap">Darajani</span><span class="zs-big" aria-hidden="true">M</span>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 30h40l-4 22H16z"/><path d="M20 30c0-8 5-14 12-14s12 6 12 14"/><path d="M24 40h16M26 46h12"/></svg></div>
+                <div class="zs-card-body">
+                    <h3 class="zs-name">Bi Mwanaisha</h3>
+                    <p class="zs-role">Spice seller</p>
+                    <p class="zs-quote">“Smell first, buy second. My cloves never lie.”</p>
+                </div>
+            </article>
+            <article class="zs-panel zs-hero-card">
+                <div class="zs-portrait bg-sky"><span class="zs-cap">Workshop</span><span class="zs-big" aria-hidden="true">A</span>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 56V22a16 16 0 0 1 32 0v34"/><path d="M32 6v50"/><circle cx="24" cy="32" r="2"/><circle cx="40" cy="32" r="2"/><path d="M22 44h4M38 44h4"/></svg></div>
+                <div class="zs-card-body">
+                    <h3 class="zs-name">Fundi Ali</h3>
+                    <p class="zs-role">Door carver</p>
+                    <p class="zs-quote">“Every carved door hides a story. Some hide two.”</p>
+                </div>
+            </article>
+            <article class="zs-panel zs-hero-card">
+                <div class="zs-portrait bg-rose"><span class="zs-cap">First visit</span><span class="zs-big" aria-hidden="true">L</span>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="20" width="36" height="34" rx="4"/><path d="M24 20v-6h16v6"/><path d="M14 34h36"/><path d="M30 34v6h4v-6"/></svg></div>
+                <div class="zs-card-body">
+                    <h3 class="zs-name">Lena &amp; Tom</h3>
+                    <p class="zs-role">Visitors</p>
+                    <p class="zs-quote">“The map said five minutes. Juma said forty.”</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="zs-sec" id="episodes" aria-labelledby="zsEpsH">
+        <span class="zs-cap">Episodes</span>
+        <h2 class="zs-h2" id="zsEpsH">Read the series</h2>
+        <p class="zs-sec-lead">New episodes land here as soon as they're drawn. Each one is free to read on your phone.</p>
+        <div class="zs-eps">
+            <article class="zs-panel zs-ep zs-ep--next">
+                <div><span class="zs-cap">Next up</span><h3 class="zs-h3">Episode 1</h3><p>The first story is on the drawing board. Get it on WhatsApp the day it's out.</p></div>
+                <div class="zs-btns" style="margin-top:18px"><a class="zs-btn zs-btn--y" href="https://wa.me/255651532484?text=Hi%20ZanziBiz%21%20Please%20send%20me%20new%20ZanziStory%20episodes." target="_blank" rel="noopener">Tell me when it's out</a></div>
+            </article>
+            <article class="zs-panel zs-ep zs-ep--locked">
+                <span class="zs-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Coming later</span>
+                <div><h3 class="zs-h3">Episode 2</h3><p>More island adventures.</p></div>
+            </article>
+            <article class="zs-panel zs-ep zs-ep--locked">
+                <span class="zs-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Coming later</span>
+                <div><h3 class="zs-h3">Episode 3</h3><p>More island adventures.</p></div>
+            </article>
+        </div>
+    </section>
+
+    <section class="zs-sec" aria-labelledby="zsFeatH">
+        <div class="zs-panel zs-feature">
+            <div>
+                <span class="zs-cap" style="background:#fff">For local businesses</span>
+                <h2 class="zs-h2" id="zsFeatH">Put your business in the story</h2>
+                <p class="zs-sec-lead" style="margin-bottom:20px;color:#15191C">Your shop, café or tour can appear in a ZanziStory episode, with a link to your ZanziBiz listing.</p>
+                <a class="zs-btn" href="https://wa.me/255651532484?text=Hi%20ZanziBiz%21%20I%20would%20like%20my%20business%20to%20appear%20in%20a%20ZanziStory%20comic.%20My%20business%20is%3A" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            </div>
+            <ol class="zs-steps">
+                <li>Send us your business name and a few photos.</li>
+                <li>We write your place into an upcoming episode.</li>
+                <li>Readers tap through to your listing and message you.</li>
+            </ol>
+        </div>
+    </section>
+    </main>
+
+        <footer style="background-color: #15191C; border-top: 4px solid #FCD116; color: #CBD5E1; padding: 48px 16px 32px;">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <span class="zb-logo zb-logo--light mb-3" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <p class="text-sm" style="color: #94A3B8;">Your guide to the best of Zanzibar.</p>
+                </div>
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <a href="/" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Home</a>
+                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Travel Guide</a>
+                    <a href="/webstart" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
+                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
+                    <a href="/zanzistory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">ZanziStory</a>
+                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 flex flex-wrap justify-center gap-5 text-xs" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="/about" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">About</a>
+                <a href="/contact" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Contact</a>
+                <a href="/privacy" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
+                <a href="/terms" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Terms</a>
+                <a href="/affiliate" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
+            </div>
+            <div class="mt-4 text-center text-xs" style="color: #64748B;">&copy; 2026 ZanziBiz. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

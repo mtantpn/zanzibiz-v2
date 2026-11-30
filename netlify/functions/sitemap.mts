@@ -6,7 +6,7 @@ import { db, esc, SITE, stagingHeaders } from "./_lib/seo.mts";
 const STATIC = [
   "/", "/directory", "/travel-guide", "/travel-guide/all",
   "/travel-guide/flights-to-zanzibar", "/travel-guide/where-to-stay", "/travel-guide/hotels",
-  "/travel-guide/tours", "/travel-guide/airport-transfers", "/webstart", "/about", "/contact",
+  "/travel-guide/tours", "/travel-guide/airport-transfers", "/webstart", "/zanzistory", "/about", "/contact",
   "/affiliate", "/privacy", "/terms",
 ];
 
