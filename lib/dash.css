@@ -54,3 +54,7 @@ body.zb-dash a.bg-gradient-to-br[href*="admin"]{border-top-color:#FCD116}
 body.zb-dash a.bg-gradient-to-br:hover{border-color:#15191C;box-shadow:0 1px 0 #15191C}
 /* Loading screen in paper, not white */
 #__auth_overlay{background:#FBF8F1 !important}
+.zb-acct-av{background-size:cover;background-position:center}
+.zb-acct-av.has-photo span{visibility:hidden}
+/* Profile photo circles: always fill and centre */
+#profilePictureContainer,#profilePicturePreview{background-size:cover;background-position:center}

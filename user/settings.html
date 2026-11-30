@@ -104,7 +104,7 @@
                             >
                                 Remove
                             </button>
-                            <p class="text-xs text-gray-500 mt-2">JPG, PNG or WebP. Max 1MB.</p>
+                            <p class="text-xs text-gray-500 mt-2">JPG, PNG or WebP. We centre it in the circle for you.</p>
                         </div>
                     </div>
                 </div>
@@ -240,17 +240,46 @@
             }
         }
 
-        document.getElementById('profilePicture').addEventListener('change', function(e) {
+        // Crop any photo to a centred square (512 x 512 JPEG) before upload, so the
+        // circle shows the middle of the picture everywhere it appears.
+        async function squareCrop(file, size = 512) {
+            const url = URL.createObjectURL(file);
+            try {
+                const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+                const side = Math.min(img.naturalWidth, img.naturalHeight);
+                const sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+                const out = Math.min(size, side);
+                const c = document.createElement('canvas'); c.width = out; c.height = out;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, out, out);
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, out, out);
+                const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.88));
+                return new File([blob], 'avatar.jpg', { type: 'image/jpeg' });
+            } finally { URL.revokeObjectURL(url); }
+        }
+
+        document.getElementById('profilePicture').addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if (!file) return;
 
-            if (file.size > 1048576) {
-                alert('File is too large. Maximum size is 1MB');
+            if (!file.type.startsWith('image/')) {
+                alert('Please choose a photo (JPG, PNG or WebP).');
+                e.target.value = '';
+                return;
+            }
+            if (file.size > 10 * 1048576) {
+                alert('File is too large. Maximum size is 10MB');
                 e.target.value = '';
                 return;
             }
 
-            newProfilePictureFile = file;
+            try {
+                newProfilePictureFile = await squareCrop(file);
+            } catch {
+                alert('Sorry, that photo could not be read. Please try another one.');
+                e.target.value = '';
+                return;
+            }
 
             const reader = new FileReader();
             reader.onload = function(event) {
@@ -262,7 +291,7 @@
                 initial.style.display = 'none';
                 document.getElementById('removeProfilePicture').classList.remove('hidden');
             };
-            reader.readAsDataURL(file);
+            reader.readAsDataURL(newProfilePictureFile);
         });
 
         document.getElementById('removeProfilePicture').addEventListener('click', async function() {
@@ -320,13 +349,13 @@
                 let profilePictureUrl = currentProfilePicture;
 
                 if (newProfilePictureFile) {
-                    const fileExt = newProfilePictureFile.name.split('.').pop();
-                    const fileName = `${currentUserId}/avatar.${fileExt}`;
+                    const fileName = `${currentUserId}/avatar.jpg`;
 
                     const { error: uploadError } = await supabase.storage
                         .from('profile-pictures')
                         .upload(fileName, newProfilePictureFile, {
                             cacheControl: '3600',
+                            contentType: 'image/jpeg',
                             upsert: true
                         });
 
@@ -336,7 +365,8 @@
                         .from('profile-pictures')
                         .getPublicUrl(fileName);
 
-                    profilePictureUrl = publicUrlData.publicUrl;
+                    // New query string so browsers show the new photo straight away.
+                    profilePictureUrl = `${publicUrlData.publicUrl}?v=${Date.now()}`;
                     newProfilePictureFile = null;
                     document.getElementById('profilePicture').value = '';
                 }
