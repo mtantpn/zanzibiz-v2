@@ -98,32 +98,31 @@
             overflow: hidden;
         }
         .boosted-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 48px rgba(200,137,42,0.25);
+            box-shadow: 0 6px 20px rgba(21,25,28,0.10);
         }
 
         .boosted-badge {
-            background: linear-gradient(135deg, #0A66B2, #08528F);
+            background: #0A66B2;
             color: white;
             font-family: 'Figtree', sans-serif;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0;
             border-radius: 6px;
-            padding: 3px 8px;
+            padding: 4px 8px;
+            box-shadow: none;
         }
 
         .new-badge {
             background: #FCD116;
-            color: #15191C;
+            color: #15191C !important;
             font-family: 'Figtree', sans-serif;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0;
             border-radius: 6px;
-            padding: 3px 8px;
+            padding: 4px 8px;
+            box-shadow: none;
             position: absolute;
             top: 12px;
             left: 12px;
@@ -209,15 +208,6 @@
             position: relative;
             overflow: hidden;
         }
-        .ws-band::before {
-            content: '';
-            position: absolute;
-            top: -60px; right: -60px;
-            width: 220px; height: 220px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(200,137,42,0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
 
         /* Live info widget pills */
         .live-widget {
@@ -266,10 +256,8 @@
         /* Section label */
         .section-label {
             font-family: 'Figtree', sans-serif;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
             color: #0A66B2;
             display: block;
             margin-bottom: 8px;
@@ -278,7 +266,7 @@
         /* Section divider */
         .section-divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent, #EBEBEB, transparent);
+            background: #E6E0D3;
             border: none;
             margin: 0;
         }
@@ -300,15 +288,14 @@
 
         /* Travel Guide Teaser */
         .tg-teaser-section {
-            padding: 72px 0 80px;
-            background: linear-gradient(180deg, #F5F0E8 0%, #EEF4F4 100%);
-            border-top: 1px solid #EBEBEB;
-            border-bottom: 1px solid #D6E8E8;
+            padding: 64px 0 72px;
+            background: #FBF8F1;
+            border-top: 1px solid #E6E0D3;
+            border-bottom: 1px solid #E6E0D3;
         }
         .tg-teaser-header {
-            text-align: center;
-            max-width: 640px;
-            margin: 0 auto 48px;
+            max-width: 720px;
+            margin: 0 0 32px;
         }
         .tg-teaser-label {
             display: inline-block;
@@ -320,18 +307,19 @@
             margin-bottom: 10px;
         }
         .tg-teaser-title {
-            font-family: 'Figtree', system-ui, sans-serif;
-            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+            font-size: clamp(28px, 3.4vw, 44px);
             font-weight: 700;
             color: #15191C;
-            margin: 0 0 14px;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
+            margin: 10px 0 8px;
+            line-height: 1.02;
+            letter-spacing: -0.04em;
         }
         .tg-teaser-subtitle {
-            font-size: 1rem;
-            color: #4A6070;
-            line-height: 1.7;
+            font-size: 15px;
+            color: #5B6368;
+            line-height: 1.6;
+            max-width: 60ch;
             margin: 0;
         }
         .tg-cards-grid {
@@ -344,18 +332,15 @@
             display: flex;
             flex-direction: column;
             background: #FFFFFF;
-            border: 1px solid #DDE8E8;
-            border-radius: 18px;
+            border: 1px solid #E6E0D3;
+            border-radius: 12px;
             overflow: hidden;
             text-decoration: none;
             color: inherit;
-            box-shadow: 0 4px 18px rgba(27,58,75,0.06);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            transition: border-color 0.15s ease;
         }
         .tg-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 40px rgba(27,58,75,0.13);
-            border-color: #0A66B2;
+            border-color: #15191C;
         }
         .tg-card-img-wrap {
             position: relative;
@@ -369,29 +354,27 @@
             display: block;
             transition: transform 0.35s ease;
         }
-        .tg-card:hover .tg-card-img {
-            transform: scale(1.04);
-        }
+
         .tg-card-img-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(15,37,53,0.08) 0%, rgba(15,37,53,0.42) 100%);
+            background: none;
         }
         .tg-card-step {
             position: absolute;
             top: 14px;
             left: 16px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            color: rgba(255,255,255,0.9);
-            background: rgba(15,37,53,0.45);
-            backdrop-filter: blur(4px);
-            padding: 3px 9px;
-            border-radius: 20px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #15191C;
+            background: #FCD116;
+            padding: 4px 8px;
+            border-radius: 6px;
         }
         .tg-card-body {
-            padding: 22px 22px 24px;
+            padding: 20px 20px 24px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -405,9 +388,9 @@
             line-height: 1.3;
         }
         .tg-card-text {
-            font-size: 0.88rem;
-            color: #4A6070;
-            line-height: 1.65;
+            font-size: 15px;
+            color: #5B6368;
+            line-height: 1.55;
             margin: 0 0 18px;
             flex: 1;
         }
@@ -425,7 +408,6 @@
             gap: 10px;
         }
         .tg-teaser-cta-wrap {
-            text-align: center;
         }
         .tg-teaser-cta {
             display: inline-flex;
@@ -435,15 +417,13 @@
             color: #FFFFFF;
             font-size: 0.95rem;
             font-weight: 700;
-            padding: 14px 30px;
-            border-radius: 10px;
+            padding: 14px 28px;
+            border-radius: 8px;
             text-decoration: none;
-            letter-spacing: 0.01em;
-            transition: background 0.2s ease, transform 0.2s ease;
+            transition: background 0.15s ease;
         }
         .tg-teaser-cta:hover {
-            background: #111618;
-            transform: translateY(-2px);
+            background: #0A66B2;
         }
         @media (max-width: 900px) {
             .tg-cards-grid { grid-template-columns: repeat(2, 1fr); }
@@ -607,7 +587,7 @@
       /* Homepage: "Bendera" (Zanzibar flag colours) */
       .v3-hero{background:#FBF8F1;padding:36px 16px 36px;position:relative}
       @media(min-width:1024px){.v3-hero{padding:60px 24px 56px}}
-      .v3-hero-grid{max-width:1240px;margin:0 auto;display:grid;gap:36px;align-items:center}
+      .v3-hero-grid{max-width:1280px;margin:0 auto;display:grid;gap:36px;align-items:center}
       @media(min-width:1024px){.v3-hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px}}
       .v3-hero-inner{min-width:0}
       .v3-h1{font-size:clamp(38px,5.6vw,70px);line-height:.98;letter-spacing:-.045em;color:#15191C;margin:16px 0 18px;max-width:13ch}
@@ -626,13 +606,13 @@
       .v2-field{display:block;padding:10px 16px;border-bottom:1px solid #E6E0D3}
       @media(min-width:640px){.v2-field{border-bottom:0}}
       .v2-field:focus-within{background:#FFF8D6}
-      .v2-field span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5B6368}
+      .v2-field span{display:block;font-size:13px;font-weight:600;color:#5B6368}
       .v2-field input,.v2-field select{width:100%;border:0;background:transparent;font-size:16px;font-weight:600;color:#15191C;padding:3px 0;outline:none}
       @media(min-width:640px){.v2-field-where{border-left:1px solid #E6E0D3}}
       .v2-search-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;border:0;background:#0A66B2;color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:background .15s}
       .v2-search-btn:hover{background:#08528F}
       .v2-search-btn svg{width:20px;height:20px}
-      .v3-cats-wrap{max-width:1240px;margin:0 auto;padding:8px 16px 0}
+      .v3-cats-wrap{max-width:1328px;margin:0 auto;padding:8px 16px 0}
       @media(min-width:1024px){.v3-cats-wrap{padding:8px 24px 0}}
       .v3-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;border-top:2px solid #15191C}
       .v3-cats::-webkit-scrollbar{display:none}
@@ -651,7 +631,7 @@
       .v3-cat:hover .v3-cat-ic .ac{stroke:#FCD116}
       .v3-cat{gap:16px}
       .v3-areas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px;font-size:14px}
-      .v3-areas b{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B6368;margin-right:2px}
+      .v3-areas b{font-size:14px;font-weight:600;color:#5B6368;margin-right:4px}
       .v3-areas a{font-weight:700;color:#15191C;text-decoration:underline;text-decoration-color:#CFCAC0;text-decoration-thickness:2px;text-underline-offset:5px}
       .v3-areas a:hover{color:#0A66B2;text-decoration-color:#0A66B2}
       .v3-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
@@ -752,14 +732,14 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex items-center justify-between mb-8">
                 <div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2" id="categoryTitle">Category Results</h2>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2" id="categoryTitle">Category results</h2>
                     <p class="text-gray-600" id="categoryDescription">Browsing selected category</p>
                 </div>
                 <button onclick="clearCategoryFilter()" class="text-[#0A66B2] hover:text-[#0A66B2]/80 font-semibold flex items-center gap-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
-                    Clear Filter
+                    Clear filter
                 </button>
             </div>
 
@@ -778,14 +758,14 @@
         <div class="max-w-7xl mx-auto">
             <div class="flex items-center justify-between mb-8">
                 <div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2">Search Results</h2>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-gray mb-2">Search results</h2>
                     <p class="text-gray-600" id="searchDescription">Results for your search</p>
                 </div>
                 <button onclick="clearSearch()" class="text-[#0A66B2] hover:text-[#0A66B2]/80 font-semibold flex items-center gap-2">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
-                    Clear Search
+                    Clear search
                 </button>
             </div>
 
@@ -907,9 +887,9 @@
     <section class="tg-teaser-section" id="travel-guide-teaser">
         <div class="max-w-7xl mx-auto px-4">
             <div class="tg-teaser-header">
-                <span class="tg-teaser-label">Zanzibar Travel Planner</span>
-                <h2 class="tg-teaser-title">Plan Your Zanzibar Trip</h2>
-                <p class="tg-teaser-subtitle">Flights, eSIM, insurance, airport transfers and island experiences — organized in the order travellers actually need them.</p>
+                <p class="zb-kicker">Travel guide</p>
+                <h2 class="tg-teaser-title">Plan your Zanzibar trip</h2>
+                <p class="tg-teaser-subtitle">Flights, eSIM, insurance, airport transfers and things to do, in the order you need them.</p>
             </div>
             <div class="tg-cards-grid">
                 <!-- Before You Fly -->
@@ -921,10 +901,10 @@
                              loading="lazy"
                              class="tg-card-img">
                         <div class="tg-card-img-overlay"></div>
-                        <span class="tg-card-step">01</span>
+                        <span class="tg-card-step">1</span>
                     </div>
                     <div class="tg-card-body">
-                        <h3 class="tg-card-title">Before You Fly</h3>
+                        <h3 class="tg-card-title">Before you fly</h3>
                         <p class="tg-card-text">Compare flights to Zanzibar, prepare your eSIM and sort travel insurance before departure.</p>
                         <span class="tg-card-link">
                             Plan before you fly
@@ -941,11 +921,11 @@
                              loading="lazy"
                              class="tg-card-img">
                         <div class="tg-card-img-overlay"></div>
-                        <span class="tg-card-step">02</span>
+                        <span class="tg-card-step">2</span>
                     </div>
                     <div class="tg-card-body">
-                        <h3 class="tg-card-title">When You Land</h3>
-                        <p class="tg-card-text">Arrange airport transfers and private transport so arrival in Zanzibar feels smooth.</p>
+                        <h3 class="tg-card-title">When you land</h3>
+                        <p class="tg-card-text">Book an airport transfer or private driver for when you arrive.</p>
                         <span class="tg-card-link">
                             Plan your arrival
                             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
@@ -961,7 +941,7 @@
                              loading="lazy"
                              class="tg-card-img">
                         <div class="tg-card-img-overlay"></div>
-                        <span class="tg-card-step">03</span>
+                        <span class="tg-card-step">3</span>
                     </div>
                     <div class="tg-card-body">
                         <h3 class="tg-card-title">Explore Zanzibar</h3>
@@ -974,7 +954,7 @@
                 </a>
             </div>
             <div class="tg-teaser-cta-wrap">
-                <a href="/travel-guide" class="tg-teaser-cta">Open the Zanzibar Travel Guide</a>
+                <a href="/travel-guide" class="tg-teaser-cta">Open the travel guide</a>
             </div>
         </div>
     </section>
@@ -1021,25 +1001,25 @@
     <section class="ws-band py-10 px-4">
         <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12 relative z-10">
             <div class="flex-1 text-center md:text-left">
-                <span class="inline-block text-xs font-bold uppercase tracking-widest mb-3" style="color:#FCD116;letter-spacing:0.15em">WebStart websites</span>
+                <p class="zb-kicker mb-3" style="color:#FCD116">WebStart websites</p>
                 <h2 class="font-display text-2xl md:text-3xl font-bold text-white mb-3 leading-snug">
-                    Need a website for your hotel, restaurant, tour, or local service?
+                    Need a website for your hotel, restaurant, tour or service?
                 </h2>
                 <p class="text-white/90 text-base mb-6 max-w-xl">
-                    Get a professionally designed website built for Zanzibar from just <strong class="text-white/90">30,000 TZS/month</strong>. Fast, mobile-first, and ready to bring you new customers.
+                    WebStart builds a website for your Zanzibar business that works well on phones, from <strong class="text-white">30,000 TZS a month</strong>.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                    <a href="/webstart" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-bold transition-all" style="background:#FCD116;color:#15191C" onmouseover="this.style.background='#E8BE00'" onmouseout="this.style.background='#FCD116'">
-                        Start Your Website
+                    <a href="/webstart" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-bold transition-colors" style="background:#FCD116;color:#15191C" onmouseover="this.style.background='#E8BE00'" onmouseout="this.style.background='#FCD116'">
+                        Start your website
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>
                     <a href="/webstart#examples" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md font-semibold border border-white/60 text-white hover:bg-white/10 transition-colors">
-                        See Examples
+                        See examples
                     </a>
                 </div>
             </div>
             <div class="hidden md:flex items-center justify-center w-48 flex-shrink-0">
-                <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10" style="width:160px;height:160px">
+                <div class="rounded-xl overflow-hidden border border-white/20" style="width:160px;height:160px">
                     <img loading="lazy" decoding="async" width="320" height="320" src="https://images.pexels.com/photos/1267357/pexels-photo-1267357.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="Zanzibar business website" class="w-full h-full object-cover">
                 </div>
             </div>
@@ -1056,16 +1036,16 @@
                         <svg class="w-8 h-8" style="color:#0A66B2" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M3 3a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 13.846 4.632 16 6.414 16H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 5H6.28l-.31-1.243A1 1 0 005 3H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
                         </svg>
-                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Local Restaurants & Nightlife</h2>
+                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Restaurants, cafés and bars</h2>
                     </div>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Experience authentic Zanzibari cuisine and vibrant nightlife with our curated selection of local restaurants, cafes, and entertainment venues. From traditional Swahili dishes featuring fresh seafood and aromatic spices to international fusion cuisine, discover the diverse culinary scene that makes Zanzibar a food lover's paradise.
+                        Find places to eat and drink across Zanzibar, from Swahili seafood and spiced pilau to cafés, beach bars and international kitchens. Each listing shows the area, the menu or prices where the owner has added them, and a WhatsApp button.
                     </p>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Whether you're searching for romantic beachfront dining in Nungwi, bustling street food markets in Stone Town, or lively bars in Paje, our verified restaurant listings connect you with the best dining experiences across the island.
+                        Look for beachfront dinners in Nungwi, the Forodhani night food market in Stone Town or bars in Paje, then message the restaurant to book a table.
                     </p>
-                    <a href="#categories" onclick="filterByCategory('restaurants')" class="inline-flex items-center font-semibold transition-colors" style="color:#0A66B2">
-                        Browse Restaurants
+                    <a href="#categories" onclick="filterByCategory('business')" class="inline-flex items-center font-semibold transition-colors" style="color:#0A66B2">
+                        Browse places to eat
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -1078,16 +1058,16 @@
                         <svg class="w-8 h-8" style="color:#0A66B2" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
                         </svg>
-                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Accommodation & Travel Info</h2>
+                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Places to stay</h2>
                     </div>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Find your perfect stay in Zanzibar with our comprehensive accommodation listings. From luxury beachfront resorts and boutique hotels to budget-friendly guesthouses and authentic local homestays, we help travelers discover accommodations that match their style and budget across all major tourist areas.
+                        Hotels, resorts, guesthouses, villas and homestays in Stone Town, Nungwi, Kendwa, Paje, Jambiani and the other main areas. Message the owner directly to check dates and prices, with no booking fee from us.
                     </p>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Access essential travel information including transportation options, visa requirements, safety tips, and local customs. Our travel guides help you plan your Zanzibar adventure with confidence, whether you're booking a villa in Kendwa or a cozy bed and breakfast in Jambiani.
+                        The travel guide covers getting here, getting around, visas, safety and local customs, so you know what to expect before you arrive.
                     </p>
                     <a href="/travel-guide" class="inline-flex items-center font-semibold transition-colors" style="color:#0A66B2">
-                        Read Travel Guides
+                        Read the travel guide
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -1101,16 +1081,16 @@
                             <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"/>
                             <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"/>
                         </svg>
-                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Business Services</h2>
+                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Local services</h2>
                     </div>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Connect with professional services and local businesses that keep Zanzibar running. Our directory features tour operators, car rental agencies, medical services, legal advisors, real estate agents, and much more. Whether you're a resident, expat, or entrepreneur looking to start a business in Zanzibar, find the services you need.
+                        Tour operators, car hire, clinics, lawyers, estate agents, builders and other services that residents and visitors use every day. Useful if you live here, are moving here or are starting a business on the island.
                     </p>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Explore verified listings for transportation services, water sports operators, dive centers, spa and wellness facilities, and essential utilities. Every business in our platform is vetted to ensure quality and reliability for the ZanziBiz community.
+                        You will also find taxis and transfers, dive centres, water sports, spas and repair services. Businesses add their own details, and a Verified badge shows where our team has checked the profile.
                     </p>
                     <a href="#categories" onclick="filterByCategory('services')" class="inline-flex items-center font-semibold transition-colors" style="color:#0A66B2">
-                        Explore Services
+                        Browse services
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -1123,16 +1103,16 @@
                         <svg class="w-8 h-8" style="color:#0A66B2" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
                         </svg>
-                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Culture & History</h2>
+                        <h2 class="font-display text-2xl md:text-3xl font-bold text-brand-gray">Culture and history</h2>
                     </div>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Immerse yourself in Zanzibar's rich cultural heritage and fascinating history. From the UNESCO World Heritage Site of Stone Town with its winding alleyways and historic architecture to the island's spice plantations and ancient ruins, discover the stories that shaped the Spice Islands into the captivating destination it is today.
+                        Stone Town is a UNESCO World Heritage Site, with narrow lanes, carved doors and coral-stone houses. Beyond it are spice farms, old Arab ruins and fishing villages that tell the story of the Spice Islands.
                     </p>
                     <p class="text-gray-700 leading-relaxed mb-4">
-                        Learn about Swahili culture, visit museums and cultural centers, explore historic sites like the Old Fort and House of Wonders, and participate in local festivals. Our guides help you understand and appreciate the unique blend of African, Arab, Indian, and European influences that define Zanzibar's identity.
+                        Our guides explain Swahili culture, the Old Fort, the museums and the yearly festivals, and the African, Arab, Indian and European history behind them.
                     </p>
                     <a href="/travel-guide" class="inline-flex items-center font-semibold transition-colors" style="color:#0A66B2">
-                        Discover Culture & History
+                        Read about culture and history
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -1166,7 +1146,7 @@
     <!-- SEO: static crawlable directory links (search engines index these even without JS) -->
     <section aria-label="Browse directory categories" class="py-10 px-4 bg-white border-t border-gray-100">
         <div class="max-w-5xl mx-auto">
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Browse Directory</p>
+            <p class="text-sm font-semibold text-gray-500 mb-4">Browse the directory</p>
             <div class="flex flex-wrap gap-3">
                 <a href="/directory/accommodation" class="text-sm text-gray-600 hover:text-[#0A66B2] transition-colors border border-gray-200 rounded-full px-3 py-1.5">Accommodation in Zanzibar</a>
                 <a href="/directory/activities" class="text-sm text-gray-600 hover:text-[#0A66B2] transition-colors border border-gray-200 rounded-full px-3 py-1.5">Tours &amp; Activities</a>
@@ -1239,24 +1219,24 @@
                     <div class="mb-4">
                         <span class="zb-logo zb-logo--light" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
                     </div>
-                    <p class="text-white/75">Connecting Zanzibar's best businesses with customers</p>
+                    <p class="text-white/75">Find Zanzibar businesses and message them directly</p>
                 </div>
 
                 <div>
                     <h4 class="font-semibold mb-4" data-i18n="footer.forUsers">For Users</h4>
                     <ul class="space-y-2 text-white/75">
-                        <li><a href="#categories" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.browseListings">Browse Listings</a></li>
-                        <li><a href="/directory" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.featuredBusinesses">Featured Businesses</a></li>
+                        <li><a href="#categories" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.browseListings">Browse listings</a></li>
+                        <li><a href="/directory" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.featuredBusinesses">Featured businesses</a></li>
                         <li><a href="/travel-guide" class="transition-colors hover:text-[#0A66B2]">Zanzibar Travel Guide</a></li>
-                        <li><a href="/auth/signup.html" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.createAccount">Create Account</a></li>
+                        <li><a href="/auth/signup.html" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.createAccount">Create account</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h4 class="font-semibold mb-4" data-i18n="footer.forBusinesses">For Businesses</h4>
                     <ul class="space-y-2 text-white/75">
-                        <li><a href="/auth/signup.html" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.listBusiness">List Your Business</a></li>
-                        <li><a href="/auth/login.html" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.businessLogin">Business Login</a></li>
+                        <li><a href="/auth/signup.html" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.listBusiness">List your business</a></li>
+                        <li><a href="/auth/login.html" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.businessLogin">Business login</a></li>
                         <li><a href="#" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.pricing">Pricing</a></li>
                     </ul>
                 </div>
@@ -1264,17 +1244,17 @@
                 <div>
                     <h4 class="font-semibold mb-4" data-i18n="footer.company">Company</h4>
                     <ul class="space-y-2 text-white/75">
-                        <li><a href="/about" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.aboutUs">About Us</a></li>
+                        <li><a href="/about" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.aboutUs">About us</a></li>
                         <li><a href="/contact" class="transition-colors hover:text-[#0A66B2]" data-i18n="footer.contact">Contact</a></li>
-                        <li><a href="/privacy" class="transition-colors hover:text-[#0A66B2]">Privacy Policy</a></li>
+                        <li><a href="/privacy" class="transition-colors hover:text-[#0A66B2]">Privacy policy</a></li>
                         <li><a href="/terms" class="transition-colors hover:text-[#0A66B2]">Terms</a></li>
-                        <li><a href="/affiliate" class="transition-colors hover:text-[#0A66B2]">Affiliate Disclosure</a></li>
+                        <li><a href="/affiliate" class="transition-colors hover:text-[#0A66B2]">Affiliate disclosure</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-white/60 text-sm" data-i18n="footer.copyright">&copy; 2026 ZanziBiz. All rights reserved. Made with love in Zanzibar</p>
+                <p class="text-white/60 text-sm" data-i18n="footer.copyright">&copy; 2026 ZanziBiz. All rights reserved. Made in Zanzibar</p>
                 <!-- Social links in footer -->
                 <div class="flex items-center gap-4">
                     <a href="https://www.facebook.com/zanzibiz" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white/40 hover:text-white transition-colors">
@@ -1444,18 +1424,16 @@
             let badges = '';
 
             if (listing.status === 'boosted') {
-                badges += `<span class="boosted-badge absolute top-3 right-3 text-white text-xs px-3 py-2 rounded-full font-bold shadow-lg flex items-center gap-1">
+                badges += `<span class="boosted-badge absolute top-3 right-3 flex items-center gap-1">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                     </svg>
-                    BOOSTED
+                    Boosted
                 </span>`;
             }
 
             if (isNewListing(listing.created_at)) {
-                badges += `<span class="new-badge absolute top-3 left-3 text-white text-xs px-3 py-1 rounded-full font-bold shadow-lg">
-                    ✨ NEW
-                </span>`;
+                badges += `<span class="new-badge absolute top-3 left-3">New</span>`;
             }
 
             return badges;
@@ -1522,7 +1500,7 @@
                                 <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="w-16 h-16 object-contain opacity-60">
                             </div>`
                         }
-                        ${isNewListing(listing.created_at) ? '<span class="new-badge absolute -top-1 -left-1 text-white text-xs px-2 py-1 rounded-full font-bold text-[10px]">NEW</span>' : ''}
+                        ${isNewListing(listing.created_at) ? '<span class="new-badge absolute top-2 left-2">New</span>' : ''}
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between mb-1">
@@ -1589,19 +1567,19 @@
                     const container = document.getElementById('blogSnippetContent');
                     const lang = getCurrentLanguage();
 
-                    const blogLabel = lang === 'en' ? 'From Useful Info' : 'Kutoka Taarifa Muhimu';
-                    const readMoreText = lang === 'en' ? 'Read More' : 'Soma Zaidi';
+                    const blogLabel = lang === 'en' ? 'From the travel guide' : 'Kutoka Taarifa Muhimu';
+                    const readMoreText = lang === 'en' ? 'Read more' : 'Soma Zaidi';
 
                     container.innerHTML = `
                         <a href="/travel-guide/${randomPost.slug}" class="block group">
-                            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border-l-4 border-brand-teal">
+                            <div class="bg-white rounded-xl border border-[#E6E0D3] hover:border-[#15191C] transition-colors overflow-hidden">
                                 <div class="flex flex-col md:flex-row gap-0 md:gap-4 items-stretch">
                                     <!-- Image Section -->
                                     <div class="md:w-64 h-40 md:h-auto overflow-hidden flex-shrink-0">
                                         <img loading="lazy" decoding="async"
                                             src="${randomPost.featured_image || 'https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg'}"
                                             alt="${randomPost.title}"
-                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                            class="w-full h-full object-cover"
                                             onerror="this.src='https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg'"
                                         />
                                     </div>
@@ -1853,11 +1831,11 @@
                             ` : ''}
                         </div>
                         ${listing.status === 'boosted' ? `
-                            <span class="inline-flex items-center gap-1 px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-full text-sm font-bold shadow-lg">
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-md text-sm font-semibold" style="background:#0A66B2;color:#fff">
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                                 </svg>
-                                BOOSTED
+                                Boosted
                             </span>
                         ` : ''}
                     </div>

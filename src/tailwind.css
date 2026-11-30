@@ -31,7 +31,7 @@
 
   /* Flag stripe: blue, black, green with thin yellow seams (Zanzibar + Tanzania flags) */
   .zb-stripe { height: 6px; background: var(--zb-flag); }
-  .zb-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #0A66B2; }
+  .zb-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: #0A66B2; }
   .zb-kicker::before { content: ""; width: 22px; height: 4px; background: linear-gradient(90deg, #2A8FD6 0 33%, #15191C 33% 66%, #1EB53A 66%); }
 }
 

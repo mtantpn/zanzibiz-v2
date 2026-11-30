@@ -93,6 +93,8 @@
 @media(min-width:1320px){
   .zb-nav-info{order:0;flex-basis:auto;height:auto;margin:0 0 0 auto;padding:0;border:0;background:none;gap:4px}
   .zb-nav-end{margin-left:8px}
+  .zb-nav-in{column-gap:12px}
+  .zb-nav-links a{padding:8px 10px}
   .zb-info-lbl{display:none}
   .zb-fx{right:0}
 }
