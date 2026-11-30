@@ -96,7 +96,7 @@
   .zb-head--note { background: #FBF8F1; padding: 72px 16px 40px; border-bottom: 1px solid #E6E0D3; }
   @media (min-width: 768px) { .zb-head--note { padding: 96px 16px 48px; } }
   .zb-head--note .text-center { text-align: left; }
-  .zb-head--note p:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 12px !important; letter-spacing: .14em; color: #12803E !important; }
+  .zb-head--note p:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #12803E !important; }
   .zb-head--note p:first-child::before { content: ""; width: 22px; height: 4px; background: #12803E; }
   .zb-head--note h1 { color: #15191C !important; font-size: clamp(40px, 6vw, 68px) !important; line-height: 1 !important; letter-spacing: -.045em; }
   .zb-head--note h1::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 22px; background: var(--zb-flag); }
@@ -111,8 +111,8 @@
   .zb-head--guide .text-center > p:last-child { margin-left: 0; }
   .zb-head--guide h1 { color: #fff !important; font-size: clamp(38px, 5.4vw, 64px) !important; line-height: 1 !important; letter-spacing: -.045em; max-width: 16ch; }
   .zb-head--guide p, .zb-head--guide nav, .zb-head--guide nav a { color: rgba(255,255,255,.88) !important; }
-  .zb-head--guide .section-label, .zb-head--guide p:first-child { color: #FCD116 !important; letter-spacing: .14em; }
-  .zb-head--guide a[style*="FCD116"] { color: #FCD116 !important; }
+  .zb-head--guide .section-label, .zb-head--guide p:first-child { color: #fff !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .zb-head--guide a[style*="FCD116"] { color: #fff !important; text-decoration: underline; text-decoration-color: #FCD116; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .zb-guide-main h2 { position: relative; padding-left: 18px; letter-spacing: -.03em; }
   .zb-guide-main h2::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; background: #0A66B2; border-radius: 2px; }
 

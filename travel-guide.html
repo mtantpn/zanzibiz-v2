@@ -71,7 +71,7 @@
             --sand-border: #EBEBEB;
             --text-body: #3A4F5C;
             --text-muted: #6B7A8D;
-            --text-faint: #94A3B8;
+            --text-faint: #6B7280;
         }
 
         /* ── Utility ── */
@@ -139,11 +139,11 @@
             letter-spacing: 0.2em;
             text-transform: uppercase;
             color: var(--gold);
-            border: 1px solid rgba(200,137,42,0.4);
+            border: 1px solid rgba(252,209,22,0.4);
             border-radius: 100px;
             padding: 5px 16px;
             margin-bottom: 24px;
-            background: rgba(200,137,42,0.08);
+            background: rgba(252,209,22,0.08);
         }
         .hero-h1 {
             font-family: 'Figtree', system-ui, sans-serif;
@@ -302,10 +302,9 @@
 
         .stage-meta { padding-top: 2px; }
         .stage-label {
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0;
             color: var(--text-faint);
             margin-bottom: 4px;
             display: block;
@@ -354,7 +353,7 @@
         }
         .aff-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 48px rgba(15,37,53,0.10);
+            box-shadow: 0 20px 48px rgba(21,25,28,0.10);
             border-color: var(--gold);
         }
         .aff-card-img {
@@ -379,19 +378,17 @@
             flex-grow: 1;
         }
         .aff-partner-tag {
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0;
             color: var(--text-faint);
             margin-bottom: 4px;
             display: block;
         }
         .aff-card-label {
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0;
             color: var(--gold);
             margin-bottom: 8px;
             display: block;
@@ -543,7 +540,7 @@
         }
         .hub-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 18px 44px rgba(15,37,53,0.10);
+            box-shadow: 0 18px 44px rgba(21,25,28,0.10);
             border-color: var(--gold);
         }
         .hub-card-img {
@@ -584,38 +581,29 @@
 
         /* ── CTA quick-links ── */
         .cta-link-card {
-            background: linear-gradient(140deg, var(--navy) 0%, var(--teal) 100%);
-            border-radius: 14px;
+            background: #15191C;
+            border-radius: 12px;
             padding: 22px 22px 20px;
             color: white;
             text-decoration: none;
             display: flex;
             flex-direction: column;
             min-height: 160px;
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            transition: background 0.15s ease;
             position: relative;
             overflow: hidden;
         }
-        .cta-link-card::after {
-            content: '';
-            position: absolute;
-            bottom: -20px; right: -20px;
-            width: 90px; height: 90px;
-            border-radius: 50%;
-            background: rgba(200,137,42,0.1);
-        }
         .cta-link-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 44px rgba(15,37,53,0.24);
+            background: #0A66B2;
         }
         .cta-link-icon {
             width: 38px; height: 38px;
             border-radius: 10px;
-            background: rgba(200,137,42,0.18);
+            background: rgba(255,255,255,0.08);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gold);
+            color: #FCD116;
             margin-bottom: 12px;
             flex-shrink: 0;
         }
@@ -628,14 +616,14 @@
         }
         .cta-link-sub {
             font-size: 0.78rem;
-            color: rgba(255,255,255,0.6);
+            color: rgba(255,255,255,0.78);
             margin: 0 0 auto;
             line-height: 1.5;
         }
         .cta-link-arrow {
             font-size: 0.78rem;
             font-weight: 700;
-            color: var(--gold);
+            color: #FCD116;
             margin-top: 14px;
         }
 
@@ -681,12 +669,11 @@
         }
         .region-tag {
             display: inline-block;
-            font-size: 9.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0;
             color: var(--gold);
-            border: 1px solid rgba(200,137,42,0.5);
+            border: 1px solid rgba(252,209,22,0.5);
             border-radius: 100px;
             padding: 3px 9px;
             margin-bottom: 6px;
@@ -698,26 +685,25 @@
             border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--sand-border);
-            box-shadow: 0 2px 12px rgba(27,58,75,0.05);
+            box-shadow: 0 2px 12px rgba(21,25,28,0.05);
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
             text-decoration: none;
             display: block;
         }
         .blog-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 16px 40px rgba(27,58,75,0.11);
+            box-shadow: 0 16px 40px rgba(21,25,28,0.11);
             border-color: var(--gold);
         }
         .category-pill {
             display: inline-block;
             padding: 3px 10px;
             border-radius: 20px;
-            font-size: 10.5px;
+            font-size: 12px;
             font-weight: 600;
             text-transform: capitalize;
-            background: rgba(15,37,53,0.75);
+            background: #15191C;
             color: white;
-            backdrop-filter: blur(4px);
         }
     </style>
 
@@ -740,7 +726,7 @@
         .hero-overlay{display:none}
         .hero-content{grid-row:1;grid-column:1;text-align:left;margin:0;max-width:none;padding:64px 20px 48px;align-self:center}
         @media(min-width:1024px){.hero-content{padding:96px 56px 96px max(24px,calc((100vw - 1240px)/2 + 24px))}}
-        .hero-eyebrow{border:0;border-radius:0;padding:0;color:#FCD116;letter-spacing:.16em;background:none}
+        .hero-eyebrow{border:0;border-radius:0;padding:0;color:#fff;letter-spacing:0;text-transform:none;font-size:14px;font-weight:600;background:none}
         .hero-h1{font-size:clamp(46px,7vw,96px);line-height:.95;letter-spacing:-.05em;margin:14px 0 22px}
         .hero-sub{margin-left:0!important;color:rgba(255,255,255,.9)!important;max-width:46ch}
         .hero-btns{justify-content:flex-start}
@@ -1289,12 +1275,11 @@
     <!-- ══════════════════════════════════
          LOCAL BUSINESSES CTA
     ══════════════════════════════════ -->
-    <section style="background:linear-gradient(135deg,#111618 0%,#15191C 100%);padding:80px 20px;position:relative;overflow:hidden;">
-        <div style="position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(200,137,42,0.07);pointer-events:none;"></div>
+    <section style="background:#15191C;padding:80px 20px;position:relative;overflow:hidden;">
         <div style="max-width:700px;margin:0 auto;text-align:center;position:relative;">
-            <span class="section-eyebrow">ZanziBiz Business Directory</span>
+            <span class="section-eyebrow" style="color:#FCD116">ZanziBiz business directory</span>
             <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin:0 0 16px;color:white;">Find trusted local businesses</h2>
-            <p style="color:rgba(255,255,255,0.72);font-size:1rem;margin:0 0 36px;line-height:1.7;">From hotels and restaurants to tour operators and taxi services — browse our verified directory of Zanzibar businesses.</p>
+            <p style="color:rgba(255,255,255,0.72);font-size:1rem;margin:0 0 36px;line-height:1.7;">From hotels and restaurants to tour operators and taxi services — browse our directory of Zanzibar businesses.</p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
                 <a href="/directory" class="btn-primary">Browse All Businesses</a>
                 <a href="/auth/signup.html" class="btn-ghost">List Your Business</a>
@@ -1338,24 +1323,24 @@
             <div style="display:flex;flex-direction:column;gap:24px;" class="md:flex-row md:justify-between md:items-start">
                 <div>
                     <span class="zb-logo zb-logo--light" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
-                    <p style="font-size:13px;color:#94A3B8;margin:0;">Your guide to the best of Zanzibar.</p>
+                    <p style="font-size:13px;color:#A3ACB4;margin:0;">Your guide to the best of Zanzibar.</p>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13.5px;">
-                    <a href="/" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Home</a>
-                    <a href="/travel-guide" style="color:#0A66B2;text-decoration:none;">Travel Guide</a>
-                    <a href="/webstart" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
-                    <a href="/directory" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
-                    <a href="/auth/signup.html" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
+                    <a href="/" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Home</a>
+                    <a href="/travel-guide" style="color:#7CC0F5;text-decoration:none;">Travel Guide</a>
+                    <a href="/webstart" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
+                    <a href="/directory" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
+                    <a href="/auth/signup.html" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
                 </div>
             </div>
             <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;">
-                <a href="/about" style="font-size:12px;color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">About</a>
-                <a href="/contact" style="font-size:12px;color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Contact</a>
-                <a href="/privacy" style="font-size:12px;color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
-                <a href="/terms" style="font-size:12px;color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Terms</a>
-                <a href="/affiliate" style="font-size:12px;color:#64748B;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
+                <a href="/about" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">About</a>
+                <a href="/contact" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Contact</a>
+                <a href="/privacy" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Privacy Policy</a>
+                <a href="/terms" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Terms</a>
+                <a href="/affiliate" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Affiliate Disclosure</a>
             </div>
-            <div style="margin-top:16px;text-align:center;font-size:12px;color:#475569;">&copy; 2026 ZanziBiz. All rights reserved.</div>
+            <div style="margin-top:16px;text-align:center;font-size:12px;color:#A3ACB4;">&copy; 2026 ZanziBiz. All rights reserved.</div>
         </div>
     </footer>
 
@@ -1395,7 +1380,7 @@
                         </div>
                         <div style="padding:20px 22px 22px;">
                             <h3 style="font-family:'Figtree', system-ui, sans-serif;font-size:1.05rem;font-weight:700;color:#111618;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;">${post.title}</h3>
-                            ${post.excerpt ? `<p style="font-size:0.82rem;color:#6B7A8D;line-height:1.6;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${post.excerpt}</p>` : ''}
+                            ${post.excerpt ? `<p style="font-size:0.82rem;color: #5B6368;line-height:1.6;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${post.excerpt}</p>` : ''}
                             <span style="font-size:0.8rem;font-weight:700;color:#0A66B2;">Read guide &rarr;</span>
                         </div>
                     </a>

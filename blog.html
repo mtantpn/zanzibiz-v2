@@ -114,7 +114,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="flex flex-col lg:flex-row gap-8">
             <aside class="lg:w-64 flex-shrink-0">
-                <div class="bg-white rounded-xl p-6 sticky top-24" style="border: 1px solid #EBEBEB; box-shadow: 0 2px 12px rgba(27,58,75,0.05);">
+                <div class="bg-white rounded-xl p-6 sticky top-24" style="border: 1px solid #EBEBEB; box-shadow: 0 2px 12px rgba(21,25,28,0.05);">
                     <h3 class="font-display font-semibold mb-4" style="color: #15191C;">Filter by Category</h3>
                     <div class="space-y-2">
                         <button onclick="filterByCategory('all')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm active">
@@ -153,7 +153,7 @@
             <main class="flex-1">
                 <div id="loadingState" class="text-center py-12">
                     <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2" style="border-color: #0A66B2;"></div>
-                    <p class="mt-4" style="color: #6B7A8D;">Loading guides...</p>
+                    <p class="mt-4" style="color: #5B6368;">Loading guides...</p>
                 </div>
 
                 <div id="emptyState" class="hidden text-center py-12">
@@ -161,7 +161,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
                     <h3 class="font-display text-xl font-semibold mb-2" style="color: #15191C;">No Guides Found</h3>
-                    <p style="color: #6B7A8D;">Check back soon for helpful guides about Zanzibar!</p>
+                    <p style="color: #5B6368;">Check back soon for helpful guides about Zanzibar!</p>
                 </div>
 
                 <div id="postsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -236,10 +236,10 @@
                     </div>
                     <div class="p-6">
                         <h2 class="font-display text-xl font-bold mb-2 transition-colors" style="color: #15191C;">${post.title}</h2>
-                        ${post.excerpt ? `<p class="text-sm line-clamp-3" style="color: #6B7A8D;">${post.excerpt}</p>` : ''}
+                        ${post.excerpt ? `<p class="text-sm line-clamp-3" style="color: #5B6368;">${post.excerpt}</p>` : ''}
                         ${post.tags && post.tags.length > 0 ? `
                             <div class="flex flex-wrap gap-2 mt-4">
-                                ${post.tags.slice(0, 3).map(tag => `<span class="text-xs px-2 py-1 rounded" style="background: #F7F7F7; color: #6B7A8D;">${tag}</span>`).join('')}
+                                ${post.tags.slice(0, 3).map(tag => `<span class="text-xs px-2 py-1 rounded" style="background: #F7F7F7; color: #5B6368;">${tag}</span>`).join('')}
                             </div>
                         ` : ''}
                         <div class="mt-4 flex items-center text-sm font-medium" style="color: #0A66B2;">
@@ -318,24 +318,24 @@
             <div class="flex flex-col md:flex-row justify-between items-center gap-6">
                 <div>
                     <span class="zb-logo zb-logo--light mb-3" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
-                    <p class="text-sm" style="color: #94A3B8;">Your guide to the best of Zanzibar.</p>
+                    <p class="text-sm" style="color: #A3ACB4;">Your guide to the best of Zanzibar.</p>
                 </div>
                 <div class="flex flex-wrap gap-6 text-sm">
-                    <a href="/" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Home</a>
-                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Travel Guide</a>
-                    <a href="/webstart" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
-                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
-                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
+                    <a href="/" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Home</a>
+                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Travel Guide</a>
+                    <a href="/webstart" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
+                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
+                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
                 </div>
             </div>
             <div class="mt-8 pt-6 flex flex-wrap justify-center gap-5 text-xs" style="border-top: 1px solid rgba(255,255,255,0.1);">
-                <a href="/about" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">About</a>
-                <a href="/contact" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Contact</a>
-                <a href="/privacy" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Privacy Policy</a>
-                <a href="/terms" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Terms</a>
-                <a href="/affiliate" class="transition-colors" style="color: #64748B;" onmouseover="this.style.color='#0A66B2'" onmouseout="this.style.color='#64748B'">Affiliate Disclosure</a>
+                <a href="/about" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">About</a>
+                <a href="/contact" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Contact</a>
+                <a href="/privacy" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Privacy Policy</a>
+                <a href="/terms" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Terms</a>
+                <a href="/affiliate" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Affiliate Disclosure</a>
             </div>
-            <div class="mt-4 text-center text-xs" style="color: #64748B;">
+            <div class="mt-4 text-center text-xs" style="color: #A3ACB4;">
                 &copy; 2026 ZanziBiz. All rights reserved.
             </div>
         </div>
@@ -380,12 +380,12 @@
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid #EBEBEB;
-            box-shadow: 0 2px 12px rgba(27,58,75,0.05);
+            box-shadow: 0 2px 12px rgba(21,25,28,0.05);
             transition: all 0.25s ease;
         }
         .blog-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 16px 48px rgba(27,58,75,0.12);
+            box-shadow: 0 16px 48px rgba(21,25,28,0.12);
             border-color: #0A66B2;
         }
         .blog-card-image-overlay {

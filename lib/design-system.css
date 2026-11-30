@@ -45,9 +45,9 @@
   --color-teal-light: #E8F4F4;
 
   /* Legacy aliases for compatibility */
-  --color-primary-50: rgba(27, 58, 75, 0.05);
-  --color-primary-100: rgba(27, 58, 75, 0.1);
-  --color-primary-200: rgba(27, 58, 75, 0.2);
+  --color-primary-50: rgba(21, 25, 28, 0.05);
+  --color-primary-100: rgba(21, 25, 28, 0.1);
+  --color-primary-200: rgba(21, 25, 28, 0.2);
 
   /* Semantic Colors */
   --color-success: #12803E;
@@ -121,12 +121,12 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(27, 58, 75, 0.06);
-  --shadow-md: 0 4px 16px rgba(27, 58, 75, 0.08);
-  --shadow-lg: 0 8px 32px rgba(27, 58, 75, 0.10);
-  --shadow-xl: 0 16px 48px rgba(27, 58, 75, 0.12);
-  --shadow-card: 0 2px 12px rgba(27, 58, 75, 0.06);
-  --shadow-card-hover: 0 12px 40px rgba(27, 58, 75, 0.12);
+  --shadow-sm: 0 1px 3px rgba(21, 25, 28, 0.06);
+  --shadow-md: 0 4px 16px rgba(21, 25, 28, 0.08);
+  --shadow-lg: 0 8px 32px rgba(21, 25, 28, 0.10);
+  --shadow-xl: 0 16px 48px rgba(21, 25, 28, 0.12);
+  --shadow-card: 0 2px 12px rgba(21, 25, 28, 0.06);
+  --shadow-card-hover: 0 12px 40px rgba(21, 25, 28, 0.12);
 
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -238,7 +238,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 }
 
 .btn:focus-visible {
-  outline: 3px solid rgba(200, 137, 42, 0.4);
+  outline: 3px solid rgba(10, 102, 178, 0.5);
   outline-offset: 2px;
 }
 
@@ -251,14 +251,14 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 .btn-primary {
   background-color: #FCD116;
   color: #15191C;
-  box-shadow: 0 4px 14px rgba(200, 137, 42, 0.3);
+  box-shadow: 0 4px 14px rgba(21, 25, 28, 0.10);
   border: none;
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: #E8BE00;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(200, 137, 42, 0.4);
+  box-shadow: 0 6px 20px rgba(21, 25, 28, 0.10);
 }
 
 /* Secondary / Outline */
@@ -283,14 +283,14 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background-color: rgba(200, 137, 42, 0.08);
+  background-color: rgba(252, 209, 22, 0.08);
 }
 
 /* Accent */
 .btn-accent {
   background-color: #FCD116;
   color: #15191C;
-  box-shadow: 0 4px 14px rgba(200, 137, 42, 0.3);
+  box-shadow: 0 4px 14px rgba(21, 25, 28, 0.10);
 }
 
 .btn-accent:hover:not(:disabled) {
@@ -331,13 +331,13 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   background-color: #FFFFFF;
   border-radius: 16px;
   border: 1px solid #EBEBEB;
-  box-shadow: 0 2px 12px rgba(27, 58, 75, 0.06);
+  box-shadow: 0 2px 12px rgba(21, 25, 28, 0.06);
   overflow: hidden;
   transition: all 0.25s ease;
 }
 
 .card:hover {
-  box-shadow: 0 12px 40px rgba(27, 58, 75, 0.12);
+  box-shadow: 0 12px 40px rgba(21, 25, 28, 0.12);
   transform: translateY(-4px);
   border-color: #0A66B2;
 }
@@ -383,7 +383,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   outline: none;
   border-color: #0A66B2;
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(200, 137, 42, 0.1);
+  box-shadow: 0 0 0 3px rgba(21, 25, 28, 0.10);
 }
 
 .input::placeholder {
@@ -407,12 +407,12 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 }
 
 .badge-primary {
-  background-color: rgba(27, 58, 75, 0.08);
+  background-color: rgba(21, 25, 28, 0.08);
   color: #15191C;
 }
 
 .badge-accent {
-  background-color: rgba(200, 137, 42, 0.12);
+  background-color: rgba(252, 209, 22, 0.12);
   color: #08528F;
 }
 
@@ -422,7 +422,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 }
 
 .badge-warning {
-  background-color: rgba(200, 137, 42, 0.12);
+  background-color: rgba(252, 209, 22, 0.12);
   color: #08528F;
 }
 

@@ -169,12 +169,12 @@
       background: var(--gold);
       color: var(--white);
     }
-    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,137,42,0.35); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(21,25,28,0.10); }
     .btn-wa {
       background: #25D366;
       color: var(--white);
     }
-    .btn-wa:hover { background: #20BD5A; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+    .btn-wa:hover { background: #0E6B33 !important; }
     .btn-outline {
       background: transparent;
       color: var(--white);
@@ -222,7 +222,7 @@
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
+      color: rgba(255,255,255,0.68);
       line-height: 1;
     }
     .nav-links {
@@ -357,7 +357,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(160deg, rgba(10,28,42,0.92) 0%, rgba(14,34,51,0.80) 50%, rgba(200,137,42,0.15) 100%);
+      background: linear-gradient(160deg, rgba(10,28,42,0.92) 0%, rgba(14,34,51,0.80) 50%, rgba(252,209,22,0.15) 100%);
     }
     /* Ambient glow orbs */
     .hero-orb-1 {
@@ -365,7 +365,7 @@
       top: -100px; right: -100px;
       width: 520px; height: 520px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,137,42,0.09) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(252,209,22,0.09) 0%, transparent 70%);
       pointer-events: none;
       z-index: 1;
       animation: orbPulse1 8s ease-in-out infinite;
@@ -412,8 +412,8 @@
       white-space: nowrap;
     }
     .hero-trust-pill:hover {
-      background: rgba(200,137,42,0.18);
-      border-color: rgba(200,137,42,0.5);
+      background: rgba(252,209,22,0.18);
+      border-color: rgba(252,209,22,0.5);
       transform: translateY(-2px);
     }
     .hero-trust-pill .pill-dot {
@@ -429,7 +429,7 @@
       border-radius: 50%;
       background: #28C840;
       flex-shrink: 0;
-      animation: livePulse 2s ease-in-out infinite;
+      animation: none;
     }
     @keyframes livePulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(40,200,64,0.5); }
@@ -525,7 +525,7 @@
     }
     .bs-hero-strip {
       height: 28px;
-      background: rgba(200,137,42,0.15);
+      background: rgba(252,209,22,0.15);
       border-radius: 4px;
       margin-bottom: 10px;
       width: 70%;
@@ -551,7 +551,7 @@
       position: absolute;
       right: 16px; top: 16px;
       width: 80px; height: 80px;
-      background: linear-gradient(135deg, rgba(42,140,138,0.3), rgba(200,137,42,0.2));
+      background: linear-gradient(135deg, rgba(42,140,138,0.3), rgba(252,209,22,0.2));
       border-radius: 6px;
     }
 
@@ -586,7 +586,7 @@
     .ph-img {
       width: 100%;
       height: 70px;
-      background: linear-gradient(135deg, rgba(42,140,138,0.4), rgba(200,137,42,0.25));
+      background: linear-gradient(135deg, rgba(42,140,138,0.4), rgba(252,209,22,0.25));
       border-radius: 6px;
       margin-bottom: 6px;
     }
@@ -692,8 +692,8 @@
     }
     .portfolio-card:hover {
       transform: translateY(-8px) scale(1.015);
-      box-shadow: 0 24px 56px rgba(14,34,51,0.15);
-      border-color: rgba(200,137,42,0.35);
+      box-shadow: 0 24px 56px rgba(21,25,28,0.15);
+      border-color: rgba(252,209,22,0.35);
     }
     .portfolio-card:hover .portfolio-screen::after {
       opacity: 1;
@@ -762,7 +762,7 @@
     }
     .pc-nav-row { display: flex; gap: 5px; margin-bottom: 2px; }
     .pc-nav-pill { height: 5px; width: 28px; background: rgba(255,255,255,0.15); border-radius: 3px; }
-    .pc-pill-gold { background: rgba(200,137,42,0.5); }
+    .pc-pill-gold { background: rgba(252,209,22,0.5); }
     .pc-line { height: 5px; background: rgba(255,255,255,0.12); border-radius: 3px; }
     .pc-line-60 { width: 60%; }
     .pc-line-80 { width: 80%; }
@@ -793,7 +793,7 @@
       flex-direction: column;
       gap: 7px;
     }
-    .pc-hero-img-3 { width: 100%; height: 65px; background: linear-gradient(135deg, rgba(200,137,42,0.3), rgba(42,140,138,0.2)); border-radius: 5px; }
+    .pc-hero-img-3 { width: 100%; height: 65px; background: linear-gradient(135deg, rgba(252,209,22,0.3), rgba(42,140,138,0.2)); border-radius: 5px; }
     .pc-accent-bar { height: 3px; width: 30px; background: var(--gold); border-radius: 2px; }
     .pc-line-w { background: rgba(255,255,255,0.12); }
 
@@ -855,7 +855,7 @@
     }
     .inc-card:hover {
       border-color: var(--gold);
-      box-shadow: 0 12px 36px rgba(200,137,42,0.13);
+      box-shadow: 0 12px 36px rgba(21,25,28,0.10);
       transform: translateY(-5px);
     }
     .inc-card:hover .inc-icon {
@@ -918,7 +918,7 @@
     }
     .pricing-badge {
       display: inline-block;
-      background: rgba(200,137,42,0.2);
+      background: rgba(252,209,22,0.2);
       color: var(--gold-light);
       font-size: 0.72rem;
       font-weight: 700;
@@ -939,7 +939,7 @@
     .pricing-amount span { font-size: 1.1rem; font-weight: 400; color: rgba(255,255,255,0.5); }
     .pricing-currency {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.45);
+      color: rgba(255,255,255,0.68);
       margin-bottom: 1.5rem;
     }
     .pricing-list {
@@ -966,8 +966,8 @@
       color: var(--teal-light);
     }
     .pricing-note {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.72);
       margin-top: 1rem;
     }
 
@@ -1072,7 +1072,7 @@
 
     /* ── CTA BAND ── */
     .cta-band {
-      background: linear-gradient(135deg, var(--gold) 0%, #B5781E 100%);
+      background: #12803E;
       padding: 5rem 0;
       text-align: center;
       position: relative;
@@ -1091,7 +1091,7 @@
       position: relative;
     }
     .cta-band p {
-      color: rgba(255,255,255,0.82);
+      color: #FFFFFF;
       font-size: 1.05rem;
       margin-bottom: 2rem;
       position: relative;
@@ -1124,16 +1124,16 @@
       font-size: 1.1rem;
       color: var(--white);
     }
-    .footer-brand span { color: var(--gold); }
+    .footer-brand span { color: #5DD28A; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
     .footer-links a {
       text-decoration: none;
       font-size: 0.83rem;
-      color: rgba(255,255,255,0.45);
+      color: rgba(255,255,255,0.68);
       transition: color 0.2s;
     }
     .footer-links a:hover { color: rgba(255,255,255,0.8); }
-    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.28); }
+    .footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.62); }
 
     /* ── PROBLEM SECTION ── */
     .problem { background: var(--cream); padding: 6rem 0; }
@@ -1195,7 +1195,7 @@
       padding: 2rem;
       text-align: center;
       margin-bottom: 1rem;
-      box-shadow: 0 4px 20px rgba(14,34,51,0.05);
+      box-shadow: 0 4px 20px rgba(21,25,28,0.05);
     }
     .psc-num {
       font-family: 'Figtree', system-ui, sans-serif;
@@ -1258,10 +1258,10 @@
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
     .comparison-table th.col-feature { color: rgba(255,255,255,0.4); width: 38%; }
-    .comparison-table th.col-agency { color: rgba(255,255,255,0.5); }
+    .comparison-table th.col-agency { color: rgba(255,255,255,0.72); }
     .comparison-table th.col-ws {
       color: var(--gold-light);
-      background: rgba(200,137,42,0.1);
+      background: rgba(252,209,22,0.1);
       border-radius: 0;
     }
     .comparison-table tbody tr {
@@ -1276,11 +1276,11 @@
       vertical-align: middle;
     }
     .comparison-table td.col-feature { color: rgba(255,255,255,0.7); font-weight: 500; }
-    .comparison-table td.col-agency { color: rgba(255,255,255,0.4); }
-    .comparison-table td.col-ws { color: rgba(255,255,255,0.9); background: rgba(200,137,42,0.06); font-weight: 500; }
-    .ct-x { color: #E05050; font-size: 1rem; }
+    .comparison-table td.col-agency { color: rgba(255,255,255,0.68); }
+    .comparison-table td.col-ws { color: rgba(255,255,255,0.9); background: rgba(252,209,22,0.06); font-weight: 500; }
+    .ct-x { color: #FF8A80; font-size: 1rem; }
     .ct-check { color: var(--teal-light); font-size: 1rem; }
-    .ct-partial { color: rgba(255,255,255,0.45); font-size: 0.83rem; font-style: italic; }
+    .ct-partial { color: rgba(255,255,255,0.68); font-size: 0.83rem; font-style: italic; }
 
     /* ── STICKY MOBILE CTA ── */
     .sticky-mobile-cta {
@@ -1776,7 +1776,7 @@
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="pricing-header">
-      <span class="eyebrow reveal" style="color:rgba(200,137,42,0.9)">Simple pricing</span>
+      <span class="eyebrow reveal" style="color:#5DD28A">Simple pricing</span>
       <h2 class="section-title reveal reveal-delay-1">Premium website presence. Simple monthly price.</h2>
       <p class="section-sub reveal reveal-delay-2">No setup fee. No hidden costs. Cancel with 30 days notice.</p>
     </div>
@@ -1838,7 +1838,7 @@
 <section class="comparison" id="compare">
   <div class="container">
     <div class="comparison-header">
-      <span class="eyebrow reveal" style="color:rgba(200,137,42,0.9)">Why WebStart</span>
+      <span class="eyebrow reveal" style="color:#5DD28A">Why WebStart</span>
       <h2 class="section-title reveal reveal-delay-1">WebStart vs a traditional agency</h2>
       <p class="section-sub reveal reveal-delay-2">See how WebStart compares to hiring a traditional web design agency in Zanzibar or abroad.</p>
     </div>
@@ -2071,7 +2071,7 @@
     <footer>
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-brand">Zanzibar <span>WebStart</span> &nbsp;&middot;&nbsp; <a href="/" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.85rem">by ZanziBiz</a></div>
+      <div class="footer-brand">Zanzibar <span>WebStart</span> &nbsp;&middot;&nbsp; <a href="/" style="color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.85rem">by ZanziBiz</a></div>
       <div class="footer-links">
         <a href="/">ZanziBiz Directory</a>
         <a href="#work">Work</a>
