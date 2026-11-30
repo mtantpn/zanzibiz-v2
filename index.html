@@ -1147,7 +1147,8 @@
         <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
                 <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-gray min-w-0 truncate" id="modalListingTitle">Loading...</h2>
-                <button type="button" onclick="closeListingDetail()" aria-label="Close" class="flex-shrink-0 ml-3 w-10 h-10 rounded-full flex items-center justify-center bg-[#F3EFE6] text-[#15191C] hover:bg-[#15191C] hover:text-white transition-colors">
+                <button type="button" id="modalSave" data-fav="" class="zb-save-btn flex-shrink-0 ml-3" aria-label="Save this listing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-fav-label>Save</span></button>
+                <button type="button" onclick="closeListingDetail()" aria-label="Close" class="flex-shrink-0 ml-2 w-10 h-10 rounded-full flex items-center justify-center bg-[#F3EFE6] text-[#15191C] hover:bg-[#15191C] hover:text-white transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -1489,7 +1490,7 @@
                         ${imgs[0] ? `<img class="zb-card-blur" src="${zbEsc(imgs[0])}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="zb-card-img" src="${zbEsc(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
                         ${pill}
                         ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
-                        <button type="button" onclick="event.stopPropagation(); toggleFavorite('${listing.id}')" id="fav-btn-${listing.id}" class="favorite-btn zb-card-save" aria-label="Save ${title}">
+                        <button type="button" data-fav="${listing.id}" class="zb-card-save" aria-label="Save ${title}" aria-pressed="false">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
                         </button>
                     </div>
@@ -1798,6 +1799,8 @@
             const content = document.getElementById('modalListingContent');
 
             title.textContent = listing.title;
+            const modalSave = document.getElementById('modalSave');
+            if (modalSave) { modalSave.dataset.fav = listing.id; window.zbFavRefresh?.(); }
 
             const images = listing.images && listing.images.length > 0 ? listing.images : [];
             const hasImages = images.length > 0;
@@ -2164,7 +2167,6 @@
             }
         };
 
-        loadUserFavorites();
 
         // Animations
         anime({

@@ -53,6 +53,14 @@
   .zb-card-count{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:rgba(21,25,28,.78);border-radius:4px;padding:3px 8px}
   .zb-card-save{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:6px;border:0;background:rgba(255,255,255,.94);color:#15191C;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .zb-card-save svg{width:19px;height:19px}
+  .zb-card-save:hover{color:#D93025}
+  .zb-card-save.is-saved{color:#D93025}
+  .zb-card-save:disabled,.zb-save-btn:disabled{opacity:.7;cursor:progress}
+  .zb-save-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid #D9D2C3;border-radius:999px;background:#fff;color:#15191C;font:700 14px 'Figtree',sans-serif;cursor:pointer}
+  .zb-save-btn svg{width:18px;height:18px}
+  .zb-save-btn:hover{border-color:#15191C}
+  .zb-save-btn.is-saved{color:#D93025;border-color:#F3B3AD;background:#FDF1F0}
+  .zb-save-btn.hidden{display:none}
   .zb-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex-grow:1}
   .zb-card-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A66B2}
   .zb-card-rating{font-weight:700;letter-spacing:0;text-transform:none;font-size:13px;color:#15191C;white-space:nowrap}.zb-card-rating span{font-weight:500;color:#5B6368}

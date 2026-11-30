@@ -104,6 +104,7 @@ function card(l: any) {
                     ${imgs[0] ? `<img class="zb-card-blur" src="${esc(imgs[0])}" alt="" aria-hidden="true" width="600" height="400" loading="lazy" decoding="async"><img class="zb-card-img" src="${esc(imgs[0])}" alt="${esc(l.title)}" width="600" height="400" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${esc(initials)}</span>`}
                     ${featured ? `<span class="zb-card-pill">Featured</span>` : ""}
                     ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ""}
+                    <button type="button" data-fav="${esc(l.id)}" class="zb-card-save" aria-label="Save ${esc(l.title)}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
                 </div>
                 <div class="zb-card-body">
                     <div class="zb-card-meta"><span>${esc(area)}</span></div>

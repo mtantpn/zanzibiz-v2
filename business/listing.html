@@ -125,6 +125,7 @@
                             </div>
                             <h1 id="listing-title" class="text-3xl font-bold text-[#15191C] leading-tight"></h1>
                             <p id="listing-business" class="text-gray-500 text-sm mt-1 hidden"></p>
+                            <button type="button" id="listing-save" data-fav="" class="zb-save-btn hidden mt-3" aria-label="Save this listing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-fav-label>Save</span></button>
                         </div>
                     </div>
 
@@ -455,6 +456,8 @@
 
             // Title
             document.getElementById('listing-title').textContent = l.title;
+            const saveBtn = document.getElementById('listing-save');
+            if (saveBtn) { saveBtn.dataset.fav = l.id; saveBtn.classList.remove('hidden'); window.zbFavRefresh?.(); }
             if (businessName) {
                 const bEl = document.getElementById('listing-business');
                 bEl.textContent = `by ${businessName}`;

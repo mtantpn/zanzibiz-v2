@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v14';
+const CACHE_VERSION = 'v15';
 const CACHE_NAME = `zanzibiz-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
 
