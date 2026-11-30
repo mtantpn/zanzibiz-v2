@@ -388,7 +388,7 @@
 
 
                 // Populate dropdown menu
-                document.getElementById('userMenuName').textContent = userName;
+                document.getElementById('userMenuName').textContent = userName.split(' ')[0];
                 document.getElementById('userMenuInitial').textContent = userName.charAt(0).toUpperCase();
 
                 if (profile.user_type === 'business') {

@@ -49,11 +49,11 @@
     <div class="max-w-4xl mx-auto px-4 py-8">
         <h1 class="font-display text-3xl font-bold text-[#15191C] mb-8">Account Settings</h1>
 
-        <div id="successMessage" class="hidden bg-[#E8F4F4] border border-[#12803E] text-[#12803E] px-4 py-3 rounded-lg mb-6">
+        <div id="successMessage" role="status" style="scroll-margin-top:140px" class="hidden bg-[#E8F4F4] border border-[#12803E] text-[#12803E] px-4 py-3 rounded-lg mb-6">
             <p class="text-sm">Settings updated successfully!</p>
         </div>
 
-        <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+        <div id="errorMessage" role="alert" style="scroll-margin-top:140px" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
             <p class="text-sm"></p>
         </div>
 
@@ -126,9 +126,9 @@
             </form>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] p-6">
+        <div id="password" style="scroll-margin-top:140px" class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] p-6">
             <h2 class="text-xl font-semibold text-[#15191C] mb-4">Change Password</h2>
-            <form id="passwordForm" class="space-y-4">
+            <form id="passwordForm" class="space-y-4" style="scroll-margin-top:140px">
                 <div>
                     <label class="block text-sm font-medium text-[#15191C] mb-2">New Password</label>
                     <input
@@ -328,6 +328,7 @@
             if (!fullName) {
                 errorMessage.classList.remove('hidden');
                 errorMessage.querySelector('p').textContent = 'Please enter your name.';
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 return;
             }
             saveButton.disabled = true;
@@ -379,6 +380,7 @@
                 document.querySelectorAll('.zb-nav-acctname, .zb-nav-acctrow > span:last-child').forEach((n) => { if (first) n.textContent = first; });
 
                 successMessage.classList.remove('hidden');
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 setTimeout(() => {
                     successMessage.classList.add('hidden');
                 }, 3000);

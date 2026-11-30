@@ -683,7 +683,7 @@
             } catch (e) { /* summary is optional */ }
 
             // Increment view count (fire-and-forget)
-            supabase.rpc('increment_view_count', { listing_id: l.id }).then(() => {}, () => {});
+            supabase.rpc('increment_view_count', { listing_uuid: l.id }).then(() => {}, () => {});
         }
 
         loadListing();
