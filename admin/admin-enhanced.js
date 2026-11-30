@@ -1415,7 +1415,7 @@ document.getElementById('blogSearchInput')?.addEventListener('input', (e) => {
 
 // Logout
 window.logout = async function() {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'local' });
     window.location.href = '../auth/login.html';
 };
 

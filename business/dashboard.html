@@ -627,7 +627,7 @@
         };
 
         window.logout = async function() {
-            await supabase.auth.signOut();
+            await supabase.auth.signOut({ scope: 'local' });
             window.location.href = '../index.html';
         };
 
@@ -647,7 +647,7 @@
 
         // Handle logout
         document.getElementById('logoutButton')?.addEventListener('click', async () => {
-            await supabase.auth.signOut();
+            await supabase.auth.signOut({ scope: 'local' });
             window.location.href = '../auth/login.html';
         });
 

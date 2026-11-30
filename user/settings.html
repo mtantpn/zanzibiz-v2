@@ -454,7 +454,7 @@
         }
 
         function handleLogout() {
-            supabase.auth.signOut();
+            supabase.auth.signOut({ scope: 'local' });
             window.location.href = '../index.html';
         }
 

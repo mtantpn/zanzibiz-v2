@@ -167,7 +167,7 @@
 
             document.getElementById('main-content').classList.remove('hidden');
             document.getElementById('logoutBtn').addEventListener('click', async () => {
-                await supabase.auth.signOut();
+                await supabase.auth.signOut({ scope: 'local' });
                 window.location.href = '../auth/login.html';
             });
 
