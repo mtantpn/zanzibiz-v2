@@ -21,7 +21,8 @@
 
 /* Page skin */
 body.zb-dash{background:#FBF8F1 !important;color:#15191C;font-family:'Figtree',system-ui,sans-serif}
-body.zb-dash h1,body.zb-dash h2,body.zb-dash h3,body.zb-dash .font-display{font-family:'Bricolage Grotesque','Figtree',sans-serif !important;letter-spacing:-.025em;color:#15191C}
+body.zb-dash h1,body.zb-dash h2,body.zb-dash h3,body.zb-dash .font-display{font-family:'Bricolage Grotesque','Figtree',sans-serif !important;letter-spacing:-.025em}
+body.zb-dash h1,body.zb-dash h2,body.zb-dash h3{color:#15191C}
 body.zb-dash .shadow-sm,body.zb-dash .shadow-md,body.zb-dash .shadow-lg{box-shadow:none}
 body.zb-dash .rounded-xl{border-radius:12px}
 body.zb-dash .border-\[\#EBEBEB\]{border-color:#E6E0D3}

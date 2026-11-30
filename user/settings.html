@@ -287,7 +287,7 @@
 
             try {
                 if (currentProfilePicture) {
-                    const fileName = currentProfilePicture.split('/').pop();
+                    const fileName = currentProfilePicture.split('?')[0].split('/').pop();
                     await supabase.storage
                         .from('profile-pictures')
                         .remove([`${currentUserId}/${fileName}`]);
@@ -308,8 +308,12 @@
                 updateProfilePicturePreview(null, fullName);
 
                 successMessage.classList.remove('hidden');
-                successMessage.querySelector('p').textContent = 'Profile picture removed successfully!';
-                setTimeout(() => successMessage.classList.add('hidden'), 3000);
+                const okText = successMessage.querySelector('p');
+                const prevText = okText.textContent;
+                okText.textContent = 'Profile picture removed.';
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.querySelectorAll('.zb-acct-av, .zb-nav-avatar').forEach((a) => { a.style.backgroundImage = ''; a.classList.remove('has-photo'); });
+                setTimeout(() => { successMessage.classList.add('hidden'); okText.textContent = prevText; }, 3000);
             } catch (error) {
                 console.error('Error removing profile picture:', error);
                 errorMessage.classList.remove('hidden');
@@ -379,6 +383,8 @@
                 if (barName && fullName) barName.textContent = first;
                 document.querySelectorAll('.zb-nav-acctname, .zb-nav-acctrow > span:last-child').forEach((n) => { if (first) n.textContent = first; });
 
+                successMessage.querySelector('p').textContent = 'Settings updated successfully!';
+                if (profilePictureUrl) document.querySelectorAll('.zb-acct-av, .zb-nav-avatar').forEach((a) => { a.style.backgroundImage = `url("${profilePictureUrl}")`; a.classList.add('has-photo'); });
                 successMessage.classList.remove('hidden');
                 successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 setTimeout(() => {
