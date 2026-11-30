@@ -22,6 +22,14 @@ function siteNav() {
             .replace('{{mlang}}', lang ? read('site-nav-mlang.html').trim() : '');
           if (active) out = out.replace(new RegExp(`data-nav="${active}"`, 'g'), `data-nav="${active}" aria-current="page"`);
           return out;
+        }).replace(/<!--zb:acct([^>]*?)-->/g, (_, args) => {
+          const get = (k, d) => (args.match(new RegExp(`${k}="([A-Za-z]+)"`)) || [])[1] || d;
+          const active = get('active', '');
+          return read('account-bar.html')
+            .replace('{{active}}', active)
+            .replace('{{initialId}}', get('initial', 'userMenuInitial'))
+            .replace('{{nameId}}', get('name', 'userMenuName'))
+            .replaceAll('{{dashHidden}}', /\bbusiness\b/.test(args) ? '' : 'hidden');
         });
       },
     },
