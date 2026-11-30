@@ -77,10 +77,9 @@
         /* ── Utility ── */
         .section-eyebrow {
             font-family: 'Figtree', sans-serif;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
+            font-size: 13px;
+            font-weight:600;
+            letter-spacing:0;
             color: var(--gold);
             display: block;
             margin-bottom: 10px;
@@ -105,7 +104,7 @@
             background-size: cover;
             background-position: center 30%;
             transform: scale(1.04);
-            animation: heroScale 18s ease-in-out infinite alternate;
+            animation: none;
             will-change: transform;
         }
         @media (prefers-reduced-motion: reduce) { .hero-bg { animation: none; transform: scale(1); } }
@@ -134,10 +133,9 @@
         }
         .hero-eyebrow {
             display: inline-block;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
+            letter-spacing:0;
             color: var(--gold);
             border: 1px solid rgba(252,209,22,0.4);
             border-radius: 100px;
@@ -175,7 +173,7 @@
             transition: background 0.2s, transform 0.18s;
             letter-spacing: 0.01em;
         }
-        .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+        .btn-primary:hover { background: var(--gold-dark);  }
         .btn-ghost {
             display: inline-block;
             background: rgba(255,255,255,0.1);
@@ -188,7 +186,7 @@
             border: 1px solid rgba(255,255,255,0.28);
             transition: background 0.2s, transform 0.18s;
         }
-        .btn-ghost:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.18);  }
 
         /* ── Facts bar ── */
         .facts-bar {
@@ -257,7 +255,7 @@
             top: 28px;
             bottom: 28px;
             width: 2px;
-            background: linear-gradient(to bottom, var(--teal) 0%, var(--gold) 50%, var(--turq) 100%);
+            background: #E6E0D3;
             opacity: 0.25;
         }
         @media (min-width: 768px) {
@@ -352,7 +350,7 @@
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
         .aff-card:hover {
-            transform: translateY(-5px);
+            
             box-shadow: 0 20px 48px rgba(21,25,28,0.10);
             border-color: var(--gold);
         }
@@ -366,7 +364,7 @@
             transition: transform 0.5s ease;
         }
         .aff-card:hover .aff-card-img {
-            transform: scale(1.05);
+            
         }
         @media (prefers-reduced-motion: reduce) {
             .aff-card:hover .aff-card-img { transform: none; }
@@ -478,15 +476,15 @@
             white-space: nowrap;
         }
         .btn-aff-navy { background: var(--navy); color: white; }
-        .btn-aff-navy:hover { background: #07141f; transform: translateY(-1px); }
+        .btn-aff-navy:hover { background: #07141f;  }
         .btn-aff-gold { background: var(--gold); color: white; }
-        .btn-aff-gold:hover { background: var(--gold-dark); transform: translateY(-1px); }
+        .btn-aff-gold:hover { background: var(--gold-dark);  }
         .btn-aff-outline-white {
             background: rgba(255,255,255,0.12);
             color: white;
             border: 1px solid rgba(255,255,255,0.3);
         }
-        .btn-aff-outline-white:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+        .btn-aff-outline-white:hover { background: rgba(255,255,255,0.22);  }
 
         /* ── Disclosure panel ── */
         .disclosure-panel {
@@ -539,7 +537,7 @@
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
         .hub-card:hover {
-            transform: translateY(-5px);
+            
             box-shadow: 0 18px 44px rgba(21,25,28,0.10);
             border-color: var(--gold);
         }
@@ -643,7 +641,7 @@
             display: block;
             transition: transform 0.5s ease;
         }
-        .region-card:hover .region-card-img { transform: scale(1.06); }
+        .region-card:hover .region-card-img {  }
         .region-card-overlay {
             position: absolute;
             inset: 0;
@@ -691,7 +689,7 @@
             display: block;
         }
         .blog-card:hover {
-            transform: translateY(-5px);
+            
             box-shadow: 0 16px 40px rgba(21,25,28,0.11);
             border-color: var(--gold);
         }
@@ -771,11 +769,11 @@
 
         <div class="hero-content">
             <span class="hero-eyebrow">Field guide &middot; Unguja &amp; Pemba</span>
-            <h1 class="hero-h1">Zanzibar<br>Travel Guide</h1>
+            <h1 class="hero-h1">Zanzibar<br>Travel guide</h1>
             <p class="hero-sub">Plan your Zanzibar trip in the order that actually makes sense — flights first, then mobile data and insurance, then transfers, tours and island experiences.</p>
             <div class="hero-btns">
-                <a href="#trip-planner" class="btn-primary">Start Planning</a>
-                <a href="#guides" class="btn-ghost">Browse Guides</a>
+                <a href="#trip-planner" class="btn-primary">Start planning</a>
+                <a href="#guides" class="btn-ghost">Browse guides</a>
             </div>
         </div>
     </div>
@@ -796,7 +794,7 @@
     ══════════════════════════════════ -->
     <section id="trip-planner" class="planner-section">
         <div class="planner-header reveal">
-            <span class="section-eyebrow">Trip Planner</span>
+            <span class="section-eyebrow">Trip planner</span>
             <h2>Plan your Zanzibar trip<br>in the right order</h2>
             <p>Start with flights, prepare before arrival, then arrange transport and experiences once your trip is real.</p>
         </div>
@@ -809,7 +807,7 @@
                     <div class="stage-badge badge-1">1</div>
                     <div class="stage-meta">
                         <span class="stage-label">Step one</span>
-                        <h3 class="stage-title">Before You Fly</h3>
+                        <h3 class="stage-title">Before you fly</h3>
                         <p class="stage-desc">Book the trip first, then prepare the essentials you'll need as soon as you arrive.</p>
                     </div>
                 </div>
@@ -836,7 +834,7 @@
                              loading="lazy">
                         <div class="aff-card-body">
                             <span class="aff-partner-tag">via Yesim</span>
-                            <span class="aff-card-label">eSIM &amp; Mobile Data</span>
+                            <span class="aff-card-label">eSIM and mobile data</span>
                             <h4 class="aff-card-title">Stay connected in Zanzibar</h4>
                             <p class="aff-card-text">Set up a travel eSIM before departure so maps, WhatsApp, taxis, and hotel messages work the moment you land — no SIM swap needed.</p>
                             <a href="https://yesim.tpk.ro/SqZML6lh"
@@ -861,7 +859,7 @@
                              loading="lazy">
                         <div class="aff-card-body">
                             <span class="aff-partner-tag">via EKTA</span>
-                            <span class="aff-card-label">Travel Insurance</span>
+                            <span class="aff-card-label">Travel insurance</span>
                             <h4 class="aff-card-title">Get travel insurance</h4>
                             <p class="aff-card-text">Cover medical emergencies, delays, cancellations, and unexpected travel problems before your Zanzibar trip.</p>
                             <a href="https://ektatraveling.tpk.ro/KYBNuSEy"
@@ -885,7 +883,7 @@
                     <div class="stage-badge badge-2">2</div>
                     <div class="stage-meta">
                         <span class="stage-label">Step two</span>
-                        <h3 class="stage-title">When You Land</h3>
+                        <h3 class="stage-title">When you land</h3>
                         <p class="stage-desc">Sort your arrival before you reach Zanzibar Airport, especially if you're staying outside Stone Town.</p>
                     </div>
                 </div>
@@ -900,7 +898,7 @@
                              loading="lazy">
                         <div class="aff-card-body">
                             <span class="aff-partner-tag">via Kiwitaxi</span>
-                            <span class="aff-card-label">Airport Transfer</span>
+                            <span class="aff-card-label">Airport transfer</span>
                             <h4 class="aff-card-title">Book your Zanzibar airport transfer</h4>
                             <p class="aff-card-text">Arrange a fixed-price transfer from Zanzibar Airport before you arrive — especially useful for late flights, families, or first-time visitors.</p>
                             <a href="https://kiwitaxi.tpk.ro/q6fWMq56"
@@ -925,7 +923,7 @@
                              loading="lazy">
                         <div class="aff-card-body">
                             <span class="aff-partner-tag">via GetTransfer</span>
-                            <span class="aff-card-label">Private Driver</span>
+                            <span class="aff-card-label">Private driver</span>
                             <h4 class="aff-card-title">Compare private transfers in Zanzibar</h4>
                             <p class="aff-card-text">Compare private transfer options around Zanzibar for airport pickups, hotel moves, and longer island journeys to Nungwi, Paje, or Kendwa.</p>
                             <a href="https://gettransfer.tpk.ro/SWd0VRqG"
@@ -964,7 +962,7 @@
                          style="height:200px;">
                     <div class="aff-card-body">
                         <span class="aff-partner-tag">via Klook</span>
-                        <span class="aff-card-label">Tours &amp; Activities</span>
+                        <span class="aff-card-label">Tours and activities</span>
                         <h4 class="aff-card-title">Book Zanzibar tours and experiences</h4>
                         <p class="aff-card-text">Browse Zanzibar activities including Stone Town tours, spice farm visits, Prison Island, Mnemba snorkeling, dhow cruises, and cultural experiences.</p>
                         <a href="https://klook.tpk.ro/ywsBH4U8"
@@ -996,7 +994,7 @@
     <section style="background:#FFFFFF;padding:80px 20px;">
         <div style="max-width:1280px;margin:0 auto;">
             <div class="reveal" style="margin-bottom:40px;">
-                <span class="section-eyebrow">Our Guides</span>
+                <span class="section-eyebrow">Our guides</span>
                 <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin:0 0 12px;">Everything in one place</h2>
                 <p style="color:var(--text-body);font-size:1rem;margin:0;max-width:520px;line-height:1.7;">In-depth guide pages for every stage of planning a Zanzibar trip.</p>
             </div>
@@ -1013,7 +1011,7 @@
                     <div class="cta-link-icon">
                         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     </div>
-                    <p class="cta-link-title">Zanzibar Hotels</p>
+                    <p class="cta-link-title">Zanzibar hotels</p>
                     <p class="cta-link-sub">Resorts, boutique stays &amp; budget options</p>
                     <span class="cta-link-arrow">Read guide &rarr;</span>
                 </a>
@@ -1021,7 +1019,7 @@
                     <div class="cta-link-icon">
                         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                     </div>
-                    <p class="cta-link-title">Tours &amp; Activities</p>
+                    <p class="cta-link-title">Tours and activities</p>
                     <p class="cta-link-sub">Spice tours, snorkelling, safaris &amp; more</p>
                     <span class="cta-link-arrow">Read guide &rarr;</span>
                 </a>
@@ -1029,7 +1027,7 @@
                     <div class="cta-link-icon">
                         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                     </div>
-                    <p class="cta-link-title">Airport Transfers</p>
+                    <p class="cta-link-title">Airport transfers</p>
                     <p class="cta-link-sub">Taxis, shuttles &amp; private drivers</p>
                     <span class="cta-link-arrow">Read guide &rarr;</span>
                 </a>
@@ -1047,7 +1045,7 @@
     <section style="background:var(--sand);padding:80px 20px;" id="explore-topics">
         <div style="max-width:1280px;margin:0 auto;">
             <div class="reveal" style="margin-bottom:40px;">
-                <span class="section-eyebrow">Explore by Topic</span>
+                <span class="section-eyebrow">Explore by topic</span>
                 <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin:0 0 12px;">Everything you need to know</h2>
                 <p style="color:var(--text-body);font-size:1rem;margin:0;max-width:520px;line-height:1.7;">From where to stay to how to stay safe — practical advice for first-time visitors and return travellers alike.</p>
             </div>
@@ -1058,7 +1056,7 @@
                          src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=600&h=338&fit=crop"
                          alt="Zanzibar beach resort at sunset" width="600" height="338" loading="lazy">
                     <div class="hub-card-body">
-                        <h3 class="hub-card-title">Where to Stay</h3>
+                        <h3 class="hub-card-title">Where to stay</h3>
                         <p class="hub-card-text">Nungwi, Paje, Stone Town, Kendwa — honest area comparison for every type of trip.</p>
                         <span class="hub-card-link">Read guide <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                     </div>
@@ -1080,7 +1078,7 @@
                          src="https://images.pexels.com/photos/3601452/pexels-photo-3601452.jpeg?auto=compress&cs=tinysrgb&w=600&h=338&fit=crop"
                          alt="Zanzibar spice tour and island activities" width="600" height="338" loading="lazy">
                     <div class="hub-card-body">
-                        <h3 class="hub-card-title">Tours &amp; Activities</h3>
+                        <h3 class="hub-card-title">Tours and activities</h3>
                         <p class="hub-card-text">Spice tours, dolphin watching, Prison Island, snorkelling at Mnemba Atoll.</p>
                         <span class="hub-card-link">Read guide <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                     </div>
@@ -1091,7 +1089,7 @@
                          src="https://images.pexels.com/photos/3422964/pexels-photo-3422964.jpeg?auto=compress&cs=tinysrgb&w=600&h=338&fit=crop"
                          alt="Airport transfer vehicle in Zanzibar" width="600" height="338" loading="lazy">
                     <div class="hub-card-body">
-                        <h3 class="hub-card-title">Airport Transfers</h3>
+                        <h3 class="hub-card-title">Airport transfers</h3>
                         <p class="hub-card-text">Getting from Zanzibar Airport (ZNZ) to your hotel. Prices, timing and what to expect.</p>
                         <span class="hub-card-link">Read guide <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                     </div>
@@ -1102,7 +1100,7 @@
                          src="https://images.pexels.com/photos/2469122/pexels-photo-2469122.jpeg?auto=compress&cs=tinysrgb&w=600&h=338&fit=crop"
                          alt="Getting around Zanzibar by scooter and local transport" width="600" height="338" loading="lazy">
                     <div class="hub-card-body">
-                        <h3 class="hub-card-title">Getting Around</h3>
+                        <h3 class="hub-card-title">Getting around</h3>
                         <p class="hub-card-text">Dala-dalas, taxis, scooters, bicycles — how to navigate the island day to day.</p>
                         <span class="hub-card-link">Read guide <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                     </div>
@@ -1124,7 +1122,7 @@
                          src="https://images.pexels.com/photos/2833425/pexels-photo-2833425.jpeg?auto=compress&cs=tinysrgb&w=600&h=338&fit=crop"
                          alt="Stone Town narrow streets and Swahili culture in Zanzibar" width="600" height="338" loading="lazy">
                     <div class="hub-card-body">
-                        <h3 class="hub-card-title">Culture &amp; Etiquette</h3>
+                        <h3 class="hub-card-title">Culture and etiquette</h3>
                         <p class="hub-card-text">Local customs, dress code, tipping, Ramadan and what to know before you visit.</p>
                         <span class="hub-card-link">Read guide <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                     </div>
@@ -1135,7 +1133,7 @@
                          src="https://images.pexels.com/photos/4498198/pexels-photo-4498198.jpeg?auto=compress&cs=tinysrgb&w=600&h=338&fit=crop"
                          alt="Safe travel in Zanzibar practical tips" width="600" height="338" loading="lazy">
                     <div class="hub-card-body">
-                        <h3 class="hub-card-title">Safety &amp; Health</h3>
+                        <h3 class="hub-card-title">Safety and health</h3>
                         <p class="hub-card-text">Practical safety tips, healthcare, vaccinations and travel insurance advice for Zanzibar.</p>
                         <span class="hub-card-link">Read guide <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
                     </div>
@@ -1155,7 +1153,7 @@
     <section style="background:#FFFFFF;padding:80px 20px;">
         <div style="max-width:1280px;margin:0 auto;">
             <div class="reveal" style="margin-bottom:40px;">
-                <span class="section-eyebrow">Where to Go</span>
+                <span class="section-eyebrow">Where to go</span>
                 <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin:0 0 12px;">Zanzibar's key destinations</h2>
                 <p style="color:var(--text-body);font-size:1rem;margin:0;max-width:520px;line-height:1.7;">Each part of Zanzibar has a distinct character. Here's a quick breakdown to help you choose where to base yourself.</p>
             </div>
@@ -1169,7 +1167,7 @@
                     <div class="region-card-content">
                         <span class="region-tag">Heritage</span>
                         <h3 class="region-card-name">Stone Town</h3>
-                        <p class="region-card-desc">UNESCO World Heritage site. Arabic architecture, spice markets, vibrant food scene.</p>
+                        <p class="region-card-desc">UNESCO World Heritage site, with Arab-era houses, spice markets and street food.</p>
                     </div>
                 </a>
 
@@ -1215,7 +1213,7 @@
                          alt="Matemwe reef snorkelling quiet north east Zanzibar" width="700" height="525" loading="lazy">
                     <div class="region-card-overlay"></div>
                     <div class="region-card-content">
-                        <span class="region-tag">Quiet &amp; Remote</span>
+                        <span class="region-tag">Quiet and remote</span>
                         <h3 class="region-card-name">Matemwe &amp; Kiwengwa</h3>
                         <p class="region-card-desc">Quieter north-east beaches, reef snorkelling, boutique resorts, sunrise views.</p>
                     </div>
@@ -1228,7 +1226,7 @@
                     <div class="region-card-overlay"></div>
                     <div class="region-card-content">
                         <span class="region-tag">Nature</span>
-                        <h3 class="region-card-name">Spice Farms &amp; Inland</h3>
+                        <h3 class="region-card-name">Spice farms and inland</h3>
                         <p class="region-card-desc">Famous spice farms, Jozani Forest, red colobus monkeys, rural village culture.</p>
                     </div>
                 </a>
@@ -1247,7 +1245,7 @@
     <section id="guides" style="background:var(--sand);padding:80px 20px;">
         <div style="max-width:1280px;margin:0 auto;">
             <div class="reveal" style="margin-bottom:40px;">
-                <span class="section-eyebrow">Latest Articles</span>
+                <span class="section-eyebrow">Latest articles</span>
                 <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin:0 0 12px;">Zanzibar travel guides</h2>
                 <p style="color:var(--text-body);font-size:1rem;margin:0;max-width:520px;line-height:1.7;">In-depth guides written for travellers and expats living in or visiting Zanzibar.</p>
             </div>
@@ -1281,8 +1279,8 @@
             <h2 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin:0 0 16px;color:white;">Find trusted local businesses</h2>
             <p style="color:rgba(255,255,255,0.72);font-size:1rem;margin:0 0 36px;line-height:1.7;">From hotels and restaurants to tour operators and taxi services — browse our directory of Zanzibar businesses.</p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-                <a href="/directory" class="btn-primary">Browse All Businesses</a>
-                <a href="/auth/signup.html" class="btn-ghost">List Your Business</a>
+                <a href="/directory" class="btn-primary">Browse all businesses</a>
+                <a href="/auth/signup.html" class="btn-ghost">List your business</a>
             </div>
         </div>
     </section>
@@ -1327,18 +1325,18 @@
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13.5px;">
                     <a href="/" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Home</a>
-                    <a href="/travel-guide" style="color:#7CC0F5;text-decoration:none;">Travel Guide</a>
+                    <a href="/travel-guide" style="color:#7CC0F5;text-decoration:none;">Travel guide</a>
                     <a href="/webstart" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
-                    <a href="/directory" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
-                    <a href="/auth/signup.html" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
+                    <a href="/directory" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Business directory</a>
+                    <a href="/auth/signup.html" style="color:#CBD5E1;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">List your business</a>
                 </div>
             </div>
             <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;">
                 <a href="/about" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">About</a>
                 <a href="/contact" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Contact</a>
-                <a href="/privacy" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Privacy Policy</a>
+                <a href="/privacy" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Privacy policy</a>
                 <a href="/terms" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Terms</a>
-                <a href="/affiliate" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Affiliate Disclosure</a>
+                <a href="/affiliate" style="font-size:12px;color:#A3ACB4;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Affiliate disclosure</a>
             </div>
             <div style="margin-top:16px;text-align:center;font-size:12px;color:#A3ACB4;">&copy; 2026 ZanziBiz. All rights reserved.</div>
         </div>
@@ -1371,7 +1369,7 @@
 
                 grid.innerHTML = posts.map(post => `
                     <a href="/travel-guide/${post.slug}" class="blog-card">
-                        <div style="aspect-ratio:16/9;overflow:hidden;position:relative;background:linear-gradient(135deg,#F7F7F7,#EBEBEB);">
+                        <div style="aspect-ratio:16/9;overflow:hidden;position:relative;background:#F3EFE6;">
                             ${post.featured_image
                                 ? `<img src="${post.featured_image}" alt="${post.title}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;" loading="lazy" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">`
                                 : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><svg width="48" height="48" style="color:#EBEBEB;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>`

@@ -63,10 +63,10 @@
 
     <!-- Not-found state (noindex set by JS) -->
     <div id="notfound-state" class="hidden max-w-5xl mx-auto px-4 py-20 text-center">
-        <div class="text-6xl mb-4">🔍</div>
-        <h2 class="text-2xl font-bold text-gray-800 mb-2">Listing Not Found</h2>
+        <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Listing not found</h2>
         <p class="text-gray-500 mb-6">This listing may have been removed or the URL is incorrect.</p>
-        <a href="/" class="inline-block bg-[#0A66B2] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">Browse All Listings</a>
+        <a href="/" class="inline-block bg-[#0A66B2] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">Browse all listings</a>
     </div>
 
     <!-- Listing content -->
@@ -117,7 +117,7 @@
                         <div class="flex-1">
                             <div class="flex flex-wrap gap-2 items-center mb-2">
                                 <span id="badge-category" class="text-xs font-semibold bg-[#0A66B2]/10 text-[#0A66B2] px-3 py-1 rounded-full capitalize"></span>
-                                <span id="badge-status" class="hidden text-xs font-bold uppercase tracking-wider bg-[#FCD116] text-[#15191C] px-2 py-1 rounded"></span>
+                                <span id="badge-status" class="hidden text-xs font-semibold bg-[#FCD116] text-[#15191C] px-2 py-1 rounded"></span>
                                 <span id="badge-verified" class="hidden text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1 rounded-full flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                                     Verified
@@ -149,7 +149,7 @@
 
                     <!-- Business hours -->
                     <div id="hours-section" class="hidden mb-6 bg-white rounded-xl p-5 border border-gray-100">
-                        <h2 class="text-lg font-semibold text-[#15191C] mb-3">Business Hours</h2>
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-3">Opening hours</h2>
                         <div id="hours-list" class="space-y-1 text-sm text-gray-700"></div>
                     </div>
 
@@ -166,7 +166,7 @@
 
                     <!-- Contact card -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                        <h2 class="font-semibold text-[#15191C] mb-4">Contact & Location</h2>
+                        <h2 class="font-semibold text-[#15191C] mb-4">Contact and location</h2>
 
                         <div id="contact-location" class="space-y-3 text-sm">
                             <!-- populated by JS -->
@@ -184,13 +184,13 @@
                     </div>
                     <!-- Price -->
                     <div id="price-card" class="hidden bg-[#15191C] text-white rounded-2xl p-5">
-                        <p class="text-white/70 text-xs uppercase tracking-wide mb-1">Starting Price</p>
+                        <p class="text-white/70 text-xs mb-1">Starting price</p>
                         <p id="price-value" class="text-3xl font-bold"></p>
                     </div>
 
                     <!-- Category links -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                        <h3 class="font-semibold text-[#15191C] mb-3 text-sm">Browse More</h3>
+                        <h3 class="font-semibold text-[#15191C] mb-3 text-sm">Browse more</h3>
                         <div id="related-links" class="space-y-2 text-sm"></div>
                     </div>
 
@@ -243,7 +243,7 @@
             </div>
             <div class="flex gap-4">
                 <a href="/" class="hover:text-white transition-colors">Directory</a>
-                <a href="/travel-guide" class="hover:text-white transition-colors">Travel Guide</a>
+                <a href="/travel-guide" class="hover:text-white transition-colors">Travel guide</a>
                 <a href="/about" class="hover:text-white transition-colors">About</a>
                 <a href="/contact" class="hover:text-white transition-colors">Contact</a>
             </div>

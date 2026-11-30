@@ -35,7 +35,7 @@
             border-radius: 10px;
             font-family: 'Figtree', sans-serif;
             color: #15191C;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             padding: 12px 16px;
             width: 100%;
         }
@@ -60,12 +60,12 @@
             border: none;
             box-shadow: 0 4px 14px rgba(21,25,28,0.10);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             width: 100%;
         }
         .btn-primary:hover {
             background: #E8BE00;
-            transform: translateY(-2px);
+            
             box-shadow: 0 6px 20px rgba(21,25,28,0.10);
         }
         .hero-pattern {
@@ -106,7 +106,7 @@
             <div class="w-full max-w-md" style="background: #FFFFFF; border-radius: 12px; padding: 44px; border: 1px solid #E6E0D3;">
                 <div class="text-center mb-8">
                     <span class="zb-logo mx-auto mb-4" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
-                    <h2 class="font-display text-3xl font-bold text-[#15191C] mb-2">Create Account</h2>
+                    <h2 class="font-display text-3xl font-bold text-[#15191C] mb-2">Create account</h2>
                     <p class="text-gray-600">Get started with ZanziBiz</p>
                 </div>
 
@@ -120,7 +120,7 @@
 
                 <form id="signupForm" class="space-y-6">
                     <div>
-                        <label for="fullName" class="block text-sm font-semibold text-[#15191C] mb-2">Full Name</label>
+                        <label for="fullName" class="block text-sm font-semibold text-[#15191C] mb-2">Full name</label>
                         <input
                             type="text"
                             id="fullName"
@@ -132,7 +132,7 @@
                     </div>
 
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-[#15191C] mb-2">Email Address</label>
+                        <label for="email" class="block text-sm font-semibold text-[#15191C] mb-2">Email address</label>
                         <input
                             type="email"
                             id="email"
@@ -157,7 +157,7 @@
                     </div>
 
                     <div>
-                        <label for="userType" class="block text-sm font-semibold text-[#15191C] mb-2">Account Type</label>
+                        <label for="userType" class="block text-sm font-semibold text-[#15191C] mb-2">Account type</label>
                         <select
                             id="userType"
                             name="userType"
@@ -177,7 +177,7 @@
                             class="mt-1 mr-2 h-4 w-4 text-[#0A66B2] focus:ring-[#0A66B2] border-[#EBEBEB] rounded"
                         >
                         <label for="terms" class="text-sm text-gray-600">
-                            I agree to the <a href="#" class="text-[#0A66B2] hover:underline">Terms of Service</a> and <a href="#" class="text-[#0A66B2] hover:underline">Privacy Policy</a>
+                            I agree to the <a href="#" class="text-[#0A66B2] hover:underline">Terms of service</a> and <a href="#" class="text-[#0A66B2] hover:underline">Privacy policy</a>
                         </label>
                     </div>
 
@@ -186,19 +186,19 @@
                         id="signupButton"
                         class="btn-primary"
                     >
-                        Create Account
+                        Create account
                     </button>
                 </form>
 
                 <div class="mt-6 text-center">
                     <p class="text-gray-600">
                         Already have an account?
-                        <a href="login.html" class="text-[#0A66B2] font-semibold hover:underline">Sign In</a>
+                        <a href="login.html" class="text-[#0A66B2] font-semibold hover:underline">Sign in</a>
                     </p>
                 </div>
 
                 <div class="mt-8 text-center text-sm text-gray-500">
-                    <a href="/" class="text-[#6B7A8D] hover:text-[#0A66B2] transition-colors">← Back to Home</a>
+                    <a href="/" class="text-[#6B7A8D] hover:text-[#0A66B2] transition-colors">← Back to home</a>
                 </div>
             </div>
         </div>
@@ -233,7 +233,7 @@
 
                 if (error) throw error;
 
-                successMessage.querySelector('p').textContent = 'Account created successfully! Redirecting...';
+                successMessage.querySelector('p').textContent = 'Account created. Taking you to your dashboard…';
                 successMessage.classList.remove('hidden');
 
                 setTimeout(() => {

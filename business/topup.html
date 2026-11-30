@@ -50,9 +50,9 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
-                <h2 class="font-display text-xl font-bold text-[#15191C] mb-2">Business Account Required</h2>
+                <h2 class="font-display text-xl font-bold text-[#15191C] mb-2">Business account required</h2>
                 <p class="text-gray-500 mb-6">You must be logged in with a business account to top up tokens.</p>
-                <a href="../auth/login.html" style="background:#FCD116;color:#15191C;border-radius:10px;font-family:Figtree,sans-serif;font-weight:700;" class="inline-block px-6 py-3 hover:opacity-90 transition-opacity">Sign In</a>
+                <a href="../auth/login.html" style="background:#FCD116;color:#15191C;border-radius:10px;font-family:Figtree,sans-serif;font-weight:700;" class="inline-block px-6 py-3 hover:opacity-90 transition-opacity">Sign in</a>
             </div>
         </div>
 
@@ -61,27 +61,27 @@
             <div class="bg-white rounded-2xl shadow-sm p-6 mb-6 border border-[#EBEBEB]">
                 <div class="flex items-start justify-between mb-4">
                     <div>
-                        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Business Account</p>
+                        <p class="text-xs text-gray-500 mb-1">Business account</p>
                         <h2 class="font-display text-2xl font-bold text-[#15191C]" id="biz-name">—</h2>
                     </div>
                     <div class="text-right">
-                        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Token Balance</p>
+                        <p class="text-xs text-gray-500 mb-1">Token balance</p>
                         <p class="text-3xl font-bold text-[#0A66B2]" id="biz-balance">0</p>
                     </div>
                 </div>
                 <div class="bg-[#F7F7F7] rounded-xl p-3 flex items-center justify-between gap-2">
                     <div>
-                        <p class="text-xs text-gray-500 mb-0.5">Your Client ID</p>
+                        <p class="text-xs text-gray-500 mb-0.5">Your client ID</p>
                         <p class="font-mono text-xs text-[#15191C] font-semibold break-all" id="biz-client-id">—</p>
                     </div>
                     <button onclick="copyField('biz-client-id')" class="copy-btn flex-shrink-0 text-xs bg-white border border-[#EBEBEB] text-gray-600 px-3 py-1.5 rounded-lg hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Copy</button>
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-[#15191C] to-[#111618] rounded-2xl shadow-md p-6 mb-6 text-white">
+            <div class="bg-[#15191C] rounded-2xl shadow-md p-6 mb-6 text-white">
                 <div class="flex items-center justify-between mb-3">
                     <div>
-                        <p class="text-white/80 text-sm mb-1">Available Package</p>
+                        <p class="text-white/80 text-sm mb-1">Available package</p>
                         <p class="font-display text-3xl font-bold">300 Tokens</p>
                     </div>
                     <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
@@ -103,7 +103,7 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="font-semibold text-amber-800 text-sm mb-1">Mobile Payments Temporarily Unavailable</p>
+                        <p class="font-semibold text-amber-800 text-sm mb-1">Mobile payments are temporarily unavailable</p>
                         <p class="text-amber-700 text-sm leading-relaxed">
                             M-Pesa payments are currently undergoing scheduled maintenance and will be available shortly.
                             We apologise for any inconvenience this may cause.
@@ -142,7 +142,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     Back
                 </button>
-                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-1">Enter Payer Phone</h2>
+                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-1">Enter payer phone</h2>
                 <p class="text-gray-500 text-sm mb-6">We will send a USSD prompt to this number. You can pay from any phone — tokens go to your business account.</p>
 
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-6 text-sm text-amber-800 flex gap-2">
@@ -151,7 +151,7 @@
                 </div>
 
                 <div class="mb-5">
-                    <label class="block text-sm font-semibold text-brand-gray mb-2">Mobile Money Number</label>
+                    <label class="block text-sm font-semibold text-brand-gray mb-2">Mobile money number</label>
                     <div class="flex rounded-xl border-2 border-[#EBEBEB] focus-within:border-[#0A66B2] overflow-hidden transition-colors">
                         <span class="flex items-center px-3 bg-gray-50 border-r border-gray-200 text-gray-500 text-sm select-none">TZ</span>
                         <input type="tel" id="phone-input"
@@ -170,7 +170,7 @@
                 </div>
 
                 <button onclick="handlePreview()" id="btn-preview" style="background:#FCD116;" class="w-full text-[#15191C] px-6 py-4 rounded-xl font-semibold hover:opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                    Preview Payment
+                    Preview payment
                 </button>
             </div>
         </div>
@@ -182,8 +182,8 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     Change number
                 </button>
-                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-1">Confirm Payment</h2>
-                <p class="text-gray-500 text-sm mb-6">Review the details below, then tap <strong>Send USSD Prompt</strong> to receive the payment request on your phone.</p>
+                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-1">Confirm payment</h2>
+                <p class="text-gray-500 text-sm mb-6">Review the details below, then tap <strong>Send USSD prompt</strong> to receive the payment request on your phone.</p>
 
                 <div class="bg-[#F7F7F7] rounded-xl p-4 mb-5 text-sm space-y-3">
                     <div class="flex justify-between"><span class="text-gray-500">Phone</span><span class="font-semibold text-[#15191C] font-mono" id="preview-phone">—</span></div>
@@ -193,12 +193,12 @@
                 </div>
 
                 <div id="preview-methods" class="mb-5 hidden">
-                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Available Payment Channels</p>
+                    <p class="text-xs font-semibold text-gray-500 mb-2">Available payment channels</p>
                     <div id="preview-methods-list" class="space-y-2"></div>
                 </div>
 
                 <button onclick="handleInitiate()" id="btn-initiate" style="background:#FCD116;" class="w-full text-[#15191C] px-6 py-4 rounded-xl font-semibold hover:opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                    Send USSD Prompt
+                    Send USSD prompt
                 </button>
                 <p id="initiate-error" class="text-red-500 text-sm mt-3 hidden text-center"></p>
             </div>
@@ -212,7 +212,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                     </svg>
                 </div>
-                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-3">Check Your Phone</h2>
+                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-3">Check your phone</h2>
                 <p class="text-gray-500 mb-2">A USSD prompt has been sent to <span class="font-semibold text-[#15191C]" id="waiting-phone">your phone</span>.</p>
                 <p class="text-[#12803E] font-semibold mb-6">Enter your M-Pesa PIN to complete the payment.</p>
 
@@ -225,7 +225,7 @@
                 <div id="api-debug-section" class="mb-6 hidden">
                     <button onclick="toggleDebugLogs()" class="w-full text-left bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-200 transition-colors flex items-center justify-between">
                         <div>
-                            <span>🔍 View API Response (Debug)</span>
+                            <span>View API response (debug)</span>
                             <div id="debug-status-indicator" class="text-xs text-gray-500 font-normal mt-0.5"></div>
                         </div>
                         <svg id="debug-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -240,10 +240,10 @@
                 <div id="waiting-auto-msg" class="text-xs text-gray-400 mb-4">Checking status automatically every few seconds…</div>
 
                 <button onclick="manualPollStatus()" id="btn-check" style="background:#FCD116;" class="w-full text-[#15191C] px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-colors mb-3 disabled:opacity-50">
-                    Check Now
+                    Check now
                 </button>
                 <button onclick="resetFlow()" class="w-full bg-white border-2 border-gray-200 text-gray-500 px-6 py-3 rounded-xl text-sm font-semibold hover:border-red-300 hover:text-red-500 transition-colors">
-                    Cancel &amp; Start Over
+                    Cancel and start over
                 </button>
                 <p id="waiting-msg" class="text-sm mt-3 text-gray-500 hidden"></p>
             </div>
@@ -257,17 +257,17 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>
                 </div>
-                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-2">Payment Successful!</h2>
+                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-2">Payment received</h2>
                 <p class="text-gray-500 mb-6">300 tokens have been added to your business account.</p>
 
                 <div class="bg-[#F7F7F7] rounded-xl p-4 mb-6 text-sm space-y-3">
-                    <div class="flex justify-between"><span class="text-gray-500">Tokens Added</span><span class="font-bold text-[#12803E]">+300</span></div>
-                    <div class="flex justify-between"><span class="text-gray-500">New Balance</span><span class="font-bold text-[#15191C]" id="success-balance">—</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">Tokens added</span><span class="font-bold text-[#12803E]">+300</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">New balance</span><span class="font-bold text-[#15191C]" id="success-balance">—</span></div>
                     <div class="flex justify-between items-start"><span class="text-gray-500">Reference</span><span class="font-mono text-xs text-[#15191C] font-semibold" id="success-ref">—</span></div>
                 </div>
 
                 <a href="dashboard.html" style="background:#FCD116;" class="block w-full text-[#15191C] px-6 py-4 rounded-xl font-semibold hover:opacity-90 transition-colors">
-                    Back to Dashboard
+                    Back to dashboard
                 </a>
             </div>
         </div>
@@ -280,7 +280,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                 </div>
-                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-2">Payment Processing</h2>
+                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-2">Payment processing</h2>
                 <p class="text-gray-500 mb-2">Your payment is still being processed. No tokens have been added yet.</p>
                 <p class="text-[#0A66B2] text-sm font-semibold mb-6" id="pending-msg">Please wait a few moments and check again.</p>
 
@@ -289,10 +289,10 @@
                 </div>
 
                 <button onclick="showScreen('screen-waiting')" style="background:#FCD116;" class="w-full text-[#15191C] px-6 py-4 rounded-xl font-semibold hover:opacity-90 transition-colors mb-3">
-                    Back to Waiting Screen
+                    Back to waiting screen
                 </button>
                 <button onclick="resetFlow()" class="w-full bg-white border-2 border-gray-200 text-gray-500 px-6 py-3 rounded-xl text-sm font-semibold hover:border-red-300 hover:text-red-500 transition-colors">
-                    Start Over
+                    Start over
                 </button>
             </div>
         </div>
@@ -305,15 +305,15 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </div>
-                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-2">Payment Failed</h2>
+                <h2 class="font-display text-2xl font-bold text-[#15191C] mb-2">Payment failed</h2>
                 <p class="text-gray-500 mb-2">The payment was not completed. No tokens were added.</p>
                 <p class="text-sm text-gray-400 mb-6" id="failed-msg">Please try again.</p>
 
                 <button onclick="resetFlow()" style="background:#FCD116;" class="w-full text-[#15191C] px-6 py-4 rounded-xl font-semibold hover:opacity-90 transition-colors mb-3">
-                    Try Again
+                    Try again
                 </button>
                 <a href="dashboard.html" class="block w-full text-center text-gray-500 hover:text-[#15191C] text-sm py-2 transition-colors">
-                    Back to Dashboard
+                    Back to dashboard
                 </a>
             </div>
         </div>
@@ -353,7 +353,7 @@
                 const btn = el.closest('[class]').querySelector('.copy-btn') || el.parentElement.querySelector('.copy-btn');
                 if (btn) {
                     const orig = btn.textContent;
-                    btn.textContent = 'Copied!';
+                    btn.textContent = 'Copied';
                     setTimeout(() => { btn.textContent = orig; }, 1500);
                 }
             }).catch(() => {});

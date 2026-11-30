@@ -207,9 +207,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 .section-label {
   font-family: 'Figtree', system-ui, sans-serif;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight:600;
+  letter-spacing:0;
   color: #0A66B2;
   display: block;
   margin-bottom: 8px;
@@ -232,7 +231,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   min-height: 44px;
   white-space: nowrap;
 }
@@ -257,7 +256,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 .btn-primary:hover:not(:disabled) {
   background-color: #E8BE00;
-  transform: translateY(-2px);
+  
   box-shadow: 0 6px 20px rgba(21, 25, 28, 0.10);
 }
 
@@ -295,7 +294,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
 
 .btn-accent:hover:not(:disabled) {
   background-color: #E8BE00;
-  transform: translateY(-2px);
+  
 }
 
 /* Danger */
@@ -333,12 +332,12 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   border: 1px solid #EBEBEB;
   box-shadow: 0 2px 12px rgba(21, 25, 28, 0.06);
   overflow: hidden;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
   box-shadow: 0 12px 40px rgba(21, 25, 28, 0.12);
-  transform: translateY(-4px);
+  
   border-color: #0A66B2;
 }
 
@@ -375,7 +374,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   background-color: #FFFFFF;
   border: 1.5px solid #EBEBEB;
   border-radius: 10px;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   min-height: 44px;
 }
 
@@ -399,10 +398,9 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
   gap: 4px;
   padding: 3px 10px;
   font-family: 'Figtree', system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing:0;
   border-radius: 6px;
 }
 
@@ -454,7 +452,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
    ======================================== */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, #EBEBEB, transparent);
+  background: #E6E0D3;
   border: none;
   margin: 0;
 }

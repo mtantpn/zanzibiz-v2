@@ -47,10 +47,10 @@
     <!--zb:acct active="settings"-->
 
     <div class="max-w-4xl mx-auto px-4 py-8">
-        <h1 class="font-display text-3xl font-bold text-[#15191C] mb-8">Account Settings</h1>
+        <h1 class="font-display text-3xl font-bold text-[#15191C] mb-8">Account settings</h1>
 
         <div id="successMessage" role="status" style="scroll-margin-top:140px" class="hidden bg-[#E8F4F4] border border-[#12803E] text-[#12803E] px-4 py-3 rounded-lg mb-6">
-            <p class="text-sm">Settings updated successfully!</p>
+            <p class="text-sm">Settings saved</p>
         </div>
 
         <div id="errorMessage" role="alert" style="scroll-margin-top:140px" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
@@ -58,10 +58,10 @@
         </div>
 
         <div class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] p-6 mb-6">
-            <h2 class="text-xl font-semibold text-[#15191C] mb-4">Profile Information</h2>
+            <h2 class="text-xl font-semibold text-[#15191C] mb-4">Profile information</h2>
             <form id="profileForm" class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-[#15191C] mb-2">Profile Picture</label>
+                    <label class="block text-sm font-medium text-[#15191C] mb-2">Profile picture</label>
                     <div class="flex items-center space-x-6">
                         <div class="relative">
                             <div id="profilePicturePreview" class="w-24 h-24 bg-[#0A66B2] rounded-full flex items-center justify-center text-white font-bold text-4xl overflow-hidden">
@@ -80,7 +80,7 @@
                                 onclick="document.getElementById('profilePicture').click()"
                                 class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
                             >
-                                Change Picture
+                                Change picture
                             </button>
                             <button
                                 type="button"
@@ -95,7 +95,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-[#15191C] mb-2">Full Name</label>
+                    <label class="block text-sm font-medium text-[#15191C] mb-2">Full name</label>
                     <input
                         type="text"
                         id="fullName"
@@ -121,16 +121,16 @@
                     class="px-6 py-3 hover:opacity-90 transition-opacity"
                     id="saveProfileButton"
                 >
-                    Save Changes
+                    Save changes
                 </button>
             </form>
         </div>
 
         <div id="password" style="scroll-margin-top:140px" class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] p-6">
-            <h2 class="text-xl font-semibold text-[#15191C] mb-4">Change Password</h2>
+            <h2 class="text-xl font-semibold text-[#15191C] mb-4">Change password</h2>
             <form id="passwordForm" class="space-y-4" style="scroll-margin-top:140px">
                 <div>
-                    <label class="block text-sm font-medium text-[#15191C] mb-2">New Password</label>
+                    <label class="block text-sm font-medium text-[#15191C] mb-2">New password</label>
                     <input
                         type="password"
                         id="newPassword"
@@ -143,7 +143,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-[#15191C] mb-2">Confirm Password</label>
+                    <label class="block text-sm font-medium text-[#15191C] mb-2">Confirm password</label>
                     <input
                         type="password"
                         id="confirmPassword"
@@ -160,7 +160,7 @@
                     class="px-6 py-3 hover:opacity-90 transition-opacity"
                     id="changePasswordButton"
                 >
-                    Change Password
+                    Change password
                 </button>
             </form>
         </div>
@@ -383,7 +383,7 @@
                 if (barName && fullName) barName.textContent = first;
                 document.querySelectorAll('.zb-nav-acctname, .zb-nav-acctrow > span:last-child').forEach((n) => { if (first) n.textContent = first; });
 
-                successMessage.querySelector('p').textContent = 'Settings updated successfully!';
+                successMessage.querySelector('p').textContent = 'Settings saved';
                 if (profilePictureUrl) document.querySelectorAll('.zb-acct-av, .zb-nav-avatar').forEach((a) => { a.style.backgroundImage = `url("${profilePictureUrl}")`; a.classList.add('has-photo'); });
                 successMessage.classList.remove('hidden');
                 successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -428,7 +428,7 @@
                 if (error) throw error;
 
                 successMessage.classList.remove('hidden');
-                successMessage.querySelector('p').textContent = 'Password changed successfully!';
+                successMessage.querySelector('p').textContent = 'Password changed';
                 document.getElementById('passwordForm').reset();
 
                 setTimeout(() => {

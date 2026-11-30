@@ -45,7 +45,7 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .listing-card:hover {
-            transform: translateY(-2px);
+            
             box-shadow: 0 10px 28px rgba(0,0,0,0.10);
         }
         .skeleton {
@@ -90,7 +90,7 @@
         <div class="max-w-5xl mx-auto">
             <div class="flex items-center gap-3 mb-3">
                 <span id="categoryIcon" class="hidden"></span>
-                <h1 id="pageHeading" class="font-heading font-bold text-[#15191C]">Zanzibar Business Directory</h1>
+                <h1 id="pageHeading" class="font-heading font-bold text-[#15191C]">Zanzibar business directory</h1>
             </div>
             <p id="pageSubheading" class="text-gray-600 text-base"></p>
         </div>
@@ -101,7 +101,7 @@
         <p class="text-5xl mb-4">&#128269;</p>
         <h2 class="font-heading text-2xl font-bold text-[#15191C] mb-3">Category not found</h2>
         <p class="text-gray-500 mb-6">The category you're looking for doesn't exist. Browse all categories in our directory.</p>
-        <a href="/directory" class="inline-block bg-[#15191C] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#2d5a6e] transition-colors">View All Categories</a>
+        <a href="/directory" class="inline-block bg-[#15191C] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#2d5a6e] transition-colors">View all categories</a>
     </div>
 
     <!-- Main listings content -->
@@ -155,17 +155,17 @@
             <p class="text-4xl mb-4">&#128203;</p>
             <h3 class="font-heading text-xl font-bold text-[#15191C] mb-2">No listings yet</h3>
             <p class="text-gray-500 text-sm mb-5">Be the first to list your business in this category.</p>
-            <a href="/" class="inline-block bg-[#0A66B2] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#b07822] transition-colors">View All Listings</a>
+            <a href="/" class="inline-block bg-[#0A66B2] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#b07822] transition-colors">View all listings</a>
         </div>
 
         <!-- Other categories -->
         <div id="otherCategories" class="mt-16 pt-12 border-t border-gray-200">
-            <h2 class="font-heading text-xl font-bold text-[#15191C] mb-6">Browse Other Categories</h2>
+            <h2 class="font-heading text-xl font-bold text-[#15191C] mb-6">Browse other categories</h2>
             <div id="otherCategoriesGrid" class="flex flex-wrap gap-3">
                 <a href="/directory/accommodation" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Accommodation</a>
-                <a href="/directory/activities" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Tours &amp; Activities</a>
+                <a href="/directory/activities" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Tours and activities</a>
                 <a href="/directory/automotive" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Car hire &amp; taxis</a>
-                <a href="/directory/business" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Local Services</a>
+                <a href="/directory/business" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Local services</a>
                 <a href="/directory/events" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Events</a>
                 <a href="/directory/jobs" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Jobs</a>
             </div>
@@ -483,7 +483,7 @@
                 const a = document.createElement('a');
                 a.href = `/directory/${key}`;
                 a.className = 'inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors';
-                a.textContent = `${data.icon} ${data.label}`;
+                a.textContent = data.label;
                 otherGrid.appendChild(a);
             });
         document.getElementById('otherCategories').classList.remove('hidden');

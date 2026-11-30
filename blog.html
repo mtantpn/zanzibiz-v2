@@ -105,7 +105,7 @@
 
     <div class="text-white zb-head zb-head--guide">
         <div class="max-w-7xl mx-auto text-center">
-            <p class="text-sm font-bold uppercase tracking-widest mb-4" style="color: #0A66B2;">Zanzibar Travel Guide</p>
+            <p class="text-sm font-semibold mb-4" style="color: #0A66B2;">Zanzibar travel guide</p>
             <h1 class="font-display text-4xl md:text-5xl font-bold mb-4" style="color: #FFFFFF;">All Zanzibar travel guides</h1>
             <p class="text-lg md:text-xl opacity-90 max-w-3xl mx-auto">Everything you need to plan your Zanzibar trip. Practical guides on where to stay, the best beaches, how to get around, where to eat, local culture, safety, activities, and trusted local services across Stone Town, Nungwi, Paje, Kendwa and beyond.</p>
         </div>
@@ -115,10 +115,10 @@
         <div class="flex flex-col lg:flex-row gap-8">
             <aside class="lg:w-64 flex-shrink-0">
                 <div class="bg-white rounded-xl p-6 sticky top-24" style="border: 1px solid #EBEBEB; box-shadow: 0 2px 12px rgba(21,25,28,0.05);">
-                    <h3 class="font-display font-semibold mb-4" style="color: #15191C;">Filter by Category</h3>
+                    <h3 class="font-display font-semibold mb-4" style="color: #15191C;">Filter by category</h3>
                     <div class="space-y-2">
                         <button onclick="filterByCategory('all')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm active">
-                            All Guides &amp; Tips
+                            All guides and tips
                         </button>
                         <button onclick="filterByCategory('transportation')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
                             Transportation
@@ -127,10 +127,10 @@
                             Accommodation
                         </button>
                         <button onclick="filterByCategory('food')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Food & Dining
+                            Food and dining
                         </button>
                         <button onclick="filterByCategory('culture')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Culture & History
+                            Culture and history
                         </button>
                         <button onclick="filterByCategory('activities')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
                             Activities
@@ -139,7 +139,7 @@
                             Beaches
                         </button>
                         <button onclick="filterByCategory('tips')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Travel Tips
+                            Travel tips
                         </button>
                     </div>
 
@@ -160,8 +160,8 @@
                     <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
-                    <h3 class="font-display text-xl font-semibold mb-2" style="color: #15191C;">No Guides Found</h3>
-                    <p style="color: #5B6368;">Check back soon for helpful guides about Zanzibar!</p>
+                    <h3 class="font-display text-xl font-semibold mb-2" style="color: #15191C;">No guides found</h3>
+                    <p style="color: #5B6368;">New guides are on the way. Check back soon.</p>
                 </div>
 
                 <div id="postsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -222,9 +222,9 @@
 
             postsGrid.innerHTML = posts.map(post => `
                 <a href="/travel-guide/${post.slug}" class="blog-card block group">
-                    <div class="aspect-video overflow-hidden relative" style="background: linear-gradient(135deg, #F7F7F7, #EBEBEB);">
+                    <div class="aspect-video overflow-hidden relative" style="background: #F3EFE6;">
                         ${post.featured_image ?
-                            `<img src="${post.featured_image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">` :
+                            `<img src="${post.featured_image}" alt="${post.title}" class="w-full h-full object-cover transition-transform duration-300">` :
                             `<div class="w-full h-full flex items-center justify-center">
                                 <svg class="w-20 h-20" style="color: #EBEBEB;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
@@ -322,18 +322,18 @@
                 </div>
                 <div class="flex flex-wrap gap-6 text-sm">
                     <a href="/" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Home</a>
-                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Travel Guide</a>
+                    <a href="/travel-guide" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Travel guide</a>
                     <a href="/webstart" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">WebStart</a>
-                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Business Directory</a>
-                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">List Your Business</a>
+                    <a href="/directory" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">Business directory</a>
+                    <a href="/auth/signup.html" class="transition-colors" style="color: #CBD5E1;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#CBD5E1'">List your business</a>
                 </div>
             </div>
             <div class="mt-8 pt-6 flex flex-wrap justify-center gap-5 text-xs" style="border-top: 1px solid rgba(255,255,255,0.1);">
                 <a href="/about" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">About</a>
                 <a href="/contact" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Contact</a>
-                <a href="/privacy" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Privacy Policy</a>
+                <a href="/privacy" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Privacy policy</a>
                 <a href="/terms" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Terms</a>
-                <a href="/affiliate" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Affiliate Disclosure</a>
+                <a href="/affiliate" class="transition-colors" style="color: #A3ACB4;" onmouseover="this.style.color='#FCD116'" onmouseout="this.style.color='#A3ACB4'">Affiliate disclosure</a>
             </div>
             <div class="mt-4 text-center text-xs" style="color: #A3ACB4;">
                 &copy; 2026 ZanziBiz. All rights reserved.
@@ -357,7 +357,7 @@
             font-weight: 500;
             color: #15191C;
             border-radius: 10px;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             padding: 8px 14px;
         }
         .category-filter:hover {
@@ -381,10 +381,10 @@
             overflow: hidden;
             border: 1px solid #EBEBEB;
             box-shadow: 0 2px 12px rgba(21,25,28,0.05);
-            transition: all 0.25s ease;
+            transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .blog-card:hover {
-            transform: translateY(-6px);
+            
             box-shadow: 0 16px 48px rgba(21,25,28,0.12);
             border-color: #0A66B2;
         }
@@ -401,9 +401,8 @@
         .section-label {
             font-family: 'Figtree', sans-serif;
             font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            font-weight:600;
+            letter-spacing:0;
             color: #0A66B2;
             display: block;
             margin-bottom: 8px;
