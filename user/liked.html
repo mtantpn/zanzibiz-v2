@@ -17,21 +17,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
     <style>
-        body {
-            font-family: 'Figtree', system-ui, sans-serif;
-            background-color: #FFFFFF;
-            color: #15191C;
-        }
-        h1,h2,h3,h4 {
-            font-family: 'Figtree', system-ui, sans-serif;
-            color: #15191C;
-            letter-spacing: -0.02em;
-        }
-        .font-display {
-            font-family: 'Figtree', system-ui, sans-serif !important;
-        }
-    </style>
-    <style>
         #__auth_overlay {
             position: fixed; inset: 0; z-index: 99999;
             background: #FFFFFF;
@@ -163,25 +148,27 @@
                 } else {
                     emptyState.classList.add('hidden');
                     listingsGrid.classList.remove('hidden');
+                    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const safeUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? esc(u) : '';
                     listingsGrid.innerHTML = likedListings.map(listing => `
-                        <div class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] overflow-hidden hover:shadow-md transition-shadow">
+                        <div data-liked-card="${esc(listing.id)}" class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] overflow-hidden hover:shadow-md transition-shadow">
                             <div class="h-48 bg-gradient-to-br from-gray-200 to-gray-300 relative overflow-hidden">
-                                ${listing.images && listing.images[0] ?
-                                    `<img src="${listing.images[0]}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-125 brightness-90"><img src="${listing.images[0]}" alt="${listing.title}" class="relative w-full h-full object-contain">` :
-                                    `<div class="w-full h-full flex items-center justify-center bg-[#E3EEF8] text-[#0A66B2] text-5xl font-extrabold" style="font-family:'Bricolage Grotesque',sans-serif">${(listing.title||'?').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()}</div>`
+                                ${listing.images && safeUrl(listing.images[0]) ?
+                                    `<img src="${safeUrl(listing.images[0])}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-125 brightness-90"><img src="${safeUrl(listing.images[0])}" alt="${esc(listing.title)}" class="relative w-full h-full object-contain">` :
+                                    `<div class="w-full h-full flex items-center justify-center bg-[#E3EEF8] text-[#0A66B2] text-5xl font-extrabold" style="font-family:'Bricolage Grotesque',sans-serif">${esc((listing.title||'?').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase())}</div>`
                                 }
-                                <button onclick="unlikeListing('${listing.id}')" class="absolute top-3 right-3 bg-white rounded-full p-2 hover:bg-gray-100 transition-colors">
+                                <button type="button" onclick="unlikeListing('${esc(listing.id)}', this)" aria-label="Remove ${esc(listing.title)} from saved" class="absolute top-3 right-3 bg-white rounded-full p-2 hover:bg-gray-100 transition-colors">
                                     <svg class="w-5 h-5 text-[#D93025] fill-current" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
                                     </svg>
                                 </button>
                             </div>
                             <div class="p-6">
-                                <h3 class="font-semibold text-lg text-[#15191C] mb-2">${listing.title}</h3>
-                                <p class="text-gray-600 text-sm mb-3 line-clamp-2">${listing.description || 'No description available'}</p>
+                                <h3 class="font-semibold text-lg text-[#15191C] mb-2">${esc(listing.title)}</h3>
+                                <p class="text-gray-600 text-sm mb-3 line-clamp-2">${esc(listing.description || 'No description available')}</p>
                                 <div class="flex items-center justify-between text-sm">
-                                    <span class="text-gray-500 capitalize">${listing.category}</span>
-                                    <span class="text-gray-500">${String(listing.location || 'Zanzibar').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</span>
+                                    <span class="text-gray-500 capitalize">${esc(listing.category)}</span>
+                                    <span class="text-gray-500">${esc(String(listing.location || 'Zanzibar').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()))}</span>
                                 </div>
                                 <div class="mt-4 pt-4 border-t border-gray-100">
                                     <a href="/business/${encodeURIComponent(listing.slug || listing.id)}" class="text-[#0A66B2] hover:opacity-80 font-medium">View details →</a>
@@ -220,7 +207,8 @@
         }
 
         checkUserType();
-        window.unlikeListing = async function(listingId) {
+        window.unlikeListing = async function(listingId, btn) {
+            if (btn) btn.disabled = true;
             const { data: { session } } = await supabase.auth.getSession();
             if (!session) {
                 alert('Please log in to manage favorites');
@@ -236,10 +224,18 @@
 
                 if (error) throw error;
 
-                await loadLikedListings();
+                const card = document.querySelector(`[data-liked-card="${CSS.escape(listingId)}"]`);
+                if (card && document.querySelectorAll('[data-liked-card]').length > 1) {
+                    card.remove();
+                    const left = document.querySelectorAll('[data-liked-card]').length;
+                    document.getElementById('likedCount').textContent = `${left} liked`;
+                } else {
+                    await loadLikedListings();
+                }
             } catch (error) {
                 console.error('Error removing favorite:', error);
-                alert('Error removing favorite: ' + error.message);
+                if (btn) btn.disabled = false;
+                alert('Sorry, that could not be removed. Please try again.');
             }
         };
 

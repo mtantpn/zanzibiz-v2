@@ -17,21 +17,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
     <style>
-        body {
-            font-family: 'Figtree', system-ui, sans-serif;
-            background-color: #FFFFFF;
-            color: #15191C;
-        }
-        h1,h2,h3,h4 {
-            font-family: 'Figtree', system-ui, sans-serif;
-            color: #15191C;
-            letter-spacing: -0.02em;
-        }
-        .font-display {
-            font-family: 'Figtree', system-ui, sans-serif !important;
-        }
-    </style>
-    <style>
         #__auth_overlay {
             position: fixed; inset: 0; z-index: 99999;
             background: #FFFFFF;
@@ -335,11 +320,16 @@
         document.getElementById('profileForm').addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const fullName = document.getElementById('fullName').value;
+            const fullName = document.getElementById('fullName').value.trim().replace(/\s+/g, ' ');
             const saveButton = document.getElementById('saveProfileButton');
             const errorMessage = document.getElementById('errorMessage');
             const successMessage = document.getElementById('successMessage');
 
+            if (!fullName) {
+                errorMessage.classList.remove('hidden');
+                errorMessage.querySelector('p').textContent = 'Please enter your name.';
+                return;
+            }
             saveButton.disabled = true;
             saveButton.textContent = 'Saving...';
             errorMessage.classList.add('hidden');
@@ -382,6 +372,11 @@
                 if (error) throw error;
 
                 currentProfilePicture = profilePictureUrl;
+                document.getElementById('fullName').value = fullName;
+                const first = (fullName || '').split(' ')[0];
+                const barName = document.getElementById('userMenuName');
+                if (barName && fullName) barName.textContent = first;
+                document.querySelectorAll('.zb-nav-acctname, .zb-nav-acctrow > span:last-child').forEach((n) => { if (first) n.textContent = first; });
 
                 successMessage.classList.remove('hidden');
                 setTimeout(() => {

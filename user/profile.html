@@ -17,21 +17,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
     <style>
-        body {
-            font-family: 'Figtree', system-ui, sans-serif;
-            background-color: #FFFFFF;
-            color: #15191C;
-        }
-        h1,h2,h3,h4 {
-            font-family: 'Figtree', system-ui, sans-serif;
-            color: #15191C;
-            letter-spacing: -0.02em;
-        }
-        .font-display {
-            font-family: 'Figtree', system-ui, sans-serif !important;
-        }
-    </style>
-    <style>
         #__auth_overlay {
             position: fixed; inset: 0; z-index: 99999;
             background: #FFFFFF;
@@ -354,15 +339,9 @@
             document.getElementById('likedCount').textContent = likedCountDisplay;
             document.getElementById('businessLikedCount').textContent = likedCountDisplay;
 
-            console.log('Profile data:', profile);
-            console.log('User type:', profile?.user_type);
-            console.log('Business profiles (raw):', profile?.business_profiles);
-
             if (profile && profile.business_profiles && !Array.isArray(profile.business_profiles)) {
                 profile.business_profiles = [profile.business_profiles];
             }
-
-            console.log('Business profiles (normalized):', profile?.business_profiles);
 
             if (profile) {
                 const userName = profile.full_name || session.user.email.split('@')[0];
@@ -389,7 +368,6 @@
 
                 if (profile.user_type === 'business') {
                     if (!profile.business_profiles || profile.business_profiles.length === 0) {
-                        console.log('Creating missing business profile...');
                         const { data: newBusinessProfile, error: createError } = await supabase
                             .from('business_profiles')
                             .insert({
@@ -404,14 +382,10 @@
                             console.error('Failed to create business profile:', createError);
                         } else {
                             profile.business_profiles = [newBusinessProfile];
-                            console.log('Business profile created:', newBusinessProfile);
                         }
                     }
                 }
 
-                console.log('Checking business dashboard conditions...');
-                console.log('Is business user?', profile.user_type === 'business');
-                console.log('Has business profiles?', profile.business_profiles?.[0]);
 
                 // Populate dropdown menu
                 document.getElementById('userMenuName').textContent = userName;
