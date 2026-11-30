@@ -41,6 +41,12 @@
   .zb-card:hover{border-color:#15191C;box-shadow:0 1px 0 #15191C}
   .zb-card-photo{position:relative;aspect-ratio:3/2;background:#E6F0FA;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E6E0D3}
   .zb-card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* Any photo shape: whole photo shown over a soft blurred fill of itself. Photos already close to 3:2 fill the frame (is-fit, set by lib/photo-fit.js). */
+  .zb-card-photo{overflow:hidden}
+  .zb-card-photo .zb-card-blur{object-fit:cover;filter:blur(18px) saturate(1.15) brightness(.92);transform:scale(1.25)}
+  .zb-card-photo .zb-card-img{object-fit:contain}
+  .zb-card-photo.is-fit .zb-card-img{object-fit:cover}
+  .zb-card-photo.is-fit .zb-card-blur{display:none}
   .zb-card-initials{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:44px;font-weight:800;letter-spacing:-.04em;color:#0A66B2}
   .zb-card-pill{position:absolute;left:0;top:12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#15191C;background:#FCD116;padding:5px 10px 5px 12px;border-radius:0 4px 4px 0}
   .zb-card-pill--new{background:#0A66B2;color:#fff}

@@ -334,7 +334,7 @@
         return `
         <article class="zb-card" onclick="if(!event.target.closest('a,button'))location.href='${href}'">
             <div class="zb-card-photo">
-                ${imgs[0] ? `<img src="${escapeHtml(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
+                ${imgs[0] ? `<img class="zb-card-blur" src="${escapeHtml(imgs[0])}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="zb-card-img" src="${escapeHtml(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
                 ${featured ? '<span class="zb-card-pill">Featured</span>' : ''}
                 ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
             </div>

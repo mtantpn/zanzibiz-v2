@@ -147,7 +147,8 @@
         .compact-listing img {
             width: 120px;
             height: 120px;
-            object-fit: cover;
+            object-fit: contain;
+            background: #F3EFE6;
             border-radius: 10px;
             flex-shrink: 0;
         }
@@ -1485,7 +1486,7 @@
             return `
                 <article class="zb-card" onclick="viewListingDetail('${listing.id}')">
                     <div class="zb-card-photo">
-                        ${imgs[0] ? `<img src="${zbEsc(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
+                        ${imgs[0] ? `<img class="zb-card-blur" src="${zbEsc(imgs[0])}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="zb-card-img" src="${zbEsc(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
                         ${pill}
                         ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
                         <button type="button" onclick="event.stopPropagation(); toggleFavorite('${listing.id}')" id="fav-btn-${listing.id}" class="favorite-btn zb-card-save" aria-label="Save ${title}">

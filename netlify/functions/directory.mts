@@ -101,7 +101,7 @@ function card(l: any) {
   return `
             <article class="zb-card">
                 <div class="zb-card-photo">
-                    ${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(l.title)}" width="600" height="450" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${esc(initials)}</span>`}
+                    ${imgs[0] ? `<img class="zb-card-blur" src="${esc(imgs[0])}" alt="" aria-hidden="true" width="600" height="400" loading="lazy" decoding="async"><img class="zb-card-img" src="${esc(imgs[0])}" alt="${esc(l.title)}" width="600" height="400" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${esc(initials)}</span>`}
                     ${featured ? `<span class="zb-card-pill">Featured</span>` : ""}
                     ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ""}
                 </div>
