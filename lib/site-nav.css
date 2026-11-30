@@ -97,3 +97,4 @@
   .zb-fx{right:0}
 }
 @media(max-width:1319px){.zb-nav-in{column-gap:16px}}
+.zb-nav-avatar.has-photo{background-size:cover;background-position:center;color:transparent}

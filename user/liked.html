@@ -67,7 +67,7 @@
                 <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#15191C]">Liked Listings</h1>
                 <p class="text-gray-600 mt-2">Your favorite businesses and places</p>
             </div>
-            <div class="flex items-center space-x-2 text-[#0A66B2]">
+            <div class="flex items-center space-x-2 text-[#D93025]">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
                 </svg>
@@ -168,14 +168,10 @@
                             <div class="h-48 bg-gradient-to-br from-gray-200 to-gray-300 relative overflow-hidden">
                                 ${listing.images && listing.images[0] ?
                                     `<img src="${listing.images[0]}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-125 brightness-90"><img src="${listing.images[0]}" alt="${listing.title}" class="relative w-full h-full object-contain">` :
-                                    `<div class="w-full h-full flex items-center justify-center">
-                                        <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                                        </svg>
-                                    </div>`
+                                    `<div class="w-full h-full flex items-center justify-center bg-[#E3EEF8] text-[#0A66B2] text-5xl font-extrabold" style="font-family:'Bricolage Grotesque',sans-serif">${(listing.title||'?').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()}</div>`
                                 }
                                 <button onclick="unlikeListing('${listing.id}')" class="absolute top-3 right-3 bg-white rounded-full p-2 hover:bg-gray-100 transition-colors">
-                                    <svg class="w-5 h-5 text-[#0A66B2] fill-current" viewBox="0 0 20 20">
+                                    <svg class="w-5 h-5 text-[#D93025] fill-current" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
                                     </svg>
                                 </button>
