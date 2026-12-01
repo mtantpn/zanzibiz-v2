@@ -65,6 +65,8 @@ export default defineConfig({
         main: 'index.html',
         login: 'auth/login.html',
         signup: 'auth/signup.html',
+        forgotPassword: 'auth/forgot-password.html',
+        resetPassword: 'auth/reset-password.html',
         businessDashboard: 'business/dashboard.html',
         businessTopup: 'business/topup.html',
         adminDashboard: 'admin/dashboard.html',

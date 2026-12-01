@@ -684,6 +684,19 @@
 
             // Increment view count (fire-and-forget)
             supabase.rpc('increment_view_count', { listing_uuid: l.id }).then(() => {}, () => {});
+
+            // Count WhatsApp / call / email / website taps (once per kind per visit)
+            const tapped = new Set();
+            document.addEventListener('click', (ev) => {
+                const a = ev.target.closest('a[href]');
+                if (!a) return;
+                const h = a.getAttribute('href');
+                const kind = /^https:\/\/wa\.me\//.test(h) ? 'wa' : h.startsWith('tel:') ? 'tel'
+                    : h.startsWith('mailto:') ? 'mail' : (a.rel || '').includes('nofollow') ? 'web' : null;
+                if (!kind || tapped.has(kind)) return;
+                tapped.add(kind);
+                supabase.rpc('increment_contact_count', { listing_uuid: l.id }).then(() => {}, () => {});
+            });
         }
 
         loadListing();
