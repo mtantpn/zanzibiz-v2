@@ -169,6 +169,14 @@
                         </label>
                     </div>
 
+                    <!-- Left empty by people; bots that fill every field get caught. -->
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div id="captchaBox"></div>
+
                     <button
                         type="submit"
                         id="signupButton"
@@ -177,6 +185,16 @@
                         Create account
                     </button>
                 </form>
+
+                <div id="checkEmail" class="hidden" role="status">
+                    <div style="border:1px solid #E6E0D3;border-left:4px solid #12803E;border-radius:10px;padding:20px;background:#FBF8F1;">
+                        <h3 class="font-display text-xl font-bold text-[#15191C] mb-2">Check your email</h3>
+                        <p class="text-gray-700 text-sm">We sent a link to <strong id="sentTo"></strong>. Click it to activate your account, then sign in.</p>
+                        <p class="text-gray-600 text-sm mt-3">Nothing after a few minutes? Check your spam folder, or
+                            <button type="button" id="resendBtn" class="text-[#0A66B2] font-semibold hover:underline">send the link again</button>.</p>
+                        <p id="resendNote" class="text-sm text-[#12803E] mt-2 hidden"></p>
+                    </div>
+                </div>
 
                 <div class="mt-6 text-center">
                     <p class="text-gray-600">
@@ -195,6 +213,7 @@
 
     <script type="module">
         import { supabase, signUp } from '../lib/supabase.js';
+        import { mountCaptcha } from '../lib/captcha.js';
         import { initPWA } from '../lib/pwa.js';
 
         initPWA();
@@ -203,43 +222,82 @@
         const errorMessage = document.getElementById('errorMessage');
         const successMessage = document.getElementById('successMessage');
         const signupButton = document.getElementById('signupButton');
+        const captcha = mountCaptcha(document.getElementById('captchaBox'));
+        const openedAt = Date.now();
+        let lastEmail = '';
+
+        const showError = (msg) => {
+            errorMessage.querySelector('p').textContent = msg;
+            errorMessage.classList.remove('hidden');
+        };
+        const showCheckEmail = (email) => {
+            lastEmail = email;
+            document.getElementById('sentTo').textContent = email;
+            form.classList.add('hidden');
+            document.getElementById('checkEmail').classList.remove('hidden');
+        };
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const fullName = document.getElementById('fullName').value;
-            const email = document.getElementById('email').value;
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             const userType = document.getElementById('userType').value;
 
             errorMessage.classList.add('hidden');
             successMessage.classList.add('hidden');
+
+            // Bots fill the hidden field or submit within a second of loading.
+            // Show them the normal screen so they learn nothing, and create nothing.
+            if (document.getElementById('website').value || Date.now() - openedAt < 2500) {
+                showCheckEmail(email);
+                return;
+            }
+
             signupButton.disabled = true;
-            signupButton.textContent = 'Creating Account...';
+            signupButton.textContent = 'Creating account…';
 
             try {
-                const { data, error } = await signUp(email, password, fullName, userType);
+                const captchaToken = await captcha.token();
+                const data = await signUp(email, password, fullName, userType, captchaToken);
 
-                if (error) throw error;
-
-                successMessage.querySelector('p').textContent = 'Account created. Taking you to your dashboard…';
-                successMessage.classList.remove('hidden');
-
-                setTimeout(() => {
-                    if (userType === 'business') {
-                        window.location.href = '/business/dashboard.html';
-                    } else {
-                        window.location.href = '/';
-                    }
-                }, 2000);
-
+                if (data.session) {
+                    // Email confirmation is switched off in Supabase: old flow.
+                    successMessage.querySelector('p').textContent = 'Account created. Taking you to your dashboard…';
+                    successMessage.classList.remove('hidden');
+                    setTimeout(() => {
+                        window.location.href = userType === 'business' ? '/business/dashboard.html' : '/';
+                    }, 1500);
+                    return;
+                }
+                showCheckEmail(email);
             } catch (error) {
                 console.error('Signup error:', error);
-                errorMessage.querySelector('p').textContent = error.message || 'Failed to create account. Please try again.';
-                errorMessage.classList.remove('hidden');
+                captcha.reset();
+                showError(/captcha/i.test(error.message || '') ? 'The security check failed. Please try again.' : (error.message || 'Failed to create account. Please try again.'));
                 signupButton.disabled = false;
-                signupButton.textContent = 'Create Account';
+                signupButton.textContent = 'Create account';
             }
+        });
+
+        document.getElementById('resendBtn').addEventListener('click', async () => {
+            const note = document.getElementById('resendNote');
+            note.classList.add('hidden');
+            try {
+                const captchaToken = await captcha.token();
+                const { error } = await supabase.auth.resend({
+                    type: 'signup',
+                    email: lastEmail,
+                    options: { captchaToken, emailRedirectTo: location.origin + '/auth/login.html?confirmed=1' }
+                });
+                if (error) throw error;
+                note.textContent = 'Sent. It can take a minute to arrive.';
+            } catch (err) {
+                note.textContent = err.message || 'Could not send it. Wait a minute and try again.';
+            }
+            captcha.reset();
+            note.classList.remove('hidden');
         });
 
         anime({

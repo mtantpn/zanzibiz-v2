@@ -102,6 +102,10 @@
                     <p class="text-sm"></p>
                 </div>
 
+                <div id="infoMessage" class="hidden bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg mb-6" role="status">
+                    <p class="text-sm"></p>
+                </div>
+
                 <form id="loginForm" class="space-y-6">
                     <div>
                         <label class="block text-sm font-semibold text-[#15191C] mb-2">Email address</label>
@@ -133,6 +137,8 @@
                         <a href="forgot-password.html" class="text-sm text-[#0A66B2] hover:text-[#08528F] transition-colors">Forgot password?</a>
                     </div>
 
+                    <div id="captchaBox"></div>
+
                     <button
                         type="submit"
                         class="btn-primary"
@@ -156,6 +162,7 @@
 
     <script type="module">
         import { supabase, signIn } from '../lib/supabase.js';
+        import { mountCaptcha } from '../lib/captcha.js';
         import { initPWA } from '../lib/pwa.js';
 
         initPWA();
@@ -163,6 +170,40 @@
         const form = document.getElementById('loginForm');
         const errorMessage = document.getElementById('errorMessage');
         const loginButton = document.getElementById('loginButton');
+        const infoMessage = document.getElementById('infoMessage');
+        const captcha = mountCaptcha(document.getElementById('captchaBox'));
+
+        const goHome = async (userId) => {
+            const { data: profile } = await supabase.from('profiles').select('user_type').eq('id', userId).maybeSingle();
+            const t = profile?.user_type;
+            window.location.href = t === 'admin' ? '../admin/dashboard.html' : t === 'business' ? '../business/dashboard.html' : '../index.html';
+        };
+
+        // Arrived from the activation link in the sign-up email.
+        if (new URLSearchParams(location.search).get('confirmed') === '1') {
+            infoMessage.querySelector('p').textContent = 'Your email is confirmed. Welcome to ZanziBiz!';
+            infoMessage.classList.remove('hidden');
+            supabase.auth.getSession().then(({ data }) => {
+                if (data.session?.user) setTimeout(() => goHome(data.session.user.id), 1200);
+            });
+        }
+
+        const resendConfirmation = async (email) => {
+            try {
+                const captchaToken = await captcha.token();
+                const { error } = await supabase.auth.resend({
+                    type: 'signup', email,
+                    options: { captchaToken, emailRedirectTo: location.origin + '/auth/login.html?confirmed=1' }
+                });
+                if (error) throw error;
+                infoMessage.querySelector('p').textContent = 'We sent a new activation link to ' + email + '. Check your inbox and spam folder.';
+                infoMessage.classList.remove('hidden');
+                errorMessage.classList.add('hidden');
+            } catch (err) {
+                errorMessage.querySelector('p').textContent = err.message || 'Could not send the link. Wait a minute and try again.';
+            }
+            captcha.reset();
+        };
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -175,7 +216,8 @@
             errorMessage.classList.add('hidden');
 
             try {
-                const { user } = await signIn(email, password);
+                const captchaToken = await captcha.token();
+                const { user } = await signIn(email, password, captchaToken);
 
                 const { data: profile, error: profileError } = await supabase
                     .from('profiles')
@@ -199,11 +241,20 @@
                     window.location.href = '../index.html';
                 }
             } catch (error) {
+                captcha.reset();
                 errorMessage.classList.remove('hidden');
-                errorMessage.querySelector('p').textContent = error.message || 'Invalid email or password';
+                const p = errorMessage.querySelector('p');
+                if (/not confirmed/i.test(error.message || '')) {
+                    p.innerHTML = 'Please activate your account first: click the link in the email we sent you. <button type="button" id="resendLink" class="underline font-semibold">Send the link again</button>';
+                    document.getElementById('resendLink').addEventListener('click', () => resendConfirmation(email));
+                } else if (/captcha/i.test(error.message || '')) {
+                    p.textContent = 'The security check failed. Please try again.';
+                } else {
+                    p.textContent = error.message || 'Invalid email or password';
+                }
 
                 loginButton.disabled = false;
-                loginButton.innerHTML = 'Sign In';
+                loginButton.innerHTML = 'Sign in';
 
                 anime({
                     targets: errorMessage,

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { supabase, getCurrentUser } from '../lib/supabase.js';
 import { requireAuth } from '../lib/auth-guard.js';
+import { mountCaptcha } from '../lib/captcha.js';
 
 // ---------------------------------------------------------------- helpers
 // Everything shown here comes from users and businesses, so escape it.
@@ -586,6 +587,7 @@ window.toggleBusinessFields = function () {
 const signupClient = createClient(import.meta.env.VITE_SUPABASE_URL || '', import.meta.env.VITE_SUPABASE_ANON_KEY || '', {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'zb-admin-signup' },
 });
+const newUserCaptcha = mountCaptcha(document.getElementById('newUserCaptcha'));
 const randomPassword = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('') + 'Aa1!';
 
 $('createUserForm').addEventListener('submit', async (e) => {
@@ -600,10 +602,12 @@ $('createUserForm').addEventListener('submit', async (e) => {
         const businessName = $('newBusinessName').value.trim();
         const extraTokens = parseInt($('newUserTokens').value, 10) || 0;
 
+        const captchaToken = await newUserCaptcha.token();
         const { data, error } = await signupClient.auth.signUp({
             email,
             password: randomPassword(),
             options: {
+                captchaToken,
                 data: { full_name: fullName, user_type: userType === 'business' ? 'business' : 'user', business_name: businessName || fullName },
                 emailRedirectTo: location.origin + '/auth/login.html',
             },
@@ -612,7 +616,11 @@ $('createUserForm').addEventListener('submit', async (e) => {
         const newId = data.user?.id;
         if (!newId || (data.user.identities && data.user.identities.length === 0)) throw new Error('An account with this email already exists.');
 
-        await signupClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/auth/reset-password.html' });
+        // With email confirmation on, the confirmation email already lets them in;
+        // the reset email (needs a fresh security-check token) lets them set a password.
+        newUserCaptcha.reset();
+        const resetToken = await newUserCaptcha.token().catch(() => undefined);
+        await signupClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/auth/reset-password.html', captchaToken: resetToken });
 
         if (userType === 'admin') {
             const { error: e2 } = await supabase.rpc('change_user_type', { target_user_id: newId, new_user_type: 'admin' });
@@ -630,7 +638,7 @@ $('createUserForm').addEventListener('submit', async (e) => {
     } catch (err) {
         alert('Could not add the user: ' + err.message);
     } finally {
-        btn.disabled = false; btn.textContent = label;
+        btn.disabled = false; btn.textContent = label; newUserCaptcha.reset();
     }
 });
 
