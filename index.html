@@ -1478,10 +1478,10 @@
         function renderListCard(listing) {
             listingsCache.set(listing.id, listing);
             return `
-                <div class="compact-listing cursor-pointer" onclick="viewListingDetail('${listing.id}')">
+                <div class="compact-listing cursor-pointer" onclick="viewListingDetail('${zbEsc(listing.id)}')">
                     <div class="relative">
                         ${listing.images && listing.images[0] ?
-                            `<img loading="lazy" decoding="async" src="${listing.images[0]}" alt="${listing.title}">` :
+                            `<img loading="lazy" decoding="async" src="${zbEsc(listing.images[0])}" alt="${zbEsc(listing.title)}">` :
                             `<div class="w-[120px] h-[120px] bg-white rounded-lg flex items-center justify-center">
                                 <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="w-16 h-16 object-contain opacity-60">
                             </div>`
@@ -1490,17 +1490,17 @@
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="flex items-start justify-between mb-1">
-                            <h3 class="font-semibold text-lg text-brand-gray line-clamp-1"><a href="/business/${listing.slug || listing.id}" class="hover:text-[#0A66B2] transition-colors" onclick="event.preventDefault(); viewListingDetail('${listing.id}')">${listing.title}</a></h3>
+                            <h3 class="font-semibold text-lg text-brand-gray line-clamp-1"><a href="/business/${zbEsc(listing.slug || listing.id)}" class="hover:text-[#0A66B2] transition-colors" onclick="event.preventDefault(); viewListingDetail('${zbEsc(listing.id)}')">${zbEsc(listing.title)}</a></h3>
                             ${listing.business_profiles?.verified ?
                                 '<svg class="w-5 h-5 text-brand-teal flex-shrink-0 ml-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>' :
                                 ''
                             }
                         </div>
-                        <p class="text-gray-600 text-sm mb-2 line-clamp-2">${listing.description || 'No description available'}</p>
+                        <p class="text-gray-600 text-sm mb-2 line-clamp-2">${zbEsc(listing.description || 'No description available')}</p>
                         <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
-                            <span class="capitalize">${listing.category}</span>
+                            <span class="capitalize">${zbEsc(listing.category)}</span>
                             <span>•</span>
-                            <span>${listing.location || 'Zanzibar'}</span>
+                            <span>${zbEsc(listing.location || 'Zanzibar')}</span>
                         </div>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center space-x-1">
@@ -1805,7 +1805,7 @@
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
                             <span class="inline-block px-4 py-2 bg-brand-orange/10 text-[#0A66B2] rounded-full text-sm font-semibold capitalize">
-                                ${listing.category}
+                                ${zbEsc(listing.category)}
                             </span>
                             ${listing.business_profiles?.verified ? `
                                 <span class="flex items-center gap-1 text-brand-teal font-medium">
@@ -1826,8 +1826,8 @@
                         ` : ''}
                     </div>
 
-                    <h3 class="font-display text-2xl font-bold text-brand-gray mb-3">${listing.title}</h3>
-                    <p class="text-gray-700 text-lg leading-relaxed mb-6">${listing.description || 'No description available'}</p>
+                    <h3 class="font-display text-2xl font-bold text-brand-gray mb-3">${zbEsc(listing.title)}</h3>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6">${zbEsc(listing.description || 'No description available')}</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -1838,7 +1838,7 @@
                             </svg>
                             <div>
                                 <p class="text-sm text-gray-600 mb-1">Phone</p>
-                                <a href="tel:${listing.phone}" class="text-brand-gray font-semibold hover:text-[#0A66B2] transition-colors">${listing.phone}</a>
+                                <a href="tel:${zbEsc(listing.phone)}" class="text-brand-gray font-semibold hover:text-[#0A66B2] transition-colors">${zbEsc(listing.phone)}</a>
                             </div>
                         </div>
                     ` : ''}
@@ -1850,7 +1850,7 @@
                             </svg>
                             <div>
                                 <p class="text-sm text-gray-600 mb-1">Email</p>
-                                <a href="mailto:${listing.email}" class="text-brand-gray font-semibold hover:text-[#0A66B2] transition-colors break-all">${listing.email}</a>
+                                <a href="mailto:${zbEsc(listing.email)}" class="text-brand-gray font-semibold hover:text-[#0A66B2] transition-colors break-all">${zbEsc(listing.email)}</a>
                             </div>
                         </div>
                     ` : ''}
@@ -1863,7 +1863,7 @@
                             </svg>
                             <div>
                                 <p class="text-sm text-gray-600 mb-1">Address</p>
-                                <p class="text-brand-gray font-semibold">${listing.address}</p>
+                                <p class="text-brand-gray font-semibold">${zbEsc(listing.address)}</p>
                             </div>
                         </div>
                     ` : ''}
@@ -1875,8 +1875,8 @@
                             </svg>
                             <div>
                                 <p class="text-sm text-gray-600 mb-1">What3Words Location</p>
-                                <a href="https://what3words.com/${listing.what3words}" target="_blank" class="text-[#0A66B2] font-semibold hover:underline">
-                                    ///${listing.what3words}
+                                <a href="https://what3words.com/${zbEsc(listing.what3words)}" target="_blank" class="text-[#0A66B2] font-semibold hover:underline">
+                                    ///${zbEsc(listing.what3words)}
                                 </a>
                             </div>
                         </div>
@@ -1889,7 +1889,7 @@
                             </svg>
                             <div>
                                 <p class="text-sm text-gray-600 mb-1">Website</p>
-                                <a href="${ensureProtocol(listing.website)}" target="_blank" rel="noopener noreferrer" class="text-[#0A66B2] font-semibold hover:underline break-all">${listing.website}</a>
+                                <a href="${zbEsc(ensureProtocol(listing.website))}" target="_blank" rel="noopener noreferrer" class="text-[#0A66B2] font-semibold hover:underline break-all">${zbEsc(listing.website)}</a>
                             </div>
                         </div>
                     ` : ''}
@@ -1901,7 +1901,7 @@
                             </svg>
                             <div>
                                 <p class="text-sm text-gray-600 mb-1">Location</p>
-                                <p class="text-brand-gray font-semibold capitalize">${listing.location.replace('-', ' ')}</p>
+                                <p class="text-brand-gray font-semibold capitalize">${zbEsc(listing.location.replace('-', ' '))}</p>
                             </div>
                         </div>
                     ` : ''}
@@ -1910,7 +1910,7 @@
                 ${listing.business_profiles?.business_name ? `
                     <div class="mt-6 pt-6 border-t border-gray-200">
                         <p class="text-sm text-gray-600 mb-1">Listed by</p>
-                        <p class="text-lg font-semibold text-brand-gray">${listing.business_profiles.business_name}</p>
+                        <p class="text-lg font-semibold text-brand-gray">${zbEsc(listing.business_profiles.business_name)}</p>
                     </div>
                 ` : ''}
             `;

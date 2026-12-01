@@ -41,11 +41,25 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+    // Only the database trigger may call this function. It sends a key that is
+    // stored in the database (migration 051); anyone else gets 403. Stops the
+    // function being used to send mail from our domain to any address.
+    const { createClient } = await import("npm:@supabase/supabase-js@2");
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: expectedKey } = await admin.rpc("welcome_email_key");
+    const givenKey = req.headers.get("x-internal-key") || "";
+    if (!expectedKey || givenKey !== expectedKey) {
+      return new Response(JSON.stringify({ success: false, error: "Not allowed" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const payload: WelcomeEmailPayload = await req.json();
     const { email, full_name, user_id } = payload;
-
+    const escHtml = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
     // Get user's first name
-    const firstName = full_name ? full_name.split(' ')[0] : 'there';
+    const firstName = escHtml(((full_name || "").trim().split(/\s+/)[0] || "there").slice(0, 40));
 
     // Create welcome email HTML content
     const emailHtml = `

@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { paymentsOff } from "../_shared/payments-switch.ts";
 import { getJWT, previewUssd, queryPaymentStatus } from "../_shared/clickpesa.ts";
 
 const corsHeaders = {
@@ -8,6 +9,7 @@ const corsHeaders = {
 };
 
 Deno.serve(async (req: Request) => {
+  if (req.method !== "OPTIONS") { const off = paymentsOff(corsHeaders); if (off) return off; }
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 200, headers: corsHeaders });
   }

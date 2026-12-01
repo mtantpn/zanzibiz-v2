@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { paymentsOff } from "../_shared/payments-switch.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { queryPaymentStatus } from "../_shared/clickpesa.ts";
 
@@ -11,6 +12,7 @@ const corsHeaders = {
 const PENDING_STATUSES = ["CREATED", "PENDING_PAYMENT", "PROCESSING", "PENDING"];
 
 Deno.serve(async (req: Request) => {
+  if (req.method !== "OPTIONS") { const off = paymentsOff(corsHeaders); if (off) return off; }
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 200, headers: corsHeaders });
   }
