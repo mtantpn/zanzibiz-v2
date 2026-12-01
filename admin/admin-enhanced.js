@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase.js';
+import { supabase, getCurrentUser } from '../lib/supabase.js';
 import { requireAuth } from '../lib/auth-guard.js';
 
 // ---------------------------------------------------------------- helpers
