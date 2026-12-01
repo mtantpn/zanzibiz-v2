@@ -1,0 +1,335 @@
+// ZanziStory: the comics hub at /zanzistory. Its first series is Mfalme wa Mawimbi.
+// Built from zanzistory/episodes.json (issues) and zanzistory/cast.json (characters).
+//
+// - zanzistory.html:
+//     <!--zs:episodes-->     the issue list (newest first)
+//     <!--zs:hero-status-->  "Issue N out now" or "Issue 1 coming soon"
+//     <!--zs:hero-cta-->     Read button for the latest issue, or Notify me
+//     <!--zs:cast-->         the cast, grouped, with a character-sheet dialog
+// - zanzistory/episode.html is the reader template. After the build, one static
+//   page per published issue is written to dist/zanzistory/ep-N.html
+//   (served at /zanzistory/ep-N), so every issue is a real, crawlable page.
+// - In dev, /zanzistory/ep-N is rendered from the same template on the fly.
+//
+// Data keeps the word "episode" (episodes.json, ep-N URLs); readers see "Issue",
+// which is what the comic itself prints.
+//
+// Adding an issue = put its images in public/zanzistory/ep-N/ and add an
+// entry to episodes.json. Adding a character = add it to cast.json and put
+// its images in public/zanzistory/cast/. No other code changes.
+import { readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const SITE = 'https://zanzibiz.com';
+const WA = '255651532484';
+const NEW_DAYS = 7;
+const SERIES = 'Mfalme wa Mawimbi';
+const ISSUE = 'Issue';
+
+const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+const slug = (e) => `ep-${e.number}`;
+const href = (e) => `/zanzistory/${slug(e)}`;
+const jsonLd = (o) => JSON.stringify(o, null, 2).replace(/</g, '\\u003c');
+const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+export function loadEpisodes() {
+  const file = process.env.ZS_DATA ? path.resolve(process.env.ZS_DATA) : path.join(root, 'zanzistory/episodes.json');
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  const eps = (data.episodes || []).slice().sort((a, b) => a.number - b.number);
+  for (const e of eps) {
+    if (!Number.isInteger(e.number) || e.number < 1) throw new Error(`ZanziStory: bad episode number ${e.number}`);
+    if (e.status === 'published' && !(e.pages && e.pages.length)) throw new Error(`ZanziStory: episode ${e.number} is published but has no pages`);
+  }
+  return eps;
+}
+
+export function loadCast() {
+  const file = path.join(root, 'zanzistory/cast.json');
+  if (!existsSync(file)) return null;
+  return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+const published = (eps) => eps.filter((e) => e.status === 'published');
+
+function fmtDate(d) {
+  if (!d) return '';
+  const t = new Date(d + 'T12:00:00Z');
+  return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+const isNew = (d) => d && (Date.now() - new Date(d + 'T00:00:00Z').getTime()) / 864e5 < NEW_DAYS;
+const readMins = (e) => Math.max(1, Math.round(e.pages.length * 0.4));
+
+const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>';
+
+// Issue list on /zanzistory: each issue as a cover on the shelf.
+export function renderList(eps) {
+  if (!eps.length) return '<p class="zs-sub">The first issue is being drawn.</p>';
+  // Published issues newest first, then the ones still coming, in order.
+  const pub = published(eps).reverse();
+  const order = [...pub, ...eps.filter((e) => e.status !== 'published')];
+  const items = order.map((e, i) => {
+    const no = `<span class="zs-ep-no">${ISSUE} #${e.number}</span>`;
+    const title = e.title
+      ? `<h3 class="zs-ep-title">${esc(e.title)}</h3>`
+      : `<h3 class="zs-ep-title zs-ep-title--tba">Title to be announced</h3>`;
+    const sum = e.summary ? `<p class="zs-ep-sum">${esc(e.summary)}</p>` : '';
+    if (e.status === 'published') {
+      const badge = isNew(e.date) ? '<span class="zs-badge">New</span>' : '';
+      return `<li${i === 0 ? ' class="zs-ep-latest"' : ''}><a class="zs-ep" href="${href(e)}">
+                <div class="zs-ep-cover"><img src="${esc(e.cover || e.pages[0].src)}" alt="" width="300" height="400" loading="lazy" decoding="async"></div>
+                <div class="zs-ep-body">${no}${title}
+                    <p class="zs-ep-info">${badge}<span>${esc(fmtDate(e.date))}</span><span>${e.pages.length} pages</span><span>${readMins(e)} min read</span></p>
+                    ${sum}
+                    <span class="zs-btn zs-btn--y">Read ${ISSUE} #${e.number}</span>
+                </div>
+            </a></li>`;
+    }
+    return `<li class="zs-ep zs-ep--soon">
+                <div class="zs-ep-cover zs-ep-cover--soon" aria-hidden="true"><span>#${e.number}</span></div>
+                <div class="zs-ep-body">${no}${title}
+                    <p class="zs-ep-info"><span class="zs-badge zs-badge--ghost">Coming soon</span></p>
+                    ${sum}
+                    <a class="zs-btn zs-btn--line" href="${wa(`Hi ZanziBiz! Tell me when ${SERIES} ${ISSUE} ${e.number} is out.`)}" target="_blank" rel="noopener">Notify me</a>
+                </div>
+            </li>`;
+  });
+  return `<ol class="zs-eps">\n            ${items.join('\n            ')}\n        </ol>`;
+}
+
+// Hero status line and main button: the latest published issue, else the next one coming.
+export function renderHero(eps) {
+  const pub = published(eps);
+  const latest = pub[pub.length - 1];
+  if (latest) {
+    return {
+      status: `<span class="zs-badge">${ISSUE} #${latest.number} out now</span><span>${esc(latest.title)}</span>`,
+      cta: `<a class="zs-btn zs-btn--y" href="${href(latest)}">Read ${ISSUE} #${latest.number}</a>`,
+    };
+  }
+  const next = eps[0];
+  const n = next ? next.number : 1;
+  return {
+    status: `<span class="zs-badge zs-badge--ghost">${ISSUE} #${n} · Coming soon</span>${next && next.title ? `<span>${esc(next.title)}</span>` : ''}`,
+    cta: `<a class="zs-btn zs-btn--y" href="${wa(`Hi ZanziBiz! Tell me when ${SERIES} ${ISSUE} ${n} is out.`)}" target="_blank" rel="noopener">Notify me</a>`,
+  };
+}
+
+// Cast: a "who's who" spread. Each group is a comic page of panels; each panel
+// opens #zsSheet (the dialog in zanzistory.html), which copies the panel's hidden
+// .zs-bio into itself.
+const capBox = (c, tag = 'h4') => `<div class="zs-cap">
+                        <p class="zs-cap-title">${c.swahili && c.featured ? `<span lang="sw">${esc(c.swahili)}</span> · ` : ''}${esc(c.title)}</p>
+                        <${tag} class="zs-cap-name"><button type="button" class="zs-char-open" data-slug="${esc(c.slug)}" aria-haspopup="dialog">${esc(c.name)}</button></${tag}>
+                    </div>`;
+
+export function renderCast(cast) {
+  if (!cast) return '';
+  const groups = cast.groups.map((g, gi) => {
+    const chars = cast.characters.filter((c) => c.group === g.id);
+    if (!chars.length) return '';
+    const cards = chars.map((c) => {
+      const pic = `/zanzistory/cast/${c.slug}.webp`;
+      const sheet = c.sheet || `/zanzistory/cast/sheets/${c.slug}.webp`;
+      const alt = `${c.name}${c.swahili ? `, ${c.swahili}` : ''}, ${c.title}`;
+      const facts = Object.entries(c.facts || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+      const traits = (c.traits || []).map((t) => `<li>${esc(t)}</li>`).join('');
+      const swatches = (c.palette || []).map((h) => `<span style="background:${esc(h)}"></span>`).join('');
+      const bio = `<div class="zs-bio" hidden data-sheet="${esc(sheet)}" data-sheet-label="${esc(c.sheetLabel || 'Character sheet')}">
+                    <p class="zs-dlg-kicker">${esc(g.name)}</p>
+                    <h2 class="zs-dlg-name">${esc(c.name)}</h2>
+                    <p class="zs-dlg-title">${c.swahili ? `<span lang="sw">${esc(c.swahili)}</span> · ` : ''}${esc(c.title)}</p>
+                    ${c.quote ? `<blockquote class="zs-dlg-quote">${esc(c.quote)}</blockquote>` : ''}
+                    <p class="zs-dlg-about">${esc(c.about)}</p>
+                    <dl class="zs-dlg-facts"><div><dt>Role</dt><dd>${esc(c.role)}</dd></div>${facts}</dl>
+                    ${traits ? `<ul class="zs-dlg-traits">${traits}</ul>` : ''}
+                    ${swatches ? `<div class="zs-dlg-pal" aria-hidden="true">${swatches}</div>` : ''}
+                </div>`;
+      // balloon: "top" (default) sits top-right over open sky; "low" sits beside the head with its tail up.
+      const balloon = c.featured && c.quote ? `<p class="zs-balloon zs-balloon--${esc(c.balloon || 'top')}">${esc(c.quote)}</p>` : '';
+      return `<li class="zs-panel${c.featured ? ' zs-panel--lead' : ''}" id="cast-${esc(c.slug)}">
+                <div class="zs-panel-art"><img src="${pic}" width="600" height="800" alt="${esc(alt)}" loading="lazy" decoding="async">${balloon}</div>
+                <div class="zs-panel-txt">
+                    ${capBox(c)}
+                    <p class="zs-panel-line">${esc(c.featured ? c.about : c.line)}</p>
+                    ${c.featured ? `<dl class="zs-panel-facts">${Object.entries(c.facts || {}).slice(0, 3).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+                    <span class="zs-panel-more" aria-hidden="true">${c.sheet ? (c.sheetLabel || 'See the page').replace(/ \(.*/, '') : 'Open the character sheet'} →</span>` : ''}
+                </div>
+                ${bio}
+            </li>`;
+    }).join('\n            ');
+    return `<section class="zs-spread zs-spread--${esc(g.id)}" aria-labelledby="zsG-${esc(g.id)}">
+            <header class="zs-spread-head"><span class="zs-spread-no" aria-hidden="true">${pad(gi + 1)}</span><div><h3 class="zs-spread-name" id="zsG-${esc(g.id)}">${esc(g.name)}</h3><p class="zs-spread-blurb">${esc(g.blurb)}</p></div></header>
+            <ul class="zs-panels">
+            ${cards}
+            </ul>
+        </section>`;
+  });
+  return groups.join('\n        ');
+}
+
+// "Cast of characters" panel at the front of an issue. episodes.json:
+// "cast": ["amani", {"name": "The ancestral guardians", "title": "..."}, ...]
+// A string is a cast.json slug; an object is someone without a card (no image).
+export function renderIssueCast(e, cast) {
+  if (!(e.cast || []).length) return '';
+  const bySlug = Object.fromEntries(((cast && cast.characters) || []).map((c) => [c.slug, c]));
+  const items = e.cast.map((x) => {
+    const c = typeof x === 'string' ? bySlug[x] : x;
+    if (!c) throw new Error(`ZanziStory: episode ${e.number} lists unknown cast slug "${x}"`);
+    const faceSrc = c.slug ? `/zanzistory/cast/${c.slug}-face.webp` : c.face;
+    const face = faceSrc ? `<img src="${esc(faceSrc)}" width="320" height="320" alt="" loading="lazy" decoding="async">` : '<span class="zs-ic-blank" aria-hidden="true">?</span>';
+    const inner = `<span class="zs-ic-face">${face}</span><span class="zs-ic-txt"><b>${esc(c.name)}</b><span>${esc(c.issueNote || c.title || '')}</span></span>`;
+    return c.slug
+      ? `<li><a class="zs-ic" href="/zanzistory#cast-${esc(c.slug)}">${inner}</a></li>`
+      : `<li><span class="zs-ic">${inner}</span></li>`;
+  }).join('');
+  return `<section class="zs-issuecast" aria-labelledby="zsIcH">
+                <p class="zs-cap zs-cap--head"><span class="zs-cap-title">${ISSUE} #${e.number}</span><span class="zs-cap-name" id="zsIcH">Cast of characters</span></p>
+                <ul class="zs-ic-list">${items}</ul>
+            </section>`;
+}
+
+// Reader page for one issue
+export function renderEpisode(tpl, eps, e, cast = loadCast()) {
+  const pub = published(eps);
+  const i = pub.indexOf(e);
+  const prev = pub[i - 1];
+  const next = pub[i + 1];
+  const upcoming = eps.find((x) => x.number > e.number && x.status !== 'published');
+  const url = SITE + href(e);
+  const name = `${SERIES}, ${ISSUE} ${e.number}: ${e.title}`;
+  const desc = e.summary || `${ISSUE} ${e.number} of ${SERIES} (The King of the Waves), a ZanziStory comic set in Zanzibar's seas.`;
+  const ogImg = e.og || e.thumb || e.pages[0].src;
+  const share = encodeURIComponent(`${SERIES}, ${ISSUE} ${e.number}: ${e.title} ${url}`);
+
+  const after = Number.isInteger(e.castAfter) ? e.castAfter : 1;
+  const issueCast = renderIssueCast(e, cast);
+  const pages = e.pages.map((p, n) => {
+    const dims = p.w && p.h ? ` width="${p.w}" height="${p.h}"` : '';
+    const load = n < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
+    return `<figure class="zs-page" id="p${n + 1}"><img src="${esc(p.src)}"${dims} alt="${esc(p.alt || `${ISSUE} ${e.number}, page ${n + 1}`)}" ${load} decoding="async"><figcaption class="zs-folio" aria-hidden="true">${n === 0 ? 'Cover' : `Page ${n + 1}`}<span>${n + 1} / ${e.pages.length}</span></figcaption></figure>${n + 1 === after && issueCast ? '\n            ' + issueCast : ''}`;
+  }).join('\n            ');
+
+  const navBtn = (x, label, dir, idle = '') => x
+    ? `<a class="zs-rbar-btn" href="${href(x)}" rel="${dir}">${label}</a>`
+    : `<span class="zs-rbar-btn" aria-disabled="true">${idle}</span>`;
+
+  let nextCard;
+  if (next) {
+    nextCard = `<a class="zs-card zs-next" href="${href(next)}">
+                <div class="zs-ep-thumb"><img src="${esc(next.thumb || next.pages[0].src)}" alt="" loading="lazy" decoding="async"></div>
+                <div><span class="zs-ep-no">Next: ${ISSUE} #${next.number}</span><h3 class="zs-ep-title">${esc(next.title)}</h3><span class="zs-btn zs-btn--y">Read next</span></div>
+            </a>`;
+  } else {
+    const n = upcoming ? upcoming.number : e.number + 1;
+    nextCard = `<div class="zs-card zs-next zs-next--soon">
+                <div class="zs-ep-thumb zs-ep-thumb--soon" aria-hidden="true">${CLOCK}</div>
+                <div><span class="zs-ep-no">Next: ${ISSUE} #${n}</span><h3 class="zs-ep-title">${esc(upcoming && upcoming.title ? upcoming.title : 'Coming soon')}</h3>
+                <a class="zs-btn zs-btn--wa" href="${wa(`Hi ZanziBiz! Please send me ${SERIES} ${ISSUE} ${n} when it's out.`)}" target="_blank" rel="noopener">${WA_ICON}Get it on WhatsApp</a></div>
+            </div>`;
+  }
+
+  const places = (e.places || []).length
+    ? `<section class="zs-end-sec"><h2 class="zs-end-h">Places in this issue</h2><ul class="zs-places">${e.places.map((p) =>
+        `<li><a href="${esc(p.href)}"><b>${esc(p.name)}</b>${p.note ? `<span>${esc(p.note)}</span>` : ''}</a></li>`).join('')}</ul></section>`
+    : '';
+  const transcript = e.pages.some((p) => p.text)
+    ? `<details class="zs-transcript"><summary>Text version of this issue</summary><ol>${e.pages.map((p, n) =>
+        `<li><b>Page ${n + 1}</b>${esc(p.text || p.alt || '(No words on this page.)')}</li>`).join('')}</ol></details>`
+    : '';
+  const credits = (e.credits || []).length
+    ? `<p class="zs-credits">${e.credits.map(esc).join(' · ')}</p>`
+    : '';
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'ComicIssue',
+    '@id': `${url}#issue`,
+    url,
+    name,
+    headline: e.title,
+    issueNumber: e.number,
+    description: desc,
+    image: SITE + ogImg,
+    inLanguage: e.lang || 'en',
+    ...(e.date ? { datePublished: e.date } : {}),
+    isPartOf: { '@type': 'ComicSeries', '@id': `${SITE}/zanzistory#series`, name: SERIES, url: `${SITE}/zanzistory` },
+    publisher: { '@id': `${SITE}/#organization` },
+  };
+
+  const vals = {
+    title: esc(`${name} | ZanziStory`),
+    name: esc(name),
+    desc: esc(desc),
+    url: esc(url),
+    ogImage: esc(SITE + ogImg),
+    series: esc(SERIES),
+    issue: ISSUE,
+    no: pad(e.number),
+    nextN: String(upcoming ? upcoming.number : e.number + 1),
+    n: String(e.number),
+    epTitle: esc(e.title),
+    date: esc(fmtDate(e.date)),
+    mins: String(readMins(e)),
+    pageCount: String(e.pages.length),
+    share,
+    jsonld: jsonLd(ld),
+  };
+  return tpl
+    .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : m))
+    .replace('<!--zs:pages-->', pages)
+    .replace('<!--zs:prev-->', navBtn(prev, `← ${ISSUE} #${prev ? prev.number : ''}`, 'prev'))
+    .replace('<!--zs:next-->', navBtn(next, `${ISSUE} #${next ? next.number : ''} →`, 'next', upcoming ? `#${upcoming.number} soon` : ''))
+    .replace('<!--zs:nextcard-->', nextCard)
+    .replace('<!--zs:places-->', places)
+    .replace('<!--zs:transcript-->', transcript)
+    .replace('<!--zs:credits-->', credits);
+}
+
+export default function zanzistory() {
+  let outDir = 'dist';
+  return {
+    name: 'zb-zanzistory',
+    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (!html.includes('<!--zs:')) return html;
+        const eps = loadEpisodes();
+        const hero = renderHero(eps);
+        return html
+          .replace('<!--zs:episodes-->', () => renderList(eps))
+          .replace('<!--zs:hero-status-->', () => hero.status)
+          .replace('<!--zs:hero-cta-->', () => hero.cta)
+          .replace('<!--zs:cast-->', () => renderCast(loadCast()));
+      },
+    },
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const m = /^\/zanzistory\/ep-(\d+)\/?(\?.*)?$/.exec(req.url || '');
+        if (!m) return next();
+        const eps = loadEpisodes();
+        const e = published(eps).find((x) => x.number === Number(m[1]));
+        if (!e) return next();
+        const tpl = readFileSync(path.join(root, 'zanzistory/episode.html'), 'utf8');
+        const html = await server.transformIndexHtml(req.url, renderEpisode(tpl, eps, e));
+        res.setHeader('Content-Type', 'text/html');
+        res.end(html);
+      });
+    },
+    closeBundle() {
+      const tplFile = path.join(outDir, 'zanzistory/episode.html');
+      if (!existsSync(tplFile)) return;
+      const tpl = readFileSync(tplFile, 'utf8');
+      const eps = loadEpisodes();
+      for (const e of published(eps)) {
+        writeFileSync(path.join(outDir, `zanzistory/${slug(e)}.html`), renderEpisode(tpl, eps, e));
+      }
+      rmSync(tplFile);
+    },
+  };
+}
