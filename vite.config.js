@@ -90,6 +90,7 @@ export default defineConfig({
         privacy: 'privacy.html',
         terms: 'terms.html',
         affiliate: 'affiliate.html',
+        listingRules: 'listing-rules.html',
         businessListing: 'business/listing.html',
         directoryIndex: 'directory/index.html',
         directoryCategory: 'directory/category.html',

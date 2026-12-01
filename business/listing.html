@@ -37,18 +37,6 @@
         .bg-brand-dark { background-color: #15191C; }
         .border-brand-orange { border-color: #0A66B2; }
     </style>
-<!-- Google Analytics 4: only on the live domain, so staging and previews are not counted -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  if (/^(www\.)?zanzibiz\.com$/.test(location.hostname)) {
-    var ga = document.createElement('script'); ga.async = true;
-    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VG23SGJ38L';
-    document.head.appendChild(ga);
-    gtag('js', new Date());
-    gtag('config', 'G-VG23SGJ38L');
-  }
-</script>
 </head>
 <body class="min-h-screen">
 
@@ -194,10 +182,40 @@
                         <div id="related-links" class="space-y-2 text-sm"></div>
                     </div>
 
+                    <button type="button" id="report-open" class="hidden w-full text-left text-sm text-gray-500 hover:text-[#B00E1F] px-1 underline underline-offset-2">Report this listing</button>
+
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Report this listing -->
+    <dialog id="report-dialog" aria-labelledby="report-title" style="border:none;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px)">
+        <form id="report-form" class="p-6 space-y-4 text-sm" method="dialog">
+            <h2 id="report-title" class="text-lg font-bold text-[#15191C]">Report this listing</h2>
+            <p class="text-gray-600">Tell us what is wrong and we will check it. See our <a href="/listing-rules" class="text-[#0A66B2] underline">Listing rules</a>.</p>
+            <label class="block font-medium text-[#15191C]" for="report-reason">What is the problem?</label>
+            <select id="report-reason" required class="w-full px-3 py-2.5 border border-[#CFCAC0] rounded-lg bg-white">
+                <option value="">Choose one</option>
+                <option value="wrong_details">Wrong phone, address or details</option>
+                <option value="closed">This business has closed</option>
+                <option value="not_my_business">This is my business and I did not list it</option>
+                <option value="copyright">It uses my photos or content</option>
+                <option value="scam">It looks fake or like a scam</option>
+                <option value="not_allowed">It breaks the listing rules</option>
+                <option value="other">Something else</option>
+            </select>
+            <label class="block font-medium text-[#15191C]" for="report-details">Details</label>
+            <textarea id="report-details" rows="3" maxlength="2000" class="w-full px-3 py-2.5 border border-[#CFCAC0] rounded-lg"></textarea>
+            <label class="block font-medium text-[#15191C]" for="report-email">Your email (optional, so we can reply)</label>
+            <input id="report-email" type="email" maxlength="200" class="w-full px-3 py-2.5 border border-[#CFCAC0] rounded-lg">
+            <p id="report-msg" class="text-sm" role="status"></p>
+            <div class="flex gap-3 justify-end">
+                <button type="button" id="report-cancel" class="px-4 py-2.5 rounded-lg border border-[#CFCAC0] font-semibold">Cancel</button>
+                <button type="submit" id="report-send" class="px-4 py-2.5 rounded-lg bg-[#15191C] text-white font-semibold">Send report</button>
+            </div>
+        </form>
+    </dialog>
 
     <!-- Sticky contact bar (phones) -->
     <div id="contact-bar" class="hidden lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-white border-t border-[#E6E0D3] px-4 pt-3 pb-5 items-center gap-3" style="box-shadow:0 -6px 20px rgba(21,25,28,.08)">
@@ -246,6 +264,8 @@
                 <a href="/travel-guide" class="hover:text-white transition-colors">Travel guide</a>
                 <a href="/about" class="hover:text-white transition-colors">About</a>
                 <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+                <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
             </div>
         </div>
     </footer>
@@ -681,6 +701,35 @@
                 sumEl.textContent = parts.join(' ');
                 sumEl.classList.remove('hidden');
             } catch (e) { /* summary is optional */ }
+
+            // Report this listing
+            const dlg = document.getElementById('report-dialog');
+            const openBtn = document.getElementById('report-open');
+            if (dlg && openBtn) {
+                openBtn.classList.remove('hidden');
+                openBtn.addEventListener('click', () => dlg.showModal());
+                document.getElementById('report-cancel').addEventListener('click', () => dlg.close());
+                document.getElementById('report-form').addEventListener('submit', async (ev) => {
+                    ev.preventDefault();
+                    const msg = document.getElementById('report-msg');
+                    const send = document.getElementById('report-send');
+                    const reason = document.getElementById('report-reason').value;
+                    if (!reason) { msg.textContent = 'Choose what the problem is.'; return; }
+                    send.disabled = true;
+                    const { error } = await supabase.from('listing_reports').insert({
+                        listing_id: l.id,
+                        reason,
+                        details: document.getElementById('report-details').value.trim().slice(0, 2000) || null,
+                        reporter_email: document.getElementById('report-email').value.trim().slice(0, 200) || null,
+                    });
+                    send.disabled = false;
+                    if (error) { msg.style.color = '#B00E1F'; msg.textContent = 'Sorry, that did not send. Please email hello@zanzibiz.com.'; return; }
+                    msg.style.color = '#12803E';
+                    msg.textContent = 'Thank you. We will check this listing.';
+                    send.classList.add('hidden');
+                    setTimeout(() => dlg.close(), 1800);
+                });
+            }
 
             // Increment view count (fire-and-forget)
             supabase.rpc('increment_view_count', { listing_uuid: l.id }).then(() => {}, () => {});

@@ -7,7 +7,7 @@ const STATIC = [
   "/", "/directory/", "/travel-guide", "/travel-guide/all",
   "/travel-guide/flights-to-zanzibar", "/travel-guide/where-to-stay", "/travel-guide/hotels",
   "/travel-guide/tours", "/travel-guide/airport-transfers", "/webstart", "/zanzistory", "/about", "/contact",
-  "/affiliate", "/privacy", "/terms",
+  "/affiliate", "/privacy", "/terms", "/listing-rules",
 ];
 
 // Keep in step with CATEGORIES in directory.mts.

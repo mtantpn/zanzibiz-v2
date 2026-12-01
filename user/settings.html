@@ -164,6 +164,17 @@
                 </button>
             </form>
         </div>
+
+        <div id="delete-account" style="scroll-margin-top:140px" class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] p-6">
+            <h2 class="text-xl font-semibold text-[#15191C] mb-2">Delete my account</h2>
+            <p class="text-sm text-[#3A5060] mb-4">This permanently deletes your account and everything linked to it: your profile, favourites and reviews, and, for business accounts, your business, listings and unused tokens. It cannot be undone. Records of paid top-ups are kept for 5 years for tax purposes, without a link to you. See our <a href="/privacy" class="text-[#0A66B2] hover:underline">Privacy policy</a>.</p>
+            <form id="deleteAccountForm" class="space-y-3">
+                <label for="deleteConfirm" class="block text-sm font-medium text-[#15191C]">Type <strong>DELETE</strong> to confirm</label>
+                <input id="deleteConfirm" autocomplete="off" class="w-full max-w-xs px-4 py-3 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CE1126] focus:border-[#CE1126]">
+                <p id="deleteAccountMsg" class="text-sm" style="color:#CE1126" role="alert"></p>
+                <button type="submit" id="deleteAccountButton" style="background:#FFFFFF;color:#B00E1F;border:1.5px solid #B00E1F;border-radius:10px;font-weight:700;" class="px-6 py-3 hover:bg-red-50 transition-colors">Delete my account</button>
+            </form>
+        </div>
     </div>
 
     <script type="module">
@@ -171,6 +182,30 @@
         import { requireAuth } from '../lib/auth-guard.js';
 
         let currentUserId = null;
+
+        document.getElementById('deleteAccountForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('deleteAccountMsg');
+            const btn = document.getElementById('deleteAccountButton');
+            msg.textContent = '';
+            if (document.getElementById('deleteConfirm').value.trim() !== 'DELETE') {
+                msg.textContent = 'Type DELETE in capitals to confirm.';
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Deleting...';
+            const { error } = await supabase.rpc('delete_my_account');
+            if (error) {
+                btn.disabled = false;
+                btn.textContent = 'Delete my account';
+                msg.textContent = /admin/i.test(error.message)
+                    ? 'Admin accounts cannot be deleted here.'
+                    : 'Your account could not be deleted. Please email hello@zanzibiz.com and we will do it for you.';
+                return;
+            }
+            await supabase.auth.signOut({ scope: 'local' });
+            window.location.href = '/?account=deleted';
+        });
         let currentProfilePicture = null;
         let newProfilePictureFile = null;
 
@@ -481,5 +516,6 @@
 
         loadProfile();
     </script>
+    <p style="text-align:center;font-size:12px;color:#6B7A8D;padding:24px 16px 32px;margin:0"><a href="/terms" style="color:inherit">Terms of use</a> · <a href="/privacy" style="color:inherit">Privacy policy</a> · <a href="/listing-rules" style="color:inherit">Listing rules</a></p>
 </body>
 </html>
