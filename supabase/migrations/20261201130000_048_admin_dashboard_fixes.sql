@@ -141,7 +141,7 @@ BEGIN
 END;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.get_revenue_analytics(p_days integer)
+CREATE OR REPLACE FUNCTION public.get_revenue_analytics(p_days integer DEFAULT 30)
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
