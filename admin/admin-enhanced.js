@@ -63,6 +63,7 @@ async function initDashboard() {
     loadRecentActivity();
     loadHealth();
     loadModeration();
+    loadReports();
     loadTokenLog();
     loadBlogPosts();
 
@@ -383,15 +384,50 @@ function modRows(kind) {
     return allListings.filter(l => !LIVE.includes(l.status));
 }
 
+// Open "Report this listing" submissions (table from migration 049).
+let openReports = [];
+const REPORT_REASONS = { wrong_details: 'Wrong details', closed: 'Closed', not_my_business: 'Owner did not list it', copyright: 'Uses their photos or content', scam: 'Looks fake or a scam', not_allowed: 'Breaks listing rules', other: 'Other' };
+async function loadReports() {
+    const { data, error } = await supabase.from('listing_reports')
+        .select('id, listing_id, reason, details, reporter_email, created_at')
+        .eq('status', 'open').order('created_at', { ascending: false }).limit(200);
+    openReports = error ? [] : (data || []);
+    if (openReports.length && modFilter === 'new') modFilter = 'reports';
+    loadModeration();
+}
+window.resolveReport = async function (id) {
+    const { error } = await supabase.from('listing_reports').update({ status: 'resolved', resolved_at: new Date().toISOString() }).eq('id', id);
+    if (error) { alert('Could not mark it done: ' + error.message); return; }
+    openReports = openReports.filter(r => r.id !== id);
+    loadModeration();
+};
+
 function loadModeration() {
     const counts = { new: modRows('new').length, nophoto: modRows('nophoto').length, nocontact: modRows('nocontact').length, hidden: modRows('hidden').length };
+    setText('modReports', `(${openReports.length})`);
     setText('modNew', `(${counts.new})`); setText('modNoPhoto', `(${counts.nophoto})`);
     setText('modNoContact', `(${counts.nocontact})`); setText('modHidden', `(${counts.hidden})`);
     const badge = $('modBadge');
-    badge.textContent = counts.new; badge.hidden = !counts.new;
+    const attention = openReports.length || counts.new;
+    badge.textContent = attention; badge.hidden = !attention;
     document.querySelectorAll('[data-mod]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mod === modFilter)));
-    const rows = modRows(modFilter);
     const tbody = $('moderationQueue');
+    if (modFilter === 'reports') {
+        if (!openReports.length) { tbody.innerHTML = '<tr><td colspan="4" class="empty">No open reports.</td></tr>'; return; }
+        tbody.innerHTML = openReports.map(r => {
+            const l = allListings.find(x => x.id === r.listing_id);
+            return `
+        <tr>
+            <td>${l ? listingCell(l) : '<span class="t-sub">Listing deleted</span>'}
+                <div style="margin-top:6px"><b>${esc(REPORT_REASONS[r.reason] || r.reason)}</b>${r.details ? `: ${esc(r.details)}` : ''}</div>
+                ${r.reporter_email ? `<div class="t-sub">From <a href="mailto:${esc(r.reporter_email)}">${esc(r.reporter_email)}</a></div>` : ''}</td>
+            <td class="hide-sm t-sub">${ago(r.created_at)}</td>
+            <td>${l ? statusChip(l.status) : ''}</td>
+            <td>${l ? listingActions(l) : ''}<button type="button" class="btn btn-line btn-sm" style="margin-top:6px" onclick="resolveReport('${esc(r.id)}')">Mark done</button></td>
+        </tr>`; }).join('');
+        return;
+    }
+    const rows = modRows(modFilter);
     if (!rows.length) { tbody.innerHTML = '<tr><td colspan="4" class="empty">Nothing here. All good.</td></tr>'; return; }
     tbody.innerHTML = rows.map(l => `
         <tr>
