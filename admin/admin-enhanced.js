@@ -1,816 +1,655 @@
-import { supabase, getCurrentUser } from '../lib/supabase.js';
+import { createClient } from '@supabase/supabase-js';
+import { supabase } from '../lib/supabase.js';
 import { requireAuth } from '../lib/auth-guard.js';
 
-let allUsers = [];
-let charts = {};
+// ---------------------------------------------------------------- helpers
+// Everything shown here comes from users and businesses, so escape it.
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+const fmt = (n) => Number(n || 0).toLocaleString('en-GB');
+const TZ = 'Africa/Dar_es_Salaam';
+const dayLabel = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: TZ });
+const dateTime = (d) => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ });
+const ago = (d) => {
+    const s = (Date.now() - new Date(d).getTime()) / 1000;
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago';
+    if (s < 86400 * 14) return Math.round(s / 86400) + ' d ago';
+    return dayLabel(d);
+};
+const LIVE = ['active', 'boosted', 'featured'];
+const STATUS_LABEL = { active: 'Live', boosted: 'Boosted', featured: 'Featured', inactive: 'Hidden', pending: 'Pending' };
+const STATUS_CHIP = { active: 'chip-green', boosted: 'chip-yellow', featured: 'chip-yellow', inactive: 'chip-red', pending: 'chip' };
+const statusChip = (s) => `<span class="chip ${STATUS_CHIP[s] || ''}">${esc(STATUS_LABEL[s] || s)}</span>`;
+const firstImage = (l) => (Array.isArray(l.images) && l.images[0]) || '';
+const listingUrl = (l) => '/business/' + encodeURIComponent(l.slug || l.id);
+const hasContact = (l) => Boolean((l.phone && l.phone.trim()) || (l.whatsapp && l.whatsapp.trim()));
+const CATS = ['business', 'activities', 'jobs', 'automotive', 'accommodation', 'events', 'useful-info'];
+const catLabel = (c) => ({ 'useful-info': 'Useful info' }[c] || (c ? c.charAt(0).toUpperCase() + c.slice(1) : 'None'));
+const C = { ink: '#15191C', blue: '#0A66B2', green: '#12803E', yellow: '#FCD116', line: '#E6E0D3', muted: '#5B6368' };
 
-// Boot: verify admin role before revealing any dashboard content
+let allUsers = [];
+let allListings = [];
+let allBusinesses = [];
+let charts = {};
+let modFilter = 'new';
+
+if (window.Chart) {
+    Chart.defaults.font.family = "'Figtree', system-ui, sans-serif";
+    Chart.defaults.font.size = 13;
+    Chart.defaults.color = C.muted;
+    Chart.defaults.borderColor = C.line;
+}
+
+// ------------------------------------------------------------------- boot
 async function checkAdminAccess() {
     const result = await requireAuth('admin');
-    if (!result) return; // redirected away by guard
-
-    const { profile } = result;
-    document.getElementById('adminName').textContent = profile.full_name || 'Admin';
+    if (!result) return;
+    setText('adminName', result.profile.full_name || 'Admin');
     initDashboard();
 }
 
-// Initialize dashboard
 async function initDashboard() {
     updateCurrentTime();
-    setInterval(updateCurrentTime, 1000);
+    setInterval(updateCurrentTime, 30000);
 
-    await Promise.all([
-        loadOverviewStats(),
-        loadAnalyticsStats(),
-        loadUsers(),
-        loadBusinesses(),
-        loadListings(),
-        loadEnhancedAnalytics(),
-        loadTopPerformingListings(),
-        loadBlogPosts()
-    ]);
-
-    loadGrowthChart();
+    await Promise.all([loadUsers(), loadAllListings(), loadBusinesses()]);
+    loadOverviewStats();
+    loadTraffic();
+    loadEnhancedAnalytics();
+    loadTopPerformingListings();
     loadCategoryChart();
-    loadTrafficChart();
     loadRecentActivity();
+    loadHealth();
+    loadModeration();
+    loadTokenLog();
+    loadBlogPosts();
 
     setInterval(loadActiveUsers, 30000);
+    const fromHash = location.hash.replace('#', '');
+    if (fromHash && $(fromHash + '-tab')) switchTab(fromHash);
 }
 
-// Update current time
 function updateCurrentTime() {
-    const now = new Date();
-    document.getElementById('currentTime').textContent = now.toLocaleTimeString();
+    setText('currentTime', new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ }));
 }
 
-// Load overview statistics
-async function loadOverviewStats() {
-    const today = new Date().toISOString().split('T')[0];
-
-    const { count: totalUsers } = await supabase
-        .from('profiles')
-        .select('*', { count: 'exact', head: true });
-
-    const { count: todayUsers } = await supabase
-        .from('profiles')
-        .select('*', { count: 'exact', head: true })
-        .gte('created_at', today);
-
-    const { count: totalListings } = await supabase
-        .from('listings')
-        .select('*', { count: 'exact', head: true });
-
-    const { count: todayListings } = await supabase
-        .from('listings')
-        .select('*', { count: 'exact', head: true })
-        .gte('created_at', today);
-
-    const { count: totalBusinesses } = await supabase
-        .from('business_profiles')
-        .select('*', { count: 'exact', head: true });
-
-    const { count: verifiedBusinesses } = await supabase
-        .from('business_profiles')
-        .select('*', { count: 'exact', head: true })
-        .eq('verified', true);
-
-    document.getElementById('totalUsers').textContent = totalUsers || 0;
-    document.getElementById('todayUsers').textContent = todayUsers || 0;
-    document.getElementById('totalListings').textContent = totalListings || 0;
-    document.getElementById('todayListings').textContent = todayListings || 0;
-    document.getElementById('totalBusinesses').textContent = totalBusinesses || 0;
-    document.getElementById('verifiedBusinesses').textContent = verifiedBusinesses || 0;
-
-    await loadActiveUsers();
+// --------------------------------------------------------------- overview
+function loadOverviewStats() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const week = new Date(Date.now() - 7 * 86400000);
+    setText('totalUsers', fmt(allUsers.length));
+    setText('todayUsers', fmt(allUsers.filter(u => new Date(u.created_at) >= today).length));
+    setText('weekUsers', fmt(allUsers.filter(u => new Date(u.created_at) >= week).length));
+    setText('totalBusinesses', fmt(allBusinesses.length));
+    setText('verifiedBusinesses', fmt(allBusinesses.filter(b => b.verified).length));
+    setText('totalListings', fmt(allListings.length));
+    setText('liveListings', fmt(allListings.filter(l => LIVE.includes(l.status)).length));
+    setText('todayListings', fmt(allListings.filter(l => new Date(l.created_at) >= today).length));
+    setText('totalLeads', fmt(allListings.reduce((s, l) => s + (l.contact_count || 0), 0)));
+    setText('totalListingViews', fmt(allListings.reduce((s, l) => s + (l.view_count || 0), 0)));
 }
 
-// Load active users (online now)
 async function loadActiveUsers() {
-    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-
-    const { count } = await supabase
-        .from('page_views')
-        .select('session_id', { count: 'exact', head: true })
-        .gte('created_at', fiveMinutesAgo);
-
-    const uniqueSessions = count || 0;
-    document.getElementById('activeUsers').textContent = uniqueSessions;
+    const { data } = await supabase.rpc('admin_traffic_summary', { p_days: 1 });
+    if (data) setText('activeUsers', fmt(data.online_now));
 }
 
-// Load analytics stats
-async function loadAnalyticsStats() {
-    const today = new Date().toISOString().split('T')[0];
-
-    const { data: todayStats } = await supabase
-        .from('daily_stats')
-        .select('*')
-        .eq('date', today)
-        .maybeSingle();
-
-    if (todayStats) {
-        document.getElementById('todayTraffic').textContent = todayStats.total_page_views || 0;
-        document.getElementById('uniqueVisitors').textContent = todayStats.unique_visitors || 0;
+// Visitors: one call feeds the overview KPIs, both charts and the visitors tab.
+window.loadTrafficChart = async function () { await loadTraffic(); };
+async function loadTraffic() {
+    const days = parseInt($('trafficPeriod')?.value || '30', 10);
+    const { data, error } = await supabase.rpc('admin_traffic_summary', { p_days: Math.max(days, 30) });
+    if (error || !data) {
+        const note = $('trackingNote');
+        note.textContent = 'Visitor numbers are not available yet. The database update for this dashboard still needs to be run.';
+        note.hidden = false;
+        ['activeUsers', 'todayVisitorsKpi', 'todayTraffic', 'uniqueVisitors', 'periodVisitors', 'pagesPerVisit'].forEach(id => setText(id, '–'));
+        drawGrowthFallback();
+        return;
     }
+    setText('activeUsers', fmt(data.online_now));
+    setText('todayVisitorsKpi', fmt(data.today_visitors));
+    setText('todayViewsKpi', fmt(data.today_views));
+    setText('todayTraffic', fmt(data.today_views));
+    setText('uniqueVisitors', fmt(data.today_visitors));
 
-    document.getElementById('avgSession').textContent = '3.5m';
+    const daily = data.daily || [];
+    const period = daily.slice(-days);
+    const pViews = period.reduce((s, d) => s + d.views, 0);
+    const pVisitors = period.reduce((s, d) => s + d.visitors, 0);
+    setText('periodViews', fmt(pViews));
+    setText('periodVisitors', fmt(pVisitors));
+    setText('pagesPerVisit', pVisitors ? (pViews / pVisitors).toFixed(1) : '–');
+
+    const note = $('trackingNote');
+    if (!data.first_recorded) {
+        note.textContent = 'Visitor counting is switched on. Numbers appear here as soon as people visit zanzibiz.com.';
+        note.hidden = false;
+    } else if ((Date.now() - new Date(data.first_recorded)) < 30 * 86400000) {
+        note.textContent = 'Visitor counting started on ' + dayLabel(data.first_recorded) + ', so there is no history before that day.';
+        note.hidden = false;
+    } else note.hidden = true;
+
+    drawLine('traffic', 'trafficChart', period.map(d => dayLabel(d.day)), [
+        { label: 'Visitors', data: period.map(d => d.visitors), color: C.blue, fill: true },
+        { label: 'Pages viewed', data: period.map(d => d.views), color: C.ink },
+    ]);
+    const last30 = daily.slice(-30);
+    drawLine('growth', 'growthChart', last30.map(d => dayLabel(d.day)), [
+        { label: 'Sign-ups', data: last30.map(d => d.signups), color: C.blue, fill: true },
+        { label: 'New listings', data: last30.map(d => d.listings), color: C.green },
+    ], 1);
+
+    renderBars('topPages', (data.top_pages || []).map(p => ({ label: p.page, value: p.views, href: p.page })), 'No visits recorded yet');
+    renderBars('topSources', (data.top_sources || []).map(s => ({ label: s.source, value: s.visits })), 'No visits recorded yet');
 }
 
-// Load growth chart
-async function loadGrowthChart() {
-    const days = 30;
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - days);
-
-    const { data: stats } = await supabase
-        .from('daily_stats')
-        .select('*')
-        .gte('date', startDate.toISOString().split('T')[0])
-        .order('date', { ascending: true });
-
-    const labels = [];
-    const userData = [];
-    const listingData = [];
-
-    for (let i = 0; i < days; i++) {
-        const date = new Date();
-        date.setDate(date.getDate() - (days - i - 1));
-        const dateStr = date.toISOString().split('T')[0];
-        labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
-
-        const stat = stats?.find(s => s.date === dateStr);
-        userData.push(stat?.new_users || 0);
-        listingData.push(stat?.new_listings || 0);
+// Before the database update: draw sign-ups and listings from the loaded rows.
+function drawGrowthFallback() {
+    const labels = [], su = [], nl = [];
+    for (let i = 29; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000);
+        const key = d.toISOString().slice(0, 10);
+        labels.push(dayLabel(d));
+        su.push(allUsers.filter(u => (u.created_at || '').slice(0, 10) === key).length);
+        nl.push(allListings.filter(l => (l.created_at || '').slice(0, 10) === key).length);
     }
+    drawLine('growth', 'growthChart', labels, [
+        { label: 'Sign-ups', data: su, color: C.blue, fill: true },
+        { label: 'New listings', data: nl, color: C.green },
+    ], 1);
+}
 
-    const ctx = document.getElementById('growthChart');
-    if (charts.growth) charts.growth.destroy();
-
-    charts.growth = new Chart(ctx, {
+function drawLine(key, canvasId, labels, series, step) {
+    const ctx = $(canvasId);
+    if (!ctx || !window.Chart) return;
+    charts[key]?.destroy();
+    charts[key] = new Chart(ctx, {
         type: 'line',
         data: {
             labels,
-            datasets: [
-                {
-                    label: 'New Users',
-                    data: userData,
-                    borderColor: '#FB923C',
-                    backgroundColor: 'rgba(251, 146, 60, 0.1)',
-                    tension: 0.4
-                },
-                {
-                    label: 'New Listings',
-                    data: listingData,
-                    borderColor: '#0891B2',
-                    backgroundColor: 'rgba(8, 145, 178, 0.1)',
-                    tension: 0.4
-                }
-            ]
+            datasets: series.map(s => ({
+                label: s.label, data: s.data, borderColor: s.color, borderWidth: 2,
+                backgroundColor: s.fill ? s.color + '1A' : 'transparent', fill: Boolean(s.fill),
+                tension: 0.3, pointRadius: 0, pointHoverRadius: 4,
+            })),
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'top'
-                }
-            },
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true } } },
             scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        stepSize: 1
-                    }
-                }
-            }
-        }
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } },
+                y: { beginAtZero: true, ticks: step ? { stepSize: step, precision: 0 } : { precision: 0 } },
+            },
+        },
     });
 }
 
-// Load category chart
-async function loadCategoryChart() {
-    const { data: listings } = await supabase
-        .from('listings')
-        .select('category');
+function renderBars(id, rows, emptyText) {
+    const el = $(id);
+    if (!rows.length) { el.innerHTML = `<li class="empty">${esc(emptyText)}</li>`; return; }
+    const max = Math.max(...rows.map(r => r.value));
+    el.innerHTML = rows.map(r => `
+        <li>
+            <span class="t-main" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.href ? `<a href="${esc(r.href)}" target="_blank" rel="noopener" style="color:inherit">${esc(r.label)}</a>` : esc(r.label)}</span>
+            <span class="num">${fmt(r.value)}</span>
+            <span class="bar"><i style="width:${Math.max(2, Math.round(r.value / max * 100))}%"></i></span>
+        </li>`).join('');
+}
 
-    const categories = {};
-    listings?.forEach(listing => {
-        categories[listing.category] = (categories[listing.category] || 0) + 1;
-    });
-
-    const ctx = document.getElementById('categoryChart');
-    if (charts.category) charts.category.destroy();
-
+function loadCategoryChart() {
+    const counts = {};
+    allListings.forEach(l => { counts[l.category || 'none'] = (counts[l.category || 'none'] || 0) + 1; });
+    const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const ctx = $('categoryChart');
+    if (!ctx || !window.Chart) return;
+    charts.category?.destroy();
     charts.category = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            labels: Object.keys(categories).map(c => c.charAt(0).toUpperCase() + c.slice(1)),
-            datasets: [{
-                data: Object.values(categories),
-                backgroundColor: ['#FB923C', '#0891B2', '#22C55E', '#5B9BD5', '#A855F7', '#EF4444', '#10B981']
-            }]
-        },
+        type: 'bar',
+        data: { labels: rows.map(r => catLabel(r[0])), datasets: [{ data: rows.map(r => r[1]), backgroundColor: C.blue, borderRadius: 4, maxBarThickness: 22 }] },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'bottom'
-                }
-            }
-        }
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } },
+        },
     });
 }
 
-// Load traffic chart
-window.loadTrafficChart = async function() {
-    const days = parseInt(document.getElementById('trafficPeriod')?.value || 30);
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - days);
-
-    const { data: stats } = await supabase
-        .from('daily_stats')
-        .select('*')
-        .gte('date', startDate.toISOString().split('T')[0])
-        .order('date', { ascending: true });
-
-    const labels = [];
-    const pageViews = [];
-    const uniqueVisitors = [];
-
-    for (let i = 0; i < days; i++) {
-        const date = new Date();
-        date.setDate(date.getDate() - (days - i - 1));
-        const dateStr = date.toISOString().split('T')[0];
-        labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
-
-        const stat = stats?.find(s => s.date === dateStr);
-        pageViews.push(stat?.total_page_views || 0);
-        uniqueVisitors.push(stat?.unique_visitors || 0);
-    }
-
-    const ctx = document.getElementById('trafficChart');
-    if (charts.traffic) charts.traffic.destroy();
-
-    charts.traffic = new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels,
-            datasets: [
-                {
-                    label: 'Page Views',
-                    data: pageViews,
-                    borderColor: '#FB923C',
-                    backgroundColor: 'rgba(251, 146, 60, 0.1)',
-                    tension: 0.4,
-                    fill: true
-                },
-                {
-                    label: 'Unique Visitors',
-                    data: uniqueVisitors,
-                    borderColor: '#0891B2',
-                    backgroundColor: 'rgba(8, 145, 178, 0.1)',
-                    tension: 0.4,
-                    fill: true
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'top'
-                }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    });
-};
-
-// Load recent activity
-async function loadRecentActivity() {
-    const { data: recentListings } = await supabase
-        .from('listings')
-        .select('id, title, created_at, category')
-        .order('created_at', { ascending: false })
-        .limit(10);
-
-    const activityHtml = (recentListings || []).map(activity => `
-        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-            <div class="w-2 h-2 bg-brand-green rounded-full"></div>
-            <div class="flex-1">
-                <p class="text-sm text-gray-900">New listing: <span class="font-semibold">${activity.title}</span></p>
-                <p class="text-xs text-gray-500">${new Date(activity.created_at).toLocaleString()}</p>
-            </div>
-        </div>
-    `).join('');
-
-    const container = document.getElementById('recentActivity');
-    if (container) {
-        container.innerHTML = activityHtml || '<p class="text-gray-500 text-center py-8">No recent activity</p>';
-    }
+function loadRecentActivity() {
+    const items = [
+        ...allUsers.slice(0, 15).map(u => ({ at: u.created_at, html: `<span class="chip chip-blue">Sign-up</span> <span><b>${esc(u.full_name || u.email)}</b> <span class="t-sub">${esc(u.user_type)}</span></span>` })),
+        ...allListings.slice(0, 15).map(l => ({ at: l.created_at, html: `<span class="chip chip-green">Listing</span> <a href="${listingUrl(l)}" target="_blank" rel="noopener" class="t-main" style="color:inherit">${esc(l.title)}</a>` })),
+    ].sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 12);
+    $('recentActivity').innerHTML = items.length
+        ? items.map(i => `<li>${i.html}<span class="when">${ago(i.at)}</span></li>`).join('')
+        : '<li class="empty">No recent activity</li>';
 }
 
-// Load users
+function loadHealth() {
+    const live = allListings.filter(l => LIVE.includes(l.status));
+    const noPhoto = live.filter(l => !firstImage(l)).length;
+    const noContact = live.filter(l => !hasContact(l)).length;
+    const noDesc = live.filter(l => !l.description || l.description.trim().length < 40).length;
+    const hidden = allListings.filter(l => !LIVE.includes(l.status)).length;
+    const bizWithListings = new Set(allListings.map(l => l.business_id).filter(Boolean));
+    const emptyBiz = allBusinesses.filter(b => !bizWithListings.has(b.id)).length;
+    const banned = allUsers.filter(u => u.is_banned).length;
+    const rows = [
+        ['Live listings without a photo', noPhoto, 'nophoto'],
+        ['Live listings without phone or WhatsApp', noContact, 'nocontact'],
+        ['Live listings with a very short description', noDesc, null],
+        ['Hidden or pending listings', hidden, 'hidden'],
+        ['Business accounts with no listing yet', emptyBiz, null],
+        ['Banned users', banned, null],
+    ];
+    $('healthList').innerHTML = rows.map(([label, n, mod]) => `
+        <li><span>${esc(label)}</span><span style="display:flex;align-items:center;gap:10px"><b>${fmt(n)}</b>${mod && n ? `<button type="button" class="btn btn-line btn-sm" data-goto="moderation" data-mod-pick="${mod}">View</button>` : ''}</span></li>`).join('');
+}
+
+// ------------------------------------------------------------------ users
 async function loadUsers() {
-    const { data: users } = await supabase
-        .from('profiles')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-    allUsers = users || [];
-    displayUsers(allUsers);
+    const { data, error } = await supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(5000);
+    if (error) console.error(error);
+    allUsers = data || [];
+    renderUsers();
 }
 
-// Display users
-function displayUsers(users) {
-    const tbody = document.getElementById('usersTableBody');
-    if (users && users.length > 0) {
-        tbody.innerHTML = users.map(user => `
-            <tr>
-                <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-xs font-mono text-gray-500">${user.id.substring(0, 8)}...</div>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                    <div class="text-sm font-medium text-gray-900">${user.full_name}</div>
-                    <div class="text-sm text-gray-500">${user.email}</div>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                    <select
-                        onchange="changeUserType('${user.id}', this.value, '${user.user_type}')"
-                        class="px-2 py-1 text-xs rounded border ${
-                            user.user_type === 'admin' ? 'bg-purple-100 text-purple-800 border-purple-300' :
-                            user.user_type === 'business' ? 'bg-blue-100 text-blue-800 border-blue-300' :
-                            'bg-green-100 text-green-800 border-green-300'
-                        }"
-                    >
-                        <option value="user" ${user.user_type === 'user' ? 'selected' : ''}>User</option>
-                        <option value="business" ${user.user_type === 'business' ? 'selected' : ''}>Business</option>
-                        <option value="admin" ${user.user_type === 'admin' ? 'selected' : ''}>Admin</option>
-                    </select>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    ${new Date(user.created_at).toLocaleDateString()}
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                    ${user.is_banned ?
-                        '<span class="px-2 py-1 text-xs rounded-full bg-red-100 text-red-800">Banned</span>' :
-                        '<span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">Active</span>'
-                    }
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <div class="flex items-center gap-3">
-                        <button onclick="viewUserProfile('${user.id}')" class="text-brand-blue hover:text-brand-blue/80 font-medium">Profile</button>
-                        ${!user.is_banned ?
-                            `<button onclick="banUser('${user.id}')" class="text-red-600 hover:text-red-900">Ban</button>` :
-                            `<button onclick="unbanUser('${user.id}')" class="text-green-600 hover:text-green-900">Unban</button>`
-                        }
-                    </div>
-                </td>
-            </tr>
-        `).join('');
-    } else {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-gray-500">No users found</td></tr>';
-    }
+function renderUsers() {
+    const q = ($('userSearch')?.value || '').trim().toLowerCase();
+    const type = $('userTypeFilter')?.value || '';
+    const rows = allUsers.filter(u => {
+        if (type === 'banned' ? !u.is_banned : (type && u.user_type !== type)) return false;
+        if (!q) return true;
+        return [u.full_name, u.email, u.id, u.phone].some(v => (v || '').toLowerCase().includes(q));
+    });
+    setText('usersCount', `${fmt(rows.length)} of ${fmt(allUsers.length)} accounts`);
+    const tbody = $('usersTableBody');
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty">No users match</td></tr>'; return; }
+    tbody.innerHTML = rows.slice(0, 300).map(u => `
+        <tr>
+            <td><div class="t-main">${esc(u.full_name || '(no name)')}</div><div class="t-sub">${esc(u.email)}</div></td>
+            <td>
+                <select class="field" style="padding:5px 8px" aria-label="Account type for ${esc(u.email)}" data-user-type="${esc(u.id)}" data-old="${esc(u.user_type)}">
+                    <option value="user" ${u.user_type === 'user' ? 'selected' : ''}>User</option>
+                    <option value="business" ${u.user_type === 'business' ? 'selected' : ''}>Business</option>
+                    <option value="admin" ${u.user_type === 'admin' ? 'selected' : ''}>Admin</option>
+                </select>
+            </td>
+            <td class="hide-sm t-sub">${dayLabel(u.created_at)} ${new Date(u.created_at).getFullYear()}</td>
+            <td>${u.is_banned ? '<span class="chip chip-red">Banned</span>' : '<span class="chip chip-green">Active</span>'}</td>
+            <td><div class="row-actions">
+                <button type="button" class="btn btn-line btn-sm" onclick="viewUserProfile('${esc(u.id)}')">Profile</button>
+                ${u.is_banned
+                    ? `<button type="button" class="btn btn-ok btn-sm" onclick="unbanUser('${esc(u.id)}')">Unban</button>`
+                    : `<button type="button" class="btn btn-danger btn-sm" onclick="banUser('${esc(u.id)}')">Ban</button>`}
+            </div></td>
+        </tr>`).join('') + (rows.length > 300 ? `<tr><td colspan="5" class="empty">Showing the first 300. Search to narrow it down.</td></tr>` : '');
 }
+window.searchUsers = renderUsers;
 
-// Search users
-window.searchUsers = function() {
-    const query = document.getElementById('userSearch').value.toLowerCase();
-    const filtered = allUsers.filter(user =>
-        user.full_name.toLowerCase().includes(query) ||
-        user.email.toLowerCase().includes(query) ||
-        user.id.toLowerCase().includes(query)
-    );
-    displayUsers(filtered);
-};
-
-// Load businesses
+// ------------------------------------------------------------- businesses
 async function loadBusinesses() {
-    const { data: businesses } = await supabase
-        .from('business_profiles')
-        .select('*, profiles(email, full_name)')
-        .order('created_at', { ascending: false });
-
-    const select = document.getElementById('businessSelect');
-    if (businesses && businesses.length > 0) {
-        select.innerHTML = '<option value="">Select a business...</option>' +
-            businesses.map(biz => `
-                <option value="${biz.id}">${biz.business_name} (${biz.token_balance} tokens)</option>
-            `).join('');
-    }
+    const { data } = await supabase.from('business_profiles').select('id, user_id, business_name, token_balance, verified, created_at').order('business_name');
+    allBusinesses = data || [];
+    const select = $('businessSelect');
+    select.innerHTML = '<option value="">Choose a business…</option>' +
+        allBusinesses.map(b => `<option value="${esc(b.id)}">${esc(b.business_name || '(no name)')} · ${fmt(b.token_balance)} tokens</option>`).join('');
 }
 
-// Load listings
-window.loadListings = async function() {
-    const category = document.getElementById('categoryFilter')?.value || '';
-    let query = supabase
+// --------------------------------------------------------------- listings
+async function loadAllListings() {
+    const { data, error } = await supabase
         .from('listings')
-        .select('*, business_profiles(business_name)')
+        .select('id, slug, title, category, status, images, phone, whatsapp, description, view_count, contact_count, created_at, updated_at, business_id, listed_by_name, business_profiles(business_name)')
         .order('created_at', { ascending: false })
-        .limit(50);
-
-    if (category) {
-        query = query.eq('category', category);
+        .limit(5000);
+    if (error) console.error(error);
+    allListings = data || [];
+    const sel = $('categoryFilter');
+    if (sel && sel.options.length === 1) {
+        const present = [...new Set([...CATS, ...allListings.map(l => l.category).filter(Boolean)])];
+        present.forEach(c => sel.insertAdjacentHTML('beforeend', `<option value="${esc(c)}">${esc(catLabel(c))}</option>`));
     }
+    renderListings();
+}
+window.loadListings = async function () { await loadAllListings(); refreshDerived(); };
 
-    const { data: listings } = await query;
+function listingCell(l) {
+    const img = firstImage(l);
+    return `<div style="display:flex;gap:10px;align-items:center;min-width:220px">
+        ${img ? `<img src="${esc(img)}" alt="" class="thumb" loading="lazy">` : '<span class="thumb" aria-hidden="true"></span>'}
+        <div style="min-width:0"><a href="${listingUrl(l)}" target="_blank" rel="noopener" class="t-main" style="color:inherit">${esc(l.title)}</a>
+        <div class="t-sub">${esc(l.business_profiles?.business_name || l.listed_by_name || 'No business linked')}</div></div></div>`;
+}
 
-    const grid = document.getElementById('listingsGrid');
-    if (listings && listings.length > 0) {
-        grid.innerHTML = listings.map(listing => `
-            <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                ${listing.images && listing.images[0] ? `<img src="${listing.images[0]}" alt="${listing.title}" class="w-full h-36 object-cover rounded-lg mb-3">` : ''}
-                <h4 class="font-semibold text-brand-gray mb-1">${listing.title}</h4>
-                <p class="text-sm text-gray-600 mb-2">${listing.business_profiles?.business_name || listing.listed_by_name || ''}</p>
-                <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
-                    <span class="capitalize">${listing.category}</span>
-                    <span class="px-2 py-1 rounded-full ${
-                        listing.status === 'featured' ? 'bg-brand-orange/20 text-[#0A66B2]' :
-                        listing.status === 'boosted' ? 'bg-brand-orange/20 text-[#0A66B2]' :
-                        'bg-green-100 text-green-800'
-                    }">${listing.status}</span>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="editListing('${listing.id}')" class="flex-1 bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/20 text-sm font-medium py-1.5 rounded-lg transition-colors">
-                        Edit
-                    </button>
-                    <button onclick="deleteListing('${listing.id}')" class="flex-1 bg-red-50 text-red-600 hover:bg-red-100 text-sm font-medium py-1.5 rounded-lg transition-colors">
-                        Delete
-                    </button>
-                </div>
-            </div>
-        `).join('');
-    } else {
-        grid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">No listings found</p>';
-    }
+function listingActions(l) {
+    const live = LIVE.includes(l.status);
+    return `<div class="row-actions">
+        <button type="button" class="btn btn-line btn-sm" onclick="editListing('${esc(l.id)}')">Edit</button>
+        ${live
+            ? `<button type="button" class="btn btn-line btn-sm" onclick="setListingStatus('${esc(l.id)}','inactive')">Hide</button>`
+            : `<button type="button" class="btn btn-ok btn-sm" onclick="setListingStatus('${esc(l.id)}','active')">Make live</button>`}
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteListing('${esc(l.id)}')">Delete</button>
+    </div>`;
+}
 
-    const categories = ['jobs', 'events', 'business', 'automotive', 'activities', 'useful-info', 'accommodation'];
-    const categorySelect = document.getElementById('categoryFilter');
-    if (categorySelect && categorySelect.options.length === 1) {
-        categories.forEach(cat => {
-            const option = document.createElement('option');
-            option.value = cat;
-            option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
-            categorySelect.appendChild(option);
-        });
-    }
+function renderListings() {
+    const q = ($('listingSearch')?.value || '').trim().toLowerCase();
+    const cat = $('categoryFilter')?.value || '';
+    const st = $('statusFilter')?.value || '';
+    const rows = allListings.filter(l => (!cat || l.category === cat) && (!st || l.status === st) &&
+        (!q || [l.title, l.listed_by_name, l.business_profiles?.business_name, l.slug].some(v => (v || '').toLowerCase().includes(q))));
+    setText('listingsCount', `${fmt(rows.length)} of ${fmt(allListings.length)} listings`);
+    const tbody = $('listingsGrid');
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">No listings match</td></tr>'; return; }
+    tbody.innerHTML = rows.map(l => `
+        <tr>
+            <td>${listingCell(l)}</td>
+            <td class="hide-sm">${esc(catLabel(l.category))}</td>
+            <td>${statusChip(l.status)}</td>
+            <td class="num hide-sm">${fmt(l.view_count)}</td>
+            <td class="num hide-sm">${fmt(l.contact_count)}</td>
+            <td>${listingActions(l)}</td>
+        </tr>`).join('');
+}
+
+window.setListingStatus = async function (id, status) {
+    const l = allListings.find(x => x.id === id);
+    if (status === 'inactive' && !confirm(`Hide "${l?.title || 'this listing'}"? It disappears from the site until you make it live again.`)) return;
+    const { error } = await supabase.from('listings').update({ status }).eq('id', id);
+    if (error) { alert('Could not change the listing: ' + error.message); return; }
+    if (l) l.status = status;
+    refreshDerived();
 };
 
-// Tab switching
-window.switchTab = function(tab) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+function refreshDerived() {
+    renderListings();
+    loadOverviewStats();
+    loadHealth();
+    loadModeration();
+    loadCategoryChart();
+    loadTopPerformingListings();
+}
 
-    document.getElementById(`${tab}-tab`).classList.add('active');
-    event.target.closest('.sidebar-link').classList.add('active');
+// -------------------------------------------------------------- moderation
+function modRows(kind) {
+    const weekAgo = Date.now() - 7 * 86400000;
+    const live = allListings.filter(l => LIVE.includes(l.status));
+    if (kind === 'new') return allListings.filter(l => new Date(l.created_at) >= weekAgo);
+    if (kind === 'nophoto') return live.filter(l => !firstImage(l));
+    if (kind === 'nocontact') return live.filter(l => !hasContact(l));
+    return allListings.filter(l => !LIVE.includes(l.status));
+}
 
-    const titles = {
-        'overview': 'Overview Dashboard',
-        'analytics': 'Analytics & Traffic',
-        'users': 'User Management',
-        'listings': 'Listing Management',
-        'tokens': 'Token Management',
-        'moderation': 'Content Moderation'
-    };
-    document.getElementById('pageTitle').textContent = titles[tab] || 'Admin Dashboard';
-};
+function loadModeration() {
+    const counts = { new: modRows('new').length, nophoto: modRows('nophoto').length, nocontact: modRows('nocontact').length, hidden: modRows('hidden').length };
+    setText('modNew', `(${counts.new})`); setText('modNoPhoto', `(${counts.nophoto})`);
+    setText('modNoContact', `(${counts.nocontact})`); setText('modHidden', `(${counts.hidden})`);
+    const badge = $('modBadge');
+    badge.textContent = counts.new; badge.hidden = !counts.new;
+    document.querySelectorAll('[data-mod]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mod === modFilter)));
+    const rows = modRows(modFilter);
+    const tbody = $('moderationQueue');
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="4" class="empty">Nothing here. All good.</td></tr>'; return; }
+    tbody.innerHTML = rows.map(l => `
+        <tr>
+            <td>${listingCell(l)}${!hasContact(l) ? '<div class="t-sub" style="color:#B42318;margin-top:4px">No phone or WhatsApp</div>' : ''}</td>
+            <td class="hide-sm t-sub">${ago(l.created_at)}</td>
+            <td>${statusChip(l.status)}</td>
+            <td>${listingActions(l)}</td>
+        </tr>`).join('');
+}
 
-// Change user type
-window.changeUserType = async function(userId, newType, oldType) {
+// ------------------------------------------------------------------- tabs
+const TITLES = { overview: 'Overview', analytics: 'Visitors', users: 'Users', listings: 'Listings', tokens: 'Tokens', moderation: 'Check listings', blog: 'Travel guides' };
+function switchTab(tab) {
+    if (!$(`${tab}-tab`)) return;
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.toggle('active', el.id === `${tab}-tab`));
+    document.querySelectorAll('.adm-nav [data-tab]').forEach(el => {
+        const on = el.dataset.tab === tab;
+        el.classList.toggle('is-active', on);
+        if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
+    setText('pageTitle', TITLES[tab] || 'Admin');
+    history.replaceState(null, '', '#' + tab);
+    if (tab === 'analytics') charts.traffic?.resize();
+    window.scrollTo({ top: 0 });
+}
+window.switchTab = switchTab;
+
+document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-tab]');
+    if (nav) { switchTab(nav.dataset.tab); return; }
+    const go = e.target.closest('[data-goto]');
+    if (go) {
+        if (go.dataset.modPick) modFilter = go.dataset.modPick;
+        loadModeration();
+        switchTab(go.dataset.goto);
+        return;
+    }
+    const mod = e.target.closest('[data-mod]');
+    if (mod) { modFilter = mod.dataset.mod; loadModeration(); }
+});
+document.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-user-type]');
+    if (sel) changeUserType(sel.dataset.userType, sel.value, sel.dataset.old);
+    if (e.target.id === 'trafficPeriod') loadTraffic();
+    if (e.target.id === 'userTypeFilter') renderUsers();
+    if (e.target.id === 'categoryFilter' || e.target.id === 'statusFilter') renderListings();
+});
+document.addEventListener('input', (e) => {
+    if (e.target.id === 'userSearch') renderUsers();
+    if (e.target.id === 'listingSearch') renderListings();
+});
+
+// ----------------------------------------------------------- global search
+const searchBox = $('globalSearch');
+const results = $('searchResults');
+searchBox?.addEventListener('input', () => {
+    const q = searchBox.value.trim().toLowerCase();
+    if (q.length < 2) { results.hidden = true; return; }
+    const has = (...v) => v.some(x => (x || '').toLowerCase().includes(q));
+    const users = allUsers.filter(u => has(u.full_name, u.email, u.phone)).slice(0, 5);
+    const biz = allBusinesses.filter(b => has(b.business_name)).slice(0, 5);
+    const lst = allListings.filter(l => has(l.title, l.listed_by_name, l.slug)).slice(0, 5);
+    const group = (title, items) => items.length ? `<h5>${title}</h5>${items.join('')}` : '';
+    const html = group('Users', users.map(u => `<button type="button" data-open-user="${esc(u.id)}">${esc(u.full_name || u.email)}<small>${esc(u.email)} · ${esc(u.user_type)}</small></button>`)) +
+        group('Businesses', biz.map(b => `<button type="button" data-open-user="${esc(b.user_id)}">${esc(b.business_name)}<small>${fmt(b.token_balance)} tokens${b.verified ? ' · verified' : ''}</small></button>`)) +
+        group('Listings', lst.map(l => `<button type="button" data-open-listing="${esc(l.id)}">${esc(l.title)}<small>${esc(STATUS_LABEL[l.status] || l.status)} · ${esc(catLabel(l.category))}</small></button>`));
+    results.innerHTML = html || '<p class="empty">No matches</p>';
+    results.hidden = false;
+});
+results?.addEventListener('click', (e) => {
+    const u = e.target.closest('[data-open-user]');
+    const l = e.target.closest('[data-open-listing]');
+    if (u) viewUserProfile(u.dataset.openUser);
+    if (l) editListing(l.dataset.openListing);
+    if (u || l) { results.hidden = true; searchBox.value = ''; }
+});
+document.addEventListener('click', (e) => { if (results && !e.target.closest('.adm-search')) results.hidden = true; });
+searchBox?.addEventListener('keydown', (e) => { if (e.key === 'Escape') { results.hidden = true; searchBox.blur(); } });
+
+// --------------------------------------------------------- user actions
+async function changeUserType(userId, newType, oldType) {
     if (newType === oldType) return;
+    if (!confirm(`Change this account from "${oldType}" to "${newType}"?`)) { renderUsers(); return; }
+    const { error } = await supabase.rpc('change_user_type', { target_user_id: userId, new_user_type: newType });
+    if (error) { alert('Could not change the account type: ' + error.message); renderUsers(); return; }
+    await Promise.all([loadUsers(), loadBusinesses()]);
+    loadOverviewStats();
+}
+window.changeUserType = changeUserType;
 
-    if (!confirm(`Are you sure you want to change this user's type from "${oldType}" to "${newType}"?`)) {
-        loadUsers();
-        return;
-    }
-
-    try {
-        const { data, error } = await supabase.rpc('change_user_type', {
-            target_user_id: userId,
-            new_user_type: newType
-        });
-
-        if (error) throw error;
-
-        alert(`User type successfully changed from "${oldType}" to "${newType}"`);
-        await loadUsers();
-        await loadOverviewStats();
-    } catch (error) {
-        console.error('Error changing user type:', error);
-        alert('Error: ' + error.message);
-        loadUsers();
-    }
-};
-
-// Ban user
-window.banUser = async function(userId) {
-    const reason = prompt('Enter ban reason:');
+window.banUser = async function (userId) {
+    const reason = prompt('Why are you banning this user? (kept in the ban record)');
     if (!reason) return;
-
-    try {
-        const { error } = await supabase.rpc('ban_user', {
-            target_user_id: userId,
-            ban_reason: reason,
-            is_permanent: true
-        });
-
-        if (error) throw error;
-        alert('User banned successfully');
-        loadUsers();
-    } catch (error) {
-        alert('Error: ' + error.message);
-    }
+    const { error } = await supabase.rpc('ban_user', { target_user_id: userId, ban_reason: reason, is_permanent: true });
+    if (error) { alert('Could not ban the user: ' + error.message); return; }
+    await loadUsers(); loadHealth();
 };
 
-// Unban user
-window.unbanUser = async function(userId) {
-    try {
-        const { error } = await supabase.rpc('unban_user', {
-            target_user_id: userId
-        });
-
-        if (error) throw error;
-        alert('User unbanned successfully');
-        loadUsers();
-    } catch (error) {
-        alert('Error: ' + error.message);
-    }
+window.unbanUser = async function (userId) {
+    const { error } = await supabase.rpc('unban_user', { target_user_id: userId });
+    if (error) { alert('Could not unban the user: ' + error.message); return; }
+    await loadUsers(); loadHealth();
 };
 
-// Delete listing
-window.deleteListing = async function(listingId) {
-    if (!confirm('Are you sure you want to delete this listing?')) return;
-
-    const reason = prompt('Enter deletion reason:');
-    if (!reason) return;
-
-    try {
-        const { error } = await supabase.rpc('admin_delete_listing', {
-            target_listing_id: listingId,
-            deletion_reason: reason
-        });
-
-        if (error) throw error;
-        alert('Listing deleted successfully');
-        loadListings();
-    } catch (error) {
-        alert('Error: ' + error.message);
-    }
+window.deleteListing = async function (listingId) {
+    const l = allListings.find(x => x.id === listingId);
+    if (!confirm(`Delete "${l?.title || 'this listing'}" for good? This cannot be undone. To take it off the site for now, use Hide instead.`)) return;
+    const { error } = await supabase.rpc('admin_delete_listing', { target_listing_id: listingId, deletion_reason: 'Deleted by admin' });
+    if (error) { alert('Could not delete the listing: ' + error.message); return; }
+    allListings = allListings.filter(x => x.id !== listingId);
+    refreshDerived();
 };
 
-// Grant tokens form
-document.getElementById('grantTokensForm')?.addEventListener('submit', async (e) => {
+// ------------------------------------------------------------------ tokens
+$('grantTokensForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    const businessId = document.getElementById('businessSelect').value;
-    const amount = parseInt(document.getElementById('tokenAmount').value);
-    const reason = document.getElementById('tokenReason').value || 'Admin grant';
-
-    if (!businessId || !amount || amount <= 0) {
-        alert('Please select a business and enter a valid token amount');
-        return;
-    }
-
-    try {
-        // Get business name for confirmation message
-        const { data: business } = await supabase
-            .from('business_profiles')
-            .select('business_name, token_balance')
-            .eq('id', businessId)
-            .single();
-
-        const oldBalance = business.token_balance;
-        const newBalance = oldBalance + amount;
-
-        // Use the RPC function to grant tokens (handles permissions and transactions)
-        const { error } = await supabase.rpc('grant_tokens_to_business', {
-            target_business_id: businessId,
-            token_amount: amount,
-            grant_reason: reason
-        });
-
-        if (error) throw error;
-
-        alert(`Successfully granted ${amount} tokens to ${business.business_name}. New balance: ${newBalance} (was ${oldBalance})`);
-        document.getElementById('grantTokensForm').reset();
-        await loadBusinesses();
-        await loadOverviewStats();
-    } catch (error) {
-        console.error('Error granting tokens:', error);
-        alert('Error: ' + error.message);
-    }
+    const businessId = $('businessSelect').value;
+    const amount = parseInt($('tokenAmount').value, 10);
+    const reason = $('tokenReason').value.trim() || 'Admin grant';
+    if (!businessId || !amount || amount < 1) { alert('Choose a business and enter how many tokens to give.'); return; }
+    const biz = allBusinesses.find(b => b.id === businessId);
+    if (!confirm(`Give ${amount} tokens to ${biz?.business_name || 'this business'}?`)) return;
+    const { data: newBalance, error } = await supabase.rpc('grant_tokens_to_business', { target_business_id: businessId, token_amount: amount, grant_reason: reason });
+    if (error) { alert('Could not give tokens: ' + error.message); return; }
+    alert(`Done. ${biz?.business_name || 'The business'} now has ${fmt(newBalance)} tokens.`);
+    e.target.reset();
+    await loadBusinesses();
+    loadTokenLog();
 });
 
-// Modal functions
-window.openCreateUserModal = function() {
-    document.getElementById('createUserModal').classList.remove('hidden');
+async function loadTokenLog() {
+    const el = $('tokenTransactions');
+    const { data, error } = await supabase.from('token_ledger').select('business_id, delta_tokens, reason, created_at').order('created_at', { ascending: false }).limit(30);
+    if (error) { el.innerHTML = `<li class="empty">Could not load the token log</li>`; return; }
+    if (!data?.length) { el.innerHTML = '<li class="empty">No token changes yet</li>'; return; }
+    const name = (id) => allBusinesses.find(b => b.id === id)?.business_name || 'Unknown business';
+    el.innerHTML = data.map(t => `
+        <li><span class="chip ${t.delta_tokens >= 0 ? 'chip-green' : 'chip-red'}">${t.delta_tokens >= 0 ? '+' : ''}${fmt(t.delta_tokens)}</span>
+        <span><b>${esc(name(t.business_id))}</b> <span class="t-sub">${esc(t.reason || '')}</span></span>
+        <span class="when">${ago(t.created_at)}</span></li>`).join('');
+}
+
+// ------------------------------------------------------------ create user
+window.openCreateUserModal = function () { $('createUserModal').classList.remove('hidden'); $('newUserName').focus(); };
+window.closeCreateUserModal = function () {
+    $('createUserModal').classList.add('hidden');
+    $('createUserForm').reset();
+    $('businessFields').classList.add('hidden');
+};
+window.toggleBusinessFields = function () {
+    $('businessFields').classList.toggle('hidden', $('newUserType').value !== 'business');
 };
 
-window.closeCreateUserModal = function() {
-    document.getElementById('createUserModal').classList.add('hidden');
-    document.getElementById('createUserForm').reset();
-    document.getElementById('businessFields').classList.add('hidden');
-};
+// Creates the account through normal sign-up on a separate client, so the
+// admin stays signed in. The person then gets a link to set their own password.
+const signupClient = createClient(import.meta.env.VITE_SUPABASE_URL || '', import.meta.env.VITE_SUPABASE_ANON_KEY || '', {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'zb-admin-signup' },
+});
+const randomPassword = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('') + 'Aa1!';
 
-window.toggleBusinessFields = function() {
-    const userType = document.getElementById('newUserType').value;
-    const businessFields = document.getElementById('businessFields');
-
-    if (userType === 'business') {
-        businessFields.classList.remove('hidden');
-    } else {
-        businessFields.classList.add('hidden');
-    }
-};
-
-document.getElementById('createUserForm').addEventListener('submit', async (e) => {
+$('createUserForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    const submitBtn = e.target.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Creating...';
-
+    const btn = e.target.querySelector('button[type="submit"]');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Adding…';
     try {
-        const email = document.getElementById('newUserEmail').value;
-        const password = document.getElementById('newUserPassword').value;
-        const fullName = document.getElementById('newUserName').value;
-        const userType = document.getElementById('newUserType').value;
-        const businessName = document.getElementById('newBusinessName').value;
-        const initialTokens = parseInt(document.getElementById('newUserTokens').value) || 0;
+        const email = $('newUserEmail').value.trim();
+        const fullName = $('newUserName').value.trim();
+        const userType = $('newUserType').value;
+        const businessName = $('newBusinessName').value.trim();
+        const extraTokens = parseInt($('newUserTokens').value, 10) || 0;
 
-        const { data, error } = await supabase.rpc('admin_create_user', {
-            p_email: email,
-            p_password: password,
-            p_full_name: fullName,
-            p_user_type: userType,
-            p_business_name: businessName || null,
-            p_initial_tokens: initialTokens
+        const { data, error } = await signupClient.auth.signUp({
+            email,
+            password: randomPassword(),
+            options: {
+                data: { full_name: fullName, user_type: userType === 'business' ? 'business' : 'user', business_name: businessName || fullName },
+                emailRedirectTo: location.origin + '/auth/login.html',
+            },
         });
-
         if (error) throw error;
+        const newId = data.user?.id;
+        if (!newId || (data.user.identities && data.user.identities.length === 0)) throw new Error('An account with this email already exists.');
 
-        alert(data.message);
+        await signupClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/auth/reset-password.html' });
+
+        if (userType === 'admin') {
+            const { error: e2 } = await supabase.rpc('change_user_type', { target_user_id: newId, new_user_type: 'admin' });
+            if (e2) throw new Error('Account created, but making it an admin failed: ' + e2.message);
+        }
+        if (userType === 'business' && extraTokens > 0) {
+            const { data: bp } = await supabase.from('business_profiles').select('id').eq('user_id', newId).maybeSingle();
+            if (bp) await supabase.rpc('grant_tokens_to_business', { target_business_id: bp.id, token_amount: extraTokens, grant_reason: 'Starting tokens from admin' });
+        }
+
+        alert(`Added ${fullName}. They will get an email to confirm the account and one to set a password.`);
         closeCreateUserModal();
-        await loadUsers();
-        await loadOverviewStats();
-
-        if (userType === 'business') {
-            await loadBusinesses();
-        }
-    } catch (error) {
-        console.error('Error creating user:', error);
-        alert('Error: ' + error.message);
+        await Promise.all([loadUsers(), loadBusinesses()]);
+        loadOverviewStats(); loadRecentActivity();
+    } catch (err) {
+        alert('Could not add the user: ' + err.message);
     } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
+        btn.disabled = false; btn.textContent = label;
     }
 });
 
+// ------------------------------------------------------- money and leads
 async function loadEnhancedAnalytics() {
-    try {
-        const { data: revenue } = await supabase.rpc('get_revenue_analytics', { p_days: 30 });
-        const { data: insights } = await supabase.rpc('get_platform_insights');
-
-        if (revenue) {
-            document.getElementById('totalRevenue').textContent = `$${revenue.completed_revenue.toFixed(2)}`;
-            document.getElementById('tokenSales').textContent = revenue.token_sales_count;
-            document.getElementById('avgPurchase').textContent = `$${revenue.avg_purchase_value} avg`;
-        }
-
-        if (insights) {
-            document.getElementById('totalReviews').textContent = insights.engagement.total_reviews;
-            document.getElementById('avgRating').textContent = `${insights.engagement.avg_rating} avg rating`;
-            document.getElementById('totalMessages').textContent = insights.engagement.total_messages;
-        }
-    } catch (error) {
-        console.error('Error loading enhanced analytics:', error);
-    }
+    const { data: rev, error } = await supabase.rpc('get_revenue_analytics', { p_days: 30 });
+    if (error || !rev || rev.paid_tzs === undefined) { setText('totalRevenue', '–'); setText('avgPurchase', 'Available after the database update'); return; }
+    setText('totalRevenue', 'TZS ' + fmt(rev.paid_tzs));
+    setText('avgPurchase', rev.paid_count
+        ? `${fmt(rev.paid_count)} payments · ${fmt(rev.tokens_sold)} tokens sold`
+        : 'No paid top-ups. M-Pesa payments are switched off.');
 }
 
-async function loadTopPerformingListings() {
-    try {
-        const { data: listings, error } = await supabase.rpc('get_listing_performance', { p_limit: 10 });
-
-        if (error) throw error;
-
-        const container = document.getElementById('topListings');
-
-        if (listings && listings.length > 0) {
-            container.innerHTML = `
-                <table class="w-full">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Business</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Views</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contacts</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reviews</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rating</th>
-                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        ${listings.map(listing => `
-                            <tr>
-                                <td class="px-4 py-3 text-sm font-medium text-gray-900">${listing.title}</td>
-                                <td class="px-4 py-3 text-sm text-gray-600">${listing.business_name}</td>
-                                <td class="px-4 py-3 text-sm text-gray-600">${listing.view_count}</td>
-                                <td class="px-4 py-3 text-sm text-gray-600">${listing.contact_count}</td>
-                                <td class="px-4 py-3 text-sm text-gray-600">${listing.review_count}</td>
-                                <td class="px-4 py-3 text-sm text-gray-600">${Number(listing.avg_rating).toFixed(1)}</td>
-                                <td class="px-4 py-3">
-                                    <span class="px-2 py-1 text-xs rounded-full ${
-                                        listing.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
-                                    }">${listing.status}</span>
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            `;
-        } else {
-            container.innerHTML = '<p class="text-gray-500 text-center py-8">No listings found</p>';
-        }
-    } catch (error) {
-        console.error('Error loading top listings:', error);
-        document.getElementById('topListings').innerHTML = '<p class="text-red-500 text-center py-8">Error loading listings</p>';
-    }
+function loadTopPerformingListings() {
+    const rows = [...allListings].filter(l => (l.view_count || 0) + (l.contact_count || 0) > 0)
+        .sort((a, b) => (b.contact_count || 0) - (a.contact_count || 0) || (b.view_count || 0) - (a.view_count || 0)).slice(0, 10);
+    const el = $('topListings');
+    if (!rows.length) { el.innerHTML = '<p class="empty">No views or leads yet. Business page views are counted since 30 Nov 2026.</p>'; return; }
+    el.innerHTML = `<table class="tbl"><thead><tr><th>Listing</th><th class="num">Views</th><th class="num">Leads</th></tr></thead><tbody>
+        ${rows.map(l => `<tr><td>${listingCell(l)}</td><td class="num">${fmt(l.view_count)}</td><td class="num">${fmt(l.contact_count)}</td></tr>`).join('')}
+    </tbody></table>`;
 }
 
-window.exportData = async function(type) {
-    try {
-        let data, filename;
-
-        switch(type) {
-            case 'users':
-                const { data: users } = await supabase
-                    .from('profiles')
-                    .select('id, email, full_name, user_type, created_at');
-                data = users;
-                filename = 'users_export.csv';
-                break;
-            case 'businesses':
-                const { data: businesses } = await supabase
-                    .from('business_profiles')
-                    .select('*, profiles!inner(email, full_name)');
-                data = businesses;
-                filename = 'businesses_export.csv';
-                break;
-            case 'listings':
-                const { data: listings } = await supabase
-                    .from('listings')
-                    .select('*, business_profiles!inner(business_name)');
-                data = listings;
-                filename = 'listings_export.csv';
-                break;
-        }
-
-        if (!data || data.length === 0) {
-            alert('No data to export');
-            return;
-        }
-
-        const csv = convertToCSV(data);
-        downloadCSV(csv, filename);
-        alert('Data exported successfully!');
-    } catch (error) {
-        console.error('Error exporting data:', error);
-        alert('Error exporting data: ' + error.message);
+// ----------------------------------------------------------------- export
+window.exportData = async function (type) {
+    let rows, filename;
+    if (type === 'users') {
+        rows = allUsers.map(u => ({ id: u.id, name: u.full_name, email: u.email, phone: u.phone, type: u.user_type, banned: u.is_banned, joined: u.created_at }));
+        filename = 'zanzibiz-users.csv';
+    } else if (type === 'businesses') {
+        rows = allBusinesses.map(b => ({ id: b.id, name: b.business_name, tokens: b.token_balance, verified: b.verified, created: b.created_at }));
+        filename = 'zanzibiz-businesses.csv';
+    } else {
+        rows = allListings.map(l => ({ id: l.id, title: l.title, business: l.business_profiles?.business_name || l.listed_by_name, category: l.category, status: l.status, phone: l.phone, whatsapp: l.whatsapp, views: l.view_count, leads: l.contact_count, url: 'https://zanzibiz.com' + listingUrl(l), created: l.created_at }));
+        filename = 'zanzibiz-listings.csv';
     }
+    if (!rows.length) { alert('Nothing to export'); return; }
+    downloadCSV(convertToCSV(rows), filename);
 };
 
 function convertToCSV(data) {
     const headers = Object.keys(data[0]);
-    const csvRows = [headers.join(',')];
-
-    for (const row of data) {
-        const values = headers.map(header => {
-            const value = row[header];
-            return typeof value === 'object' ? JSON.stringify(value) : value;
-        });
-        csvRows.push(values.join(','));
-    }
-
-    return csvRows.join('\n');
+    const cell = (v) => {
+        let s = v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+        if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formulas
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    return [headers.join(','), ...data.map(r => headers.map(h => cell(r[h])).join(','))].join('\n');
 }
 
 function downloadCSV(csv, filename) {
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.setAttribute('hidden', '');
-    a.setAttribute('href', url);
-    a.setAttribute('download', filename);
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: filename, hidden: true });
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
 }
 
 // Blog Management Functions
@@ -861,7 +700,8 @@ async function loadBlogPosts() {
 
         if (error) throw error;
 
-        displayBlogPosts(posts || []);
+        _blogCache = posts || [];
+        displayBlogPosts(_blogCache);
     } catch (error) {
         console.error('Error loading blog posts:', error);
         alert('Error loading guides: ' + error.message);
@@ -870,51 +710,36 @@ async function loadBlogPosts() {
 
 function displayBlogPosts(posts) {
     const container = document.getElementById('blogPostsList');
-
-    if (posts.length === 0) {
-        container.innerHTML = '<p class="text-gray-500 text-center py-8">No guides found</p>';
+    const q = (document.getElementById('blogSearchInput')?.value || '').trim().toLowerCase();
+    const rows = q ? posts.filter(p => [p.title, p.excerpt, p.category].some(v => (v || '').toLowerCase().includes(q))) : posts;
+    if (rows.length === 0) {
+        container.innerHTML = '<p class="empty">No guides found</p>';
         return;
     }
-
-    container.innerHTML = posts.map(post => `
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
-            <div class="flex items-start justify-between">
-                <div class="flex-1">
-                    <div class="flex items-center space-x-3 mb-2">
-                        <h4 class="font-semibold text-lg text-brand-gray">${post.title}</h4>
-                        <span class="px-2 py-1 text-xs rounded-full ${post.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
-                            ${post.status}
-                        </span>
-                        ${post.category ? `<span class="px-2 py-1 text-xs rounded-full bg-brand-teal/10 text-brand-teal capitalize">${post.category}</span>` : ''}
-                    </div>
-                    <p class="text-gray-600 text-sm mb-3 line-clamp-2">${post.excerpt || 'No summary'}</p>
-                    <div class="flex items-center space-x-4 text-sm text-gray-500">
-                        <span>Views: ${post.view_count || 0}</span>
-                        ${post.tags && post.tags.length > 0 ? `<span>Tags: ${post.tags.slice(0, 3).join(', ')}</span>` : ''}
-                    </div>
+    container.innerHTML = rows.map(post => `
+        <article style="display:flex;gap:14px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:14px 16px">
+            <div style="min-width:0">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px">
+                    <h4 style="margin:0;font-size:17px">${esc(post.title)}</h4>
+                    <span class="chip ${post.status === 'published' ? 'chip-green' : 'chip-yellow'}">${post.status === 'published' ? 'Published' : 'Draft'}</span>
+                    ${post.category ? `<span class="chip">${esc(post.category)}</span>` : ''}
                 </div>
-                <div class="flex items-center space-x-2 ml-4">
-                    <a href="/travel-guide/${post.slug}" target="_blank" class="p-2 text-brand-teal hover:bg-brand-teal/10 rounded-lg transition-colors" title="View">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                        </svg>
-                    </a>
-                    <button onclick="editBlogPost('${post.id}')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Edit">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                        </svg>
-                    </button>
-                    <button onclick="deleteBlogPost('${post.id}', '${post.title.replace(/'/g, "\\'")}')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Delete">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                        </svg>
-                    </button>
-                </div>
+                <p class="t-sub" style="margin:0 0 6px">${esc(post.excerpt || 'No summary')}</p>
+                <p class="t-sub" style="margin:0">${fmt(post.view_count)} views${post.tags && post.tags.length ? ' · ' + esc(post.tags.slice(0, 3).join(', ')) : ''}</p>
             </div>
-        </div>
-    `).join('');
+            <div class="row-actions" style="flex-shrink:0">
+                <a class="btn btn-line btn-sm" href="/travel-guide/${encodeURIComponent(post.slug || '')}" target="_blank" rel="noopener">View</a>
+                <button type="button" class="btn btn-line btn-sm" onclick="editBlogPost('${esc(post.id)}')">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-post="${esc(post.id)}" data-title="${esc(post.title)}">Delete</button>
+            </div>
+        </article>`).join('');
 }
+let _blogCache = [];
+document.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-del-post]');
+    if (d) deleteBlogPost(d.dataset.delPost, d.dataset.title);
+});
+document.getElementById('blogSearchInput')?.addEventListener('input', () => displayBlogPosts(_blogCache));
 
 window.openCreatePostModal = function() {
     currentEditingPostId = null;
@@ -1124,7 +949,7 @@ window.deleteBlogPost = async function(postId, title) {
 
         if (error) throw error;
 
-        alert('Guide deleted successfully');
+        alert('Guide deleted');
         loadBlogPosts();
     } catch (error) {
         console.error('Error deleting post:', error);
@@ -1374,7 +1199,7 @@ document.getElementById('blogPostForm')?.addEventListener('submit', async (e) =>
                 .eq('id', postId);
 
             if (error) throw error;
-            alert('Guide updated successfully!');
+            alert('Guide updated ');
         } else {
             postData.slug = generateSlug(title) + '-' + Date.now();
             const user = await getCurrentUser();
@@ -1385,7 +1210,7 @@ document.getElementById('blogPostForm')?.addEventListener('submit', async (e) =>
                 .insert([postData]);
 
             if (error) throw error;
-            alert('Guide created successfully!');
+            alert('Guide created ');
         }
 
         closeBlogPostModal();
@@ -1566,7 +1391,7 @@ document.getElementById('editListingForm')?.addEventListener('submit', async (e)
 
         if (error) throw error;
 
-        alert('Listing updated successfully!');
+        alert('Listing updated ');
         closeEditListingModal();
         await loadListings();
     } catch (error) {
@@ -1661,7 +1486,7 @@ document.getElementById('editUserProfileForm')?.addEventListener('submit', async
             }
         }
 
-        alert('User profile updated successfully!');
+        alert('User profile updated ');
         closeUserProfileModal();
         await loadUsers();
     } catch (error) {
@@ -1855,7 +1680,7 @@ document.getElementById('createListingForm')?.addEventListener('submit', async (
         const { error } = await supabase.from('listings').insert([listingData]);
         if (error) throw error;
 
-        alert('Listing created successfully!');
+        alert('Listing created ');
         closeCreateListingModal();
         await loadListings();
     } catch (error) {
