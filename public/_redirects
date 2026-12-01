@@ -45,3 +45,4 @@
 /listing-rules /listing-rules.html 200
 /webstart /webstart.html 200
 /zanzistory /zanzistory.html 200
+/zanzistory/:ep /zanzistory/:ep.html 200
