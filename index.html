@@ -1285,6 +1285,7 @@
         import { supabase, getBoostedListings, getRegularListings, getListingsCount, getListings, signOut } from './lib/supabase.js';
         import { initPWA } from './lib/pwa.js';
         import { initLanguage, setLanguage, getCurrentLanguage, t } from './lib/i18n.js';
+        import { gaEvent } from './lib/ga.js';
 
         // Ensure DOM is ready before initializing
         function initializeApp() {
@@ -1951,6 +1952,11 @@
             const location = document.getElementById('locationSelect').value;
 
             if (!query && !location) return;
+            const searchKey = `${query}|${location}`;
+            if (searchKey !== window.__zbLastSearch) {
+                window.__zbLastSearch = searchKey;
+                gaEvent('search', { search_term: query.trim().slice(0, 100), area: location || '' });
+            }
 
             // Hide category results, show search results
             document.getElementById('categoryResultsSection').style.display = 'none';

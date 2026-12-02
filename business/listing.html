@@ -273,6 +273,7 @@
     <script type="module">
         import { createClient } from '@supabase/supabase-js';
         import { statsAllowed, whenStatsAllowed } from '/lib/consent.js';
+        import { gaEvent } from '/lib/ga.js';
 
         const supabase = createClient(
             import.meta.env.VITE_SUPABASE_URL,
@@ -747,6 +748,11 @@
                 if (!kind || tapped.has(kind) || !statsAllowed()) return;
                 tapped.add(kind);
                 supabase.rpc('increment_contact_count', { listing_uuid: l.id }).then(() => {}, () => {});
+                gaEvent('contact_click', {
+                    method: { wa: 'whatsapp', tel: 'call', mail: 'email', web: 'website' }[kind],
+                    category: l.category || '',
+                    business: (l.slug || l.title || '').slice(0, 100),
+                });
             });
         }
 
