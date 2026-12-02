@@ -1,0 +1,484 @@
+{
+  "_help": "ZanziStory cast, transcribed from the character sheets in public/zanzistory/cast/sheets/. scripts/vite-zanzistory.mjs renders <!--zs:cast--> on zanzistory.html from this file (groups in this order, characters in file order; 'featured': true renders a wide splash card with the quote in a balloon; 'balloon': 'low' puts that balloon beside the head instead of top-right, for art with no sky above the head). A character without its own sheet can point 'sheet' at another image (e.g. a comic page) with 'sheetLabel'. Images: public/zanzistory/cast/<slug>.webp (3:4 portrait, 600x800), <slug>-face.webp (320x320), sheets/<slug>.webp (full sheet). 'unsure': true marks anything inferred rather than read off a sheet; 'unsureAbout' says what.",
+  "series": {
+    "title": "Mfalme wa Mawimbi",
+    "titleEn": "The King of the Waves",
+    "hub": "ZanziStory",
+    "notes": "Terms used on the sheets: Breakers / the Break (forces that tear the ocean's balance apart), fractures, Tide Kings, the Spiral Door, the Curse of Kivuli, Zanzians (the human people), Deepwatch Hold, the Mzimu Coast. Named on sheets but with no sheet of their own: Jabari, Neema, Asha. Kivuli wa Bahari has no sheet; his card is cropped from Issue 1, page 13.",
+    "hook": "Where I come from, the ocean is not water. It is memory. It is life. It is danger. And now... it is calling.",
+    "hookSource": "Issue 1, page 1 narration (Amani)"
+  },
+  "groups": [
+    {
+      "id": "heroes",
+      "name": "The hero and his allies",
+      "blurb": "The one the cowrie shell chose, and the people who stand with him."
+    },
+    {
+      "id": "villains",
+      "name": "The villain",
+      "blurb": "Born from betrayal. Forged by darkness. Returned for vengeance."
+    },
+    {
+      "id": "spirits",
+      "name": "Spirits of the deep",
+      "blurb": "Old as the tides. Not friends, not enemies. They answer to the balance.",
+      "unsure": true,
+      "unsureAbout": "Grouping is ours; the sheets call them a Tide King, a sea witch, guardians, a current-being and an entity."
+    },
+    {
+      "id": "hunters",
+      "name": "The Breaker Hunters",
+      "blurb": "They hunt the Breakers: forces that tear the ocean's balance apart.",
+      "unsure": true,
+      "unsureAbout": "Faction is on the sheets; whether they fight beside Amani is not stated (Senzi 'respects Amani after seeing his endurance')."
+    }
+  ],
+  "characters": [
+    {
+      "slug": "amani",
+      "group": "heroes",
+      "name": "Amani Juma",
+      "swahili": "Mfalme wa Mawimbi",
+      "title": "King of the Waves",
+      "role": "Protector of the ocean realm",
+      "line": "A Jambiani freediver chosen by a glowing cowrie shell to guard Zanzibar's seas.",
+      "quote": "I am the ocean's voice. I am its will. I am Mfalme wa Mawimbi.",
+      "about": "Amani Juma grew up in a fishing village near Jambiani, raised on his grandfather's stories of the Mfalme wa Mawimbi, the guardian spirit of the island's seas. A marine biologist and freediver, he finds a glowing cowrie shell on the reef, and the ancient sea guardians choose him. He becomes the new Mfalme wa Mawimbi: the living link between the ocean and its people, sworn to protect the seas and keep the balance between life and depth.",
+      "facts": {
+        "Home": "Near Jambiani, Zanzibar",
+        "Origin": "Chosen by the cowrie shell",
+        "Weapon": "The Wave Trident",
+        "Height": "6'1\" (185 cm)"
+      },
+      "traits": [
+        "Hydrokinesis: shapes water in all forms",
+        "Ocean sense and healing waters",
+        "Bond of the Deep: speaks with sea creatures"
+      ],
+      "palette": [
+        "#1B2F5A",
+        "#1F6E7A",
+        "#8FD0E8",
+        "#D9A441",
+        "#C9B08A",
+        "#0B0D12"
+      ],
+      "featured": true,
+      "balloon": "low"
+    },
+    {
+      "slug": "kito",
+      "group": "heroes",
+      "name": "Kito",
+      "title": "The Wave Dancer",
+      "role": "Tactician · Mover · Strategist",
+      "line": "Reads the water like a map. He doesn't seek power, he seeks position.",
+      "quote": "I don't fight the water... I move with it.",
+      "about": "Quick-minded and agile, Kito reads the water like a map. While others command or sense, Kito directs. His knowledge of tides, currents and movement makes him the team's strategic advantage. Calm, observant and analytical: he thinks three steps ahead.",
+      "facts": {
+        "Age": "16",
+        "Village": "Mzimu Coast",
+        "Weapon": "Tide staff",
+        "Weakness": "Overthinks under pressure"
+      },
+      "traits": [
+        "Strategy, agility, tide control",
+        "Close friend of Amani",
+        "Mzee Bahari's student of discipline and flow"
+      ],
+      "palette": [
+        "#2C7A93",
+        "#13324A",
+        "#7A4F2A",
+        "#5A3A22",
+        "#D8B98C"
+      ]
+    },
+    {
+      "slug": "zuri",
+      "group": "heroes",
+      "name": "Zuri",
+      "title": "Healer of the Tides",
+      "role": "Healer · Herbalist · Spirit sense",
+      "line": "A Stone Town herbalist who can feel when the ocean's balance is disturbed.",
+      "quote": "The ocean remembers. It is not the water you must fear... but the hunger that moves it.",
+      "about": "Raised by her grandmother, a respected herbalist and keeper of ancient sea knowledge, Zuri could sense from a young age when the balance of the ocean was disturbed. She travels across the island helping those in need and watching for signs of the spirits. Calm, wise and intuitive, she speaks with purpose and rarely raises her voice.",
+      "facts": {
+        "Affiliation": "Guardians of the Tide (ally)",
+        "Home": "Stone Town, Zanzibar",
+        "Age": "Mid 20s",
+        "Height": "168 cm"
+      },
+      "traits": [
+        "Herbs, rituals and the unseen world",
+        "Calm and intuitive",
+        "Ally to the Guardians"
+      ],
+      "palette": [
+        "#24402A",
+        "#4E6B3A",
+        "#7A4A2A",
+        "#C8B48C",
+        "#EFE6D2",
+        "#B86A3A",
+        "#5E3B6E",
+        "#2E4A63"
+      ],
+      "unsure": true,
+      "unsureAbout": "Vela's sheet labels a jellyfish-like silhouette 'Zuri', which does not match Zuri's own sheet."
+    },
+    {
+      "slug": "mzee-bahari",
+      "group": "heroes",
+      "name": "Mzee Bahari",
+      "title": "Keeper of Tides",
+      "role": "Mentor · Guide · Keeper",
+      "line": "A former fisherman the sea once chose. He refused to control it, and chose to understand it.",
+      "quote": "The tide does not rush... yet it reaches all shores.",
+      "about": "Mzee Bahari is an ancient sage of the ocean, a man who has lived in harmony with the tides for decades. He does not seek power, for he knows true strength is in balance. A former fisherman once chosen by the sea, he refused to control the ocean and chose instead to understand it. He does not command the ocean. He listens. And so, it listens to him.",
+      "facts": {
+        "Origin": "Jambiani, Zanzibar",
+        "Age": "Unknown (60s to 80s)",
+        "Alignment": "Balance",
+        "Staff": "Hiari, carved from driftwood"
+      },
+      "traits": [
+        "Patient; speaks only when necessary",
+        "Sees beyond the surface",
+        "Believes in balance over victory"
+      ],
+      "palette": [
+        "#D9C2A0",
+        "#8A6A45",
+        "#3E3A36",
+        "#2E5A78",
+        "#8FA8B8",
+        "#2A2622",
+        "#F4F1EA"
+      ],
+      "unsure": true,
+      "unsureAbout": "May fill the role of 'Captain Zanzi' (retired fisherman, guide) in the concept; not stated."
+    },
+    {
+      "slug": "kivuli-wa-bahari",
+      "group": "villains",
+      "featured": true,
+      "name": "Kivuli wa Bahari",
+      "title": "The Shadow of the Sea",
+      "role": "Villain",
+      "line": "A dark spirit made from centuries of sunken ships and drowned greed. He wants Zanzibar drowned in eternal night.",
+      "quote": "Zanzibar will drown... and be reborn.",
+      "about": "Born from betrayal. Forged by darkness. Returned for vengeance. Kivuli wa Bahari is a dark spirit created from centuries of sunken ships and drowned greed. He controls black water and raises ghost pirates from the wrecks, and he wants to drown Zanzibar in eternal night. In Issue 1 he rises from a trench of shipwrecks for the first time in centuries.",
+      "facts": {
+        "Commands": "Black water and ghost pirates",
+        "First seen": "Issue 1"
+      },
+      "traits": [
+        "Controls black water",
+        "Raises ghost pirates",
+        "Rose from a trench of shipwrecks"
+      ],
+      "sheet": "/zanzistory/ep-1/13.webp",
+      "sheetW": 1024,
+      "sheetH": 1535,
+      "sheetLabel": "Issue 1, page 13 (no character sheet yet)",
+      "palette": [
+        "#0A0F1A",
+        "#1C2A44",
+        "#4A6A9A",
+        "#BFD4F0"
+      ],
+      "unsure": true,
+      "unsureAbout": "No character sheet. Portrait is cropped from Issue 1, page 13; description from the series concept and Issue 1."
+    },
+    {
+      "slug": "moro",
+      "group": "spirits",
+      "name": "Moro wa Bahari",
+      "title": "The First Tide King",
+      "role": "Ruler of the ancient ocean · Keeper of memory and current",
+      "line": "Born when the ocean and the stars spoke as one. He waits for those the ocean calls.",
+      "quote": "I was here when the ocean dreamed. I will be here when it awakens. Balance is not a gift. It is a promise.",
+      "about": "Moro is the first of the Tide Kings, born when the ocean and the stars spoke as one. He remembers every wave, every war, every promise. He does not seek power. He protects balance. Ancient beyond time, guardian of the balance between sea and sky, bound to the Spiral Door, he seeks the Chosen when fractures rise.",
+      "facts": {
+        "Height": "About 12 m (variable)",
+        "Bound to": "The Spiral Door"
+      },
+      "traits": [
+        "Tide command",
+        "Memory vision: sees all that has been",
+        "Senses fractures in reality"
+      ],
+      "palette": [
+        "#0F1E3A",
+        "#1E3A5E",
+        "#3E6E9E",
+        "#4A9AD0",
+        "#C9993E"
+      ]
+    },
+    {
+      "slug": "mchawi-wa-mawimbi",
+      "group": "spirits",
+      "name": "Mchawi wa Mawimbi",
+      "title": "The Witch of the Tides",
+      "role": "Ancient sea witch · Keeper of balance · Enforcer of oceanic law",
+      "line": "The will of the ocean made flesh. She rises when the balance is threatened.",
+      "quote": "The tide is not yours to command, Guardian. It is older than blood, and deeper than pride.",
+      "about": "The will of the ocean made flesh, she exists between the physical world and the spirit ocean and rises when the balance is threatened. Calm, regal and intimidating, she speaks in riddles and truths. A protector, but merciless to those who corrupt the balance. Her staff, Fimbo la Mawimbi, is carved from ancient coral and bone.",
+      "facts": {
+        "Alignment": "Neutral, protector of the natural order",
+        "Realm": "Between tide and depths",
+        "Height": "About 2.6 m (8'6\")",
+        "Staff": "Fimbo la Mawimbi (the Tide Staff)"
+      },
+      "traits": [
+        "Tide mastery and tide walking",
+        "Summons sea spirits and storms",
+        "Can bind or unleash the Curse of Kivuli"
+      ],
+      "palette": [
+        "#0B1422",
+        "#12283A",
+        "#3A86B0",
+        "#7EC4D8",
+        "#E0B08A",
+        "#7A4A2A",
+        "#1A1410"
+      ],
+      "unsure": true,
+      "unsureAbout": "Her sheet calls her neutral. The concept's villain 'Mama Pwani' is also an ancient sea witch who controls tides; whether they are the same character is not stated."
+    },
+    {
+      "slug": "naia",
+      "group": "spirits",
+      "name": "Naia",
+      "title": "Guardian of the Shallows",
+      "role": "Protector · Listener · Keeper of memory · Mediator",
+      "line": "One of the ancient guardians of the Shallows, keeper of the balance between life and memory.",
+      "quote": "We do not rule the shallows. We remember how to live with them.",
+      "about": "Naia is one of the ancient guardians of the Shallows. She protects the balance between life, memory, and the currents that connect all things. Calm, wise, observant, bounded but fair.",
+      "facts": {
+        "Height": "about 2.7 m (8'10\")",
+        "Nature": "Calm, wise, observant"
+      },
+      "traits": [
+        "Water shaping: shields and living forms",
+        "Reads memory in water and coral",
+        "Heals and restores balance"
+      ],
+      "palette": [
+        "#7ED6C7",
+        "#34C6D4",
+        "#1B4F6F",
+        "#FF8EA7",
+        "#FFD37A",
+        "#E6F7FF"
+      ],
+      "unsure": true,
+      "unsureAbout": "Placed with the spirits; she also appears in the team line-ups on Khali's and Vela's sheets, so she may be one of Amani's allies."
+    },
+    {
+      "slug": "coral-bride",
+      "group": "spirits",
+      "name": "Coral Bride",
+      "swahili": "Mchawi wa Miamba",
+      "title": "Keeper of Those the Ocean Remembers",
+      "role": "Spirit of lost souls and sea memory",
+      "line": "Formed from those who never returned from the sea. Not a villain: the love that remains.",
+      "about": "The Coral Bride is the living embodiment of lost souls and unspoken memories of the sea: a collective spirit formed from the emotions and essence of those who never returned. She preserves their stories within the coral, not as prisoners, but as family. She is not the enemy. She represents the past, the love that remains, and the stories the ocean refuses to forget.",
+      "facts": {
+        "Height": "About 3.2 m",
+        "Bound to": "Coral reefs and deep ocean zones"
+      },
+      "traits": [
+        "Shows memories through water and coral",
+        "Turns lost souls into living reef",
+        "Cannot force a choice or change fate"
+      ],
+      "palette": [
+        "#E2585E",
+        "#F29A7A",
+        "#EE9AAE",
+        "#2FB8C8",
+        "#2D4A9A",
+        "#8A4FB0"
+      ]
+    },
+    {
+      "slug": "toro",
+      "group": "spirits",
+      "name": "Toro",
+      "title": "Current Runner",
+      "role": "Scout · Messenger · Early warning",
+      "line": "A being of living current. He moves first; others prepare.",
+      "quote": "I don't speak to comfort. I speak to warn.",
+      "about": "Toro is a being made of compressed motion and oceanic energy. He moves faster than the eye can follow, carrying messages across domains and watching for shifts in the currents. When something changes in the deep, Toro is the first to know.",
+      "facts": {
+        "Height": "7'2\"",
+        "Voice": "Quick. Sharp. Unwavering."
+      },
+      "traits": [
+        "Blunt, direct, protective",
+        "Distrustful of outsiders",
+        "Values speed, truth and precision"
+      ],
+      "palette": [
+        "#00E6FF",
+        "#0077CC",
+        "#0A1A2E",
+        "#FFFFFF"
+      ],
+      "unsure": true,
+      "unsureAbout": "The silhouette labelled Toro on Khali's and Vela's sheets is a heavy, turtle-like figure, not the current-being on Toro's own sheet."
+    },
+    {
+      "slug": "vela",
+      "group": "spirits",
+      "name": "Vela",
+      "title": "Keeper of Fractures",
+      "role": "Ancient entity of broken currents",
+      "line": "Born from the moments the ocean was split, wounded or betrayed. Not evil. Not good. Consequence.",
+      "quote": "I do not break. I remember what broke.",
+      "about": "Vela is the Keeper of Fractures, an ancient entity born from the moments the ocean was split, wounded, or betrayed. Vela does not seek war, but exists within its aftermath. They watch. They remember. They decide. Vela is not evil. Vela is not good. Vela is consequence, and protects the truth of what breaks worlds.",
+      "facts": {
+        "Alignment": "Chaotic neutral",
+        "Domain": "Fractured zones, broken currents, unstable realms"
+      },
+      "traits": [
+        "Fracture sense and rift walk",
+        "Echo memory",
+        "A touch that can stabilise, or unravel"
+      ],
+      "palette": [
+        "#1A1A33",
+        "#1E2A8A",
+        "#7A5CF0",
+        "#5A5E78",
+        "#E6E0FA"
+      ]
+    },
+    {
+      "slug": "khali",
+      "group": "hunters",
+      "unsure": true,
+      "unsureAbout": "His title is Breaker Hunter, but his sheet says he belongs to no tribe or realm.",
+      "name": "Khali",
+      "title": "Breaker Hunter",
+      "role": "Enforcer · Frontline eliminator",
+      "line": "He hunts what others fear. He breaks what should not exist.",
+      "quote": "The ocean does not forgive.",
+      "about": "Khali travels the deep between realms hunting Breakers: entities or forces that tear the ocean's balance apart. Armed with a current-forged spear and unmatched speed, he strikes without hesitation. He is not a hero, and not a villain. He is the ocean's answer to chaos. He belongs to no tribe or realm, answers only to the ocean's balance, and appears when the Break threatens to tear the depths apart.",
+      "facts": {
+        "Origin": "Driftborn, unknown waters",
+        "Age": "Late 20s to early 30s",
+        "Height": "6'7\" (201 cm)",
+        "Weapon": "Current-forged spear"
+      },
+      "traits": [
+        "Fiercely focused; acts first",
+        "Ruthless toward threats",
+        "Haunted by past losses"
+      ],
+      "palette": [
+        "#14304F",
+        "#2F5C8A",
+        "#9A5A32",
+        "#4A3A2A",
+        "#5B5F63",
+        "#E6DCC8",
+        "#1F6E6A"
+      ]
+    },
+    {
+      "slug": "luka",
+      "group": "hunters",
+      "name": "Luka",
+      "title": "Breaker Hunter · Scout",
+      "role": "Scout · Recon specialist",
+      "line": "The fastest and youngest of the Breaker Hunters. Never once caught on a mission.",
+      "quote": "I move before the current thinks. That's how I stay alive.",
+      "about": "Luka is the fastest and youngest of the Breaker Hunters. Raised in the deep trenches, he learned to move with the currents, vanish in the shadows, and strike before enemies can react. Fearless, curious and always one step ahead, he believes knowledge is the greatest weapon.",
+      "facts": {
+        "Species": "Zanzian (human)",
+        "Age": "19",
+        "Height": "5'9\" (175 cm)",
+        "Weapon": "Twin current-daggers and line launcher"
+      },
+      "traits": [
+        "Lightning fast",
+        "Collects maps, relics and forgotten tech",
+        "Speaks very little in big groups"
+      ],
+      "palette": [
+        "#0F2C4A",
+        "#1F8A8A",
+        "#6E6E6E",
+        "#D6C6A0",
+        "#5A4128",
+        "#38C6E8"
+      ]
+    },
+    {
+      "slug": "senzi",
+      "group": "hunters",
+      "name": "Senzi",
+      "title": "Breaker Hunter · Guardian",
+      "role": "Shield guardian · Frontline protector",
+      "line": "The unshakable wall of the Breaker Hunters. He would fall before he let the team fall.",
+      "quote": "I don't break first. I make sure nothing breaks what matters.",
+      "about": "Senzi is the unshakable wall of the Breaker Hunters. Forged in the crushing trenches of the deep, he protects the team with unbreakable resolve and ancient ocean-forged armour. He speaks little, but his presence steadies everyone around him.",
+      "facts": {
+        "Species": "Zanzian (human)",
+        "Age": "38",
+        "Height": "7'1\" (216 cm)",
+        "Home base": "Deepwatch Hold",
+        "Weapon": "Current-forge warmaul and guardian shield"
+      },
+      "traits": [
+        "Rarely smiles",
+        "Respects Amani after seeing his endurance",
+        "Calls Jabari \"Small Current\""
+      ],
+      "palette": [
+        "#13294A",
+        "#4A4E52",
+        "#A0762E",
+        "#E8E4DA",
+        "#0E0F12",
+        "#38C6E8"
+      ]
+    },
+    {
+      "slug": "tahir",
+      "group": "hunters",
+      "name": "Tahir",
+      "title": "Breaker Hunter · Strategist",
+      "role": "Strategist · Tactician",
+      "line": "Decades of study: the fractures, the ancient maps, the kingdoms the ocean swallowed.",
+      "quote": "The ocean remembers. My job is to make sure we do too.",
+      "about": "Tahir has spent decades studying the fractures, ancient maps, and the stories of kingdoms the ocean swallowed. He believes knowledge is the strongest weapon, and that preparation saves more lives than brute force. Calm under pressure, sharp-minded, always thinking three moves ahead.",
+      "facts": {
+        "Species": "Zanzian (human)",
+        "Age": "52",
+        "Height": "6'2\" (188 cm)",
+        "Home base": "Mobile command (Drifter's Relic)",
+        "Weapon": "Current-scribe staff and holo-tablet"
+      },
+      "traits": [
+        "Once kept an entire island from sinking",
+        "Rarely raises his voice",
+        "Keeps a journal in a code only he can read"
+      ],
+      "palette": [
+        "#0E2240",
+        "#4E9AA8",
+        "#B88A3A",
+        "#D8D6CF",
+        "#6A4E30",
+        "#38C6E8"
+      ]
+    }
+  ]
+}

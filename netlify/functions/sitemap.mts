@@ -2,6 +2,10 @@
 // published guide is listed the moment it goes live.
 import type { Config } from "@netlify/functions";
 import { db, esc, SITE, stagingHeaders } from "./_lib/seo.mts";
+import zanzistory from "../../zanzistory/episodes.json";
+
+// Published ZanziStory issues (static pages built by scripts/vite-zanzistory.mjs).
+const ISSUES = (zanzistory.episodes || []).filter((e: any) => e.status === "published");
 
 const STATIC = [
   "/", "/directory/", "/travel-guide", "/travel-guide/all",
@@ -31,6 +35,7 @@ export default async () => {
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
     ...STATIC.map((p) => url(p)),
+    ...ISSUES.map((e: any) => url(`/zanzistory/ep-${e.number}`, e.date)),
     ...categories.map((c) => url(`/directory/${c}`, catLastmod.get(c))),
     ...listings.map((l) => url(`/business/${encodeURIComponent(l.slug)}`, l.updated_at)),
     ...posts.map((p) => url(`/travel-guide/${encodeURIComponent(p.slug)}`, p.updated_at)),

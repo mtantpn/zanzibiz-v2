@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 import { readFileSync } from 'node:fs';
+import zanzistory from './scripts/vite-zanzistory.mjs';
 
 // One top menu for every public page. A page asks for it with
 // <!--zb:nav active="directory|guide|webstart|about" lang-->
@@ -38,7 +39,7 @@ function siteNav() {
 
 export default defineConfig({
   root: '.',
-  plugins: [siteNav()],
+  plugins: [siteNav(), zanzistory()],
   css: {
     postcss: {
       plugins: [
@@ -79,6 +80,7 @@ export default defineConfig({
         blogPost: 'blog-post.html',
         webstart: 'webstart.html',
         zanzistory: 'zanzistory.html',
+        zanzistoryEpisode: 'zanzistory/episode.html',
         travelGuide: 'travel-guide.html',
         travelGuideFlights: 'travel-guide/flights-to-zanzibar.html',
         travelGuideWhereToStay: 'travel-guide/where-to-stay.html',
