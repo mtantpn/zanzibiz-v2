@@ -112,7 +112,7 @@ ${businessBlock}</td></tr>
         </td>
       </tr></table>
     </td></tr>
-    <tr><td style="padding:12px 32px 28px 32px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#6B7A8D;">Questions? Write to us at support@zanzibiz.com.</td></tr>
+    <tr><td style="padding:12px 32px 28px 32px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#6B7A8D;">Questions? Write to us at <a href="mailto:hello@zanzibiz.com" style="color:#0A66B2;">hello@zanzibiz.com</a>.</td></tr>
     <tr><td style="padding:20px 32px;background:#15191C;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#B8C0C8;">
       You got this email because you created a ZanziBiz account.<br>
       ZanziBiz is run by SQNWeb, Zanzibar. &nbsp;·&nbsp;
@@ -136,6 +136,7 @@ ${businessBlock}</td></tr>
       body: JSON.stringify({
         from: 'ZanziBiz <noreply@zanzibiz.com>',
         to: [email],
+        reply_to: 'hello@zanzibiz.com',
         subject: 'Karibu to ZanziBiz: your account is ready',
         html: emailHtml,
       }),
