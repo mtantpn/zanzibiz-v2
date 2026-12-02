@@ -66,6 +66,7 @@ async function initDashboard() {
     loadReports();
     loadTokenLog();
     loadBlogPosts();
+    loadZanziStory();
 
     setInterval(loadActiveUsers, 30000);
     const fromHash = location.hash.replace('#', '');
@@ -438,8 +439,110 @@ function loadModeration() {
         </tr>`).join('');
 }
 
+// ------------------------------------------------------------- zanzistory
+// Comic section stats: page_views on /zanzistory* plus zanzistory_events
+// (time spent, pages reached, clicks), via admin_zanzistory_summary (054).
+const ZS_CLICK = {
+    read: 'Read an issue', follow: 'Follow on WhatsApp', share: 'Share on WhatsApp', notify: 'Notify me (next issue)',
+    sponsor: 'Business in the story', character: 'Character sheet opened', zoom: 'Page zoomed', transcript: 'Text version opened', place: 'Place / business link',
+};
+const zsPageName = (p) => p === '/zanzistory' ? 'Series page (/zanzistory)' : p.replace('/zanzistory/ep-', 'Issue #') + ` (${p})`;
+const duration = (s) => {
+    if (s == null || isNaN(s)) return '–';
+    s = Math.round(s);
+    return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;
+};
+let zsData = null;
+
+async function loadZanziStory() {
+    const days = parseInt($('zsPeriod')?.value || '30', 10);
+    const { data, error } = await supabase.rpc('admin_zanzistory_summary', { p_days: days });
+    const note = $('zsNote');
+    if (error || !data) {
+        note.textContent = 'ZanziStory stats are not available yet. The database update 054 (ZanziStory stats) still needs to be run in Supabase.';
+        note.hidden = false;
+        $('zsPages').innerHTML = '<p class="empty">Waiting for the database update.</p>';
+        return;
+    }
+    zsData = data;
+    if (!data.first_recorded) {
+        note.textContent = 'Reading time, clicks and pages reached are recorded from now on. Visitor numbers below already include earlier visits.';
+        note.hidden = false;
+    } else if (Date.now() - new Date(data.first_recorded) < days * 86400000) {
+        note.textContent = 'Reading time and clicks have been recorded since ' + dayLabel(data.first_recorded) + '.';
+        note.hidden = false;
+    } else note.hidden = true;
+
+    setText('zsVisitors', fmt(data.visitors));
+    setText('zsViews', fmt(data.views));
+    setText('zsShare', String(data.share_of_site ?? 0));
+    setText('zsToday', fmt(data.today_visitors));
+    setText('zsOnline', fmt(data.online_now));
+
+    const pages = data.pages || [];
+    const issues = pages.filter(p => p.path.startsWith('/zanzistory/ep-'));
+    const withTime = issues.filter(p => p.avg_seconds);
+    const visitsTimed = withTime.reduce((s, p) => s + p.visitors, 0);
+    setText('zsReadTime', visitsTimed ? duration(withTime.reduce((s, p) => s + p.avg_seconds * p.visitors, 0) / visitsTimed) : '–');
+    setText('zsReadMedian', withTime.length ? duration(withTime[0].median_seconds) : '–');
+
+    const daily = data.daily || [];
+    drawLine('zs', 'zsChart', daily.map(d => dayLabel(d.day)), [
+        { label: 'Readers', data: daily.map(d => d.visitors), color: C.blue, fill: true },
+        { label: 'Pages viewed', data: daily.map(d => d.views), color: C.ink },
+    ]);
+
+    $('zsPages').innerHTML = pages.length ? `<table class="tbl"><thead><tr><th>Page</th><th class="num">Readers</th><th class="num">Views</th><th class="num">Avg time</th><th class="num">Median time</th><th class="num">Scrolled</th></tr></thead><tbody>
+        ${pages.map(p => `<tr><td><a href="${esc(p.path)}" target="_blank" rel="noopener" style="color:inherit">${esc(zsPageName(p.path))}</a></td><td class="num">${fmt(p.visitors)}</td><td class="num">${fmt(p.views)}</td><td class="num">${duration(p.avg_seconds)}</td><td class="num">${duration(p.median_seconds)}</td><td class="num">${p.avg_scroll == null ? '–' : p.avg_scroll + '%'}</td></tr>`).join('')}
+    </tbody></table>` : '<p class="empty">No ZanziStory visits in this period yet.</p>';
+
+    // issue picker for the reach chart: every issue that has reach data
+    const sel = $('zsIssue');
+    const paths = [...new Set((data.reach || []).map(r => r.path))].sort();
+    const keep = sel.value;
+    sel.innerHTML = paths.length ? paths.map(p => `<option value="${esc(p)}">${esc(p.replace('/zanzistory/ep-', 'Issue #'))}</option>`).join('') : '<option value="">No readers yet</option>';
+    if (paths.includes(keep)) sel.value = keep;
+    drawReach();
+
+    renderBars('zsClicks', (data.clicks || []).map(c => ({ label: ZS_CLICK[c.event] || c.event, value: c.clicks })), 'No clicks recorded yet');
+    renderBars('zsCharacters', (data.characters || []).map(c => ({ label: c.name, value: c.opens })), 'No characters opened yet');
+    renderBars('zsSources', (data.sources || []).map(s => ({ label: s.source, value: s.visits })), 'No visits recorded yet');
+    renderBars('zsZooms', (data.zoomed_pages || []).map(z => ({ label: z.page.replace('/zanzistory/ep-', 'Issue #').replace(' p', ', page '), value: z.zooms })), 'No zooms recorded yet');
+}
+
+// Readers reaching each page: a visit that got to page 10 also counts for pages 1–9.
+function drawReach() {
+    if (!zsData) return;
+    const ctx = $('zsReachChart');
+    const path = $('zsIssue').value;
+    const rows = (zsData.reach || []).filter(r => r.path === path);
+    const total = (zsData.issue_pages || {})[path];
+    const last = Math.max(total || 0, ...rows.map(r => r.page));
+    const reached = [];
+    for (let n = 1; n <= last; n++) reached.push(rows.filter(r => r.page >= n).reduce((s, r) => s + r.visits, 0));
+    const started = reached[0] || 0;
+    // finish rate across all issues: visits that reached that issue's last recorded page
+    const byIssue = {};
+    (zsData.reach || []).forEach(r => { (byIssue[r.path] ||= []).push(r); });
+    let tot = 0, fin = 0;
+    Object.entries(byIssue).forEach(([p, rs]) => { const m = (zsData.issue_pages || {})[p] || Math.max(...rs.map(r => r.page)); rs.forEach(r => { tot += r.visits; if (r.page >= m) fin += r.visits; }); });
+    setText('zsFinish', tot ? Math.round(fin / tot * 100) + '%' : '–');
+    if (!ctx || !window.Chart) return;
+    charts.zsReach?.destroy();
+    charts.zsReach = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: reached.map((_, i) => i === 0 ? 'Cover' : 'p' + (i + 1)),
+            datasets: [{ label: 'Visits that reached this page', data: reached, backgroundColor: C.blue, borderRadius: 3 }] },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${fmt(c.raw)} visits (${started ? Math.round(c.raw / started * 100) : 0}%)` } } },
+            scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 } } },
+        },
+    });
+}
+
 // ------------------------------------------------------------------- tabs
-const TITLES = { overview: 'Overview', analytics: 'Visitors', users: 'Users', listings: 'Listings', tokens: 'Tokens', moderation: 'Check listings', blog: 'Travel guides' };
+const TITLES = { overview: 'Overview', analytics: 'Visitors', zanzistory: 'ZanziStory', users: 'Users', listings: 'Listings', tokens: 'Tokens', moderation: 'Check listings', blog: 'Travel guides' };
 function switchTab(tab) {
     if (!$(`${tab}-tab`)) return;
     document.querySelectorAll('.tab-content').forEach(el => el.classList.toggle('active', el.id === `${tab}-tab`));
@@ -451,6 +554,7 @@ function switchTab(tab) {
     setText('pageTitle', TITLES[tab] || 'Admin');
     history.replaceState(null, '', '#' + tab);
     if (tab === 'analytics') charts.traffic?.resize();
+    if (tab === 'zanzistory') { charts.zs?.resize(); charts.zsReach?.resize(); }
     window.scrollTo({ top: 0 });
 }
 window.switchTab = switchTab;
@@ -472,6 +576,8 @@ document.addEventListener('change', (e) => {
     const sel = e.target.closest('[data-user-type]');
     if (sel) changeUserType(sel.dataset.userType, sel.value, sel.dataset.old);
     if (e.target.id === 'trafficPeriod') loadTraffic();
+    if (e.target.id === 'zsPeriod') loadZanziStory();
+    if (e.target.id === 'zsIssue') drawReach();
     if (e.target.id === 'userTypeFilter') renderUsers();
     if (e.target.id === 'categoryFilter' || e.target.id === 'statusFilter') renderListings();
 });
