@@ -213,6 +213,7 @@
 
     <script type="module">
         import { supabase, signUp } from '../lib/supabase.js';
+        import { gaEvent } from '../lib/ga.js';
         import { mountCaptcha } from '../lib/captcha.js';
         import { initPWA } from '../lib/pwa.js';
 
@@ -261,6 +262,7 @@
             try {
                 const captchaToken = await captcha.token();
                 const data = await signUp(email, password, fullName, userType, captchaToken);
+                gaEvent('sign_up', { method: 'email', account_type: userType });
 
                 if (data.session) {
                     // Email confirmation is switched off in Supabase: old flow.

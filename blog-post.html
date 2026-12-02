@@ -156,6 +156,7 @@
     <script type="module">
         import { supabase } from './lib/supabase.js';
         import { whenStatsAllowed } from './lib/consent.js';
+        import { gaEvent } from './lib/ga.js';
 
 
         // Set when netlify/functions/guide.mts rendered this page: its head,
@@ -205,6 +206,15 @@
                     showNotFound();
                     return;
                 }
+
+                // GA4: a guide counts as read once the visitor scrolls 60% down it.
+                const onGuideScroll = () => {
+                    const h = document.documentElement;
+                    if ((h.scrollTop + innerHeight) / h.scrollHeight < 0.6) return;
+                    removeEventListener('scroll', onGuideScroll);
+                    gaEvent('guide_read', { guide: slug });
+                };
+                addEventListener('scroll', onGuideScroll, { passive: true });
 
                 whenStatsAllowed(() => supabase
                     .from('blog_posts')
