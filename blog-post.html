@@ -155,6 +155,7 @@
 
     <script type="module">
         import { supabase } from './lib/supabase.js';
+        import { whenStatsAllowed } from './lib/consent.js';
 
 
         // Set when netlify/functions/guide.mts rendered this page: its head,
@@ -205,10 +206,11 @@
                     return;
                 }
 
-                await supabase
+                whenStatsAllowed(() => supabase
                     .from('blog_posts')
                     .update({ view_count: (post.view_count || 0) + 1 })
-                    .eq('id', post.id);
+                    .eq('id', post.id)
+                    .then(() => {}, () => {}));
 
                 // The server already rendered the full guide (one h1, summary,
                 // related guides). Leave it in place instead of rebuilding it.
