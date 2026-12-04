@@ -93,9 +93,9 @@
 
     <div class="text-white zb-head zb-head--guide">
         <div class="max-w-7xl mx-auto text-center">
-            <p class="text-sm font-semibold mb-4" style="color: #0A66B2;">Zanzibar travel guide</p>
-            <h1 class="font-display text-4xl md:text-5xl font-bold mb-4" style="color: #FFFFFF;">All Zanzibar travel guides</h1>
-            <p class="text-lg md:text-xl opacity-90 max-w-3xl mx-auto">Everything you need to plan your Zanzibar trip. Practical guides on where to stay, the best beaches, how to get around, where to eat, local culture, safety, activities, and trusted local services across Stone Town, Nungwi, Paje, Kendwa and beyond.</p>
+            <p class="text-sm font-semibold mb-4"><a href="/travel-guide" style="color:#FFFFFF;opacity:.85;">Zanzibar travel guide</a></p>
+            <h1 id="archiveTitle" class="font-display text-4xl md:text-5xl font-bold mb-4" style="color: #FFFFFF;">All Zanzibar travel guides</h1>
+            <p id="archiveIntro" class="text-lg md:text-xl opacity-90 max-w-3xl mx-auto">Everything you need to plan your Zanzibar trip. Practical guides on where to stay, the best beaches, how to get around, where to eat, local culture, safety, activities, and trusted local services across Stone Town, Nungwi, Paje, Kendwa and beyond.</p>
         </div>
     </div>
 
@@ -103,33 +103,15 @@
         <div class="flex flex-col lg:flex-row gap-8">
             <aside class="lg:w-64 flex-shrink-0">
                 <div class="bg-white rounded-xl p-6 sticky top-24" style="border: 1px solid #EBEBEB; box-shadow: 0 2px 12px rgba(21,25,28,0.05);">
-                    <h3 class="font-display font-semibold mb-4" style="color: #15191C;">Filter by category</h3>
-                    <div class="space-y-2">
-                        <button onclick="filterByCategory('all')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm active">
-                            All guides and tips
-                        </button>
-                        <button onclick="filterByCategory('transportation')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Transportation
-                        </button>
-                        <button onclick="filterByCategory('accommodation')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Accommodation
-                        </button>
-                        <button onclick="filterByCategory('food')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Food and dining
-                        </button>
-                        <button onclick="filterByCategory('culture')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Culture and history
-                        </button>
-                        <button onclick="filterByCategory('activities')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Activities
-                        </button>
-                        <button onclick="filterByCategory('beaches')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Beaches
-                        </button>
-                        <button onclick="filterByCategory('tips')" class="category-filter w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">
-                            Travel tips
-                        </button>
-                    </div>
+                    <h3 class="font-display font-semibold mb-4" style="color: #15191C;">Topics</h3>
+                    <nav class="space-y-1" aria-label="Guide topics">
+                        <a href="/travel-guide/all" data-topic-link="all" class="category-filter block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">All guides</a>
+                        <a href="/travel-guide/topics/plan-your-trip" data-topic-link="plan" class="category-filter block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">Plan your trip</a>
+                        <a href="/travel-guide/topics/where-to-stay" data-topic-link="stay" class="category-filter block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">Where to stay</a>
+                        <a href="/travel-guide/topics/things-to-do" data-topic-link="do" class="category-filter block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">Things to do and culture</a>
+                        <a href="/travel-guide/topics/getting-around" data-topic-link="around" class="category-filter block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">Getting around</a>
+                        <a href="/travel-guide/topics/living-in-zanzibar" data-topic-link="living" class="category-filter block w-full text-left px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors text-sm">Living in Zanzibar</a>
+                    </nav>
 
                     <div class="mt-6 pt-6 border-t" style="border-color: #EBEBEB;">
                         <h3 class="font-display font-semibold mb-3" style="color: #15191C;">Search</h3>
@@ -139,10 +121,12 @@
             </aside>
 
             <main class="flex-1">
-                <div id="loadingState" class="text-center py-12">
+                <!--ssr:start--><div id="loadingState" class="text-center py-12">
                     <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2" style="border-color: #0A66B2;"></div>
                     <p class="mt-4" style="color: #5B6368;">Loading guides...</p>
                 </div>
+                <div id="postsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div><!--ssr:end-->
 
                 <div id="emptyState" class="hidden text-center py-12">
                     <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -151,124 +135,80 @@
                     <h3 class="font-display text-xl font-semibold mb-2" style="color: #15191C;">No guides found</h3>
                     <p style="color: #5B6368;">New guides are on the way. Check back soon.</p>
                 </div>
-
-                <div id="postsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-                </div>
             </main>
         </div>
     </div>
 
     <script type="module">
         import { supabase } from './lib/supabase.js';
+        import { TOPICS, topicOf, topicBySlug, topicUrl } from './lib/guide-topics.js';
+
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        const plain = (h, n) => { const t = String(h ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+        const ssr = document.documentElement.hasAttribute('data-ssr');
+        const slug = (location.pathname.match(/\/travel-guide\/topics\/([^/]+)/) || [])[1];
+        const topic = slug ? topicBySlug(decodeURIComponent(slug)) : null;
+        const topicKey = topic ? topic.key : 'all';
+        document.querySelectorAll('[data-topic-link]').forEach((a) => {
+            if (a.dataset.topicLink === topicKey) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+        });
+        if (topic && !ssr) {
+            document.getElementById('archiveTitle').textContent = topic.label + ' in Zanzibar';
+            document.getElementById('archiveIntro').textContent = topic.intro;
+        }
 
         let allPosts = [];
-        let currentCategory = 'all';
-
-
-        async function loadBlogPosts() {
-            const loadingState = document.getElementById('loadingState');
-            const emptyState = document.getElementById('emptyState');
-            const postsGrid = document.getElementById('postsGrid');
-
-            try {
-                const { data: posts, error } = await supabase
-                    .from('blog_posts')
-                    .select('*')
-                    .eq('status', 'published')
-                    .order('created_at', { ascending: false });
-
-                if (error) throw error;
-
-                allPosts = posts || [];
-
-                loadingState.classList.add('hidden');
-
-                if (allPosts.length === 0) {
-                    emptyState.classList.remove('hidden');
-                } else {
-                    displayPosts(allPosts);
-                }
-            } catch (error) {
-                console.error('Error loading posts:', error);
-                loadingState.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-            }
-        }
-
-        function displayPosts(posts) {
-            const postsGrid = document.getElementById('postsGrid');
-            const emptyState = document.getElementById('emptyState');
-
-            if (posts.length === 0) {
-                postsGrid.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            postsGrid.classList.remove('hidden');
-
-            postsGrid.innerHTML = posts.map(post => `
-                <a href="/travel-guide/${post.slug}" class="blog-card block group">
-                    <div class="aspect-video overflow-hidden relative" style="background: #F3EFE6;">
-                        ${post.featured_image ?
-                            `<img src="${post.featured_image}" alt="${post.title}" class="w-full h-full object-cover transition-transform duration-300">` :
-                            `<div class="w-full h-full flex items-center justify-center">
-                                <svg class="w-20 h-20" style="color: #EBEBEB;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                </svg>
-                            </div>`
-                        }
-                        <div class="blog-card-image-overlay"></div>
-                        ${post.category ? `<span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold rounded-full capitalize" style="background: rgba(27,58,75,0.85); color: white; backdrop-filter: blur(4px);">${post.category}</span>` : ''}
-                    </div>
-                    <div class="p-6">
-                        <h2 class="font-display text-xl font-bold mb-2 transition-colors" style="color: #15191C;">${post.title}</h2>
-                        ${post.excerpt ? `<p class="text-sm line-clamp-3" style="color: #5B6368;">${post.excerpt}</p>` : ''}
-                        ${post.tags && post.tags.length > 0 ? `
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                ${post.tags.slice(0, 3).map(tag => `<span class="text-xs px-2 py-1 rounded" style="background: #F7F7F7; color: #5B6368;">${tag}</span>`).join('')}
-                            </div>
-                        ` : ''}
-                        <div class="mt-4 flex items-center text-sm font-medium" style="color: #0A66B2;">
-                            Read More
-                            <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </div>
-                    </div>
-                </a>
-            `).join('');
-        }
-
-        window.filterByCategory = function(category) {
-            currentCategory = category;
-
-            document.querySelectorAll('.category-filter').forEach(btn => {
-                btn.classList.remove('active', 'bg-brand-teal', 'text-white');
-                btn.classList.add('hover:bg-gray-100');
-            });
-
-            event.target.classList.add('active', 'bg-brand-teal', 'text-white');
-            event.target.classList.remove('hover:bg-gray-100');
-
-            const filteredPosts = category === 'all'
-                ? allPosts
-                : allPosts.filter(post => post.category === category);
-
-            displayPosts(filteredPosts);
+        const card = (p) => {
+            const t = TOPICS.find((x) => x.key === topicOf(p));
+            const href = '/travel-guide/' + encodeURIComponent(p.slug);
+            return `<article class="blog-card">
+                <a href="${href}" class="block aspect-video overflow-hidden" style="background:#F3EFE6;" tabindex="-1" aria-hidden="true">${p.featured_image ? `<img src="${esc(p.featured_image)}" alt="" class="w-full h-full object-cover" loading="lazy">` : ''}</a>
+                <div class="p-6">
+                    <a href="${topicUrl(t)}" class="text-xs font-semibold" style="color:#0A66B2;">${esc(t.label)}</a>
+                    <h2 class="font-display text-xl font-bold mt-1 mb-2"><a href="${href}" style="color:#15191C;">${esc(p.title)}</a></h2>
+                    <p class="text-sm line-clamp-3" style="color:#5B6368;">${esc(plain(p.excerpt || p.content, 180))}</p>
+                </div>
+            </article>`;
         };
 
-        document.getElementById('searchInput')?.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            const filtered = allPosts.filter(post =>
-                post.title.toLowerCase().includes(searchTerm) ||
-                post.excerpt?.toLowerCase().includes(searchTerm) ||
-                post.content.toLowerCase().includes(searchTerm) ||
-                post.tags?.some(tag => tag.toLowerCase().includes(searchTerm))
-            );
-            displayPosts(currentCategory === 'all' ? filtered : filtered.filter(p => p.category === currentCategory));
-        });
+        function displayPosts(posts) {
+            const grid = document.getElementById('postsGrid');
+            const empty = document.getElementById('emptyState');
+            document.getElementById('loadingState')?.classList.add('hidden');
+            if (!posts.length) { grid.classList.add('hidden'); empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.innerHTML = posts.map(card).join('');
+        }
+
+        async function loadBlogPosts() {
+            try {
+                const { data, error } = await supabase
+                    .from('blog_posts')
+                    .select('title, slug, category, excerpt, content, featured_image, tags, created_at')
+                    .eq('status', 'published')
+                    .order('created_at', { ascending: false });
+                if (error) throw error;
+                allPosts = (data || []).filter((p) => topicKey === 'all' || topicOf(p) === topicKey);
+                const q = new URLSearchParams(location.search).get('q');
+                const input = document.getElementById('searchInput');
+                if (q && input) { input.value = q; search(q); }
+                else if (!ssr) displayPosts(allPosts);
+            } catch (err) {
+                console.error('Error loading posts:', err);
+                if (!ssr) displayPosts([]);
+            }
+        }
+
+        function search(term) {
+            const s = term.toLowerCase().trim();
+            displayPosts(!s ? allPosts : allPosts.filter((p) =>
+                p.title.toLowerCase().includes(s) ||
+                (p.excerpt || '').toLowerCase().includes(s) ||
+                (p.content || '').toLowerCase().includes(s) ||
+                (p.tags || []).some((t) => String(t).toLowerCase().includes(s))));
+        }
+        document.getElementById('searchInput')?.addEventListener('input', (e) => search(e.target.value));
 
         loadBlogPosts();
     </script>

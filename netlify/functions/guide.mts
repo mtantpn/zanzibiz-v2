@@ -4,6 +4,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { db, esc, plain, safeHtml, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
 import { ORG_ID, isoDate, longDate } from "./_lib/aio.mts";
+import { TOPICS, topicOf, topicUrl } from "../../lib/guide-topics.js";
 
 export default async (req: Request, context: Context) => {
   const slug = decodeURIComponent(context.params.slug || "");
@@ -51,23 +52,25 @@ export default async (req: Request, context: Context) => {
     isAccessibleForFree: true,
     keywords: Array.isArray(p.tags) ? p.tags.join(", ") : undefined,
   };
+  const topic = TOPICS.find((t) => t.key === topicOf(p))!;
   const crumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Travel guide", item: `${SITE}/travel-guide` },
-      { "@type": "ListItem", position: 3, name: p.title, item: url },
+      { "@type": "ListItem", position: 3, name: topic.label, item: `${SITE}${topicUrl(topic)}` },
+      { "@type": "ListItem", position: 4, name: p.title, item: url },
     ],
   };
-  // Plain links to other guides: the hub and archive pages list guides with
-  // JavaScript only, so this is how non-JS crawlers move between guides.
+  // Plain links to related guides (same topic first), so readers and
+  // crawlers move between guides without going back to the hub.
   const more: any[] = await db<any[]>(
     `blog_posts?select=title,slug,category&status=eq.published&slug=neq.${encodeURIComponent(p.slug)}` +
       `&order=updated_at.desc&limit=24`,
   ).catch(() => []);
   // Same-category guides first, then the most recent others, six in all.
-  more.sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category));
+  more.sort((a, b) => Number(topicOf(b) === topic.key) - Number(topicOf(a) === topic.key));
   const moreHtml = more.length
     ? `<nav class="mt-10" aria-labelledby="more-guides">
           <h2 id="more-guides" class="text-xl font-semibold mb-3">More Zanzibar guides</h2>
@@ -75,12 +78,12 @@ export default async (req: Request, context: Context) => {
             .slice(0, 6)
             .map((g) => `<li><a class="text-[#0A66B2] font-medium" href="/travel-guide/${esc(encodeURIComponent(g.slug))}">${esc(g.title)}</a></li>`)
             .join("")}</ul>
-          <p class="mt-3"><a class="text-[#0A66B2] font-semibold" href="/travel-guide/all">All travel guides</a></p>
+          <p class="mt-3"><a class="text-[#0A66B2] font-semibold" href="${topicUrl(topic)}">More in ${esc(topic.label)}</a> · <a class="text-[#0A66B2] font-semibold" href="/travel-guide/all">All travel guides</a></p>
         </nav>`
     : "";
   const body = `
       <article class="text-left" data-ssr>
-        <nav class="text-sm text-gray-500 mb-4"><a href="/">Home</a> › <a href="/travel-guide">Travel guide</a> › ${esc(p.title)}</nav>
+        <nav class="text-sm text-gray-500 mb-4"><a href="/">Home</a> › <a href="/travel-guide">Travel guide</a> › <a href="${topicUrl(topic)}">${esc(topic.label)}</a> › ${esc(p.title)}</nav>
         <h1 class="text-3xl md:text-5xl mb-3">${esc(p.title)}</h1>
         <p class="text-sm text-gray-500 mb-6">By <a class="text-[#0A66B2]" href="/about">ZanziBiz</a>${published ? ` · Published <time datetime="${published}">${esc(longDate(published))}</time>` : ""}${modified && modified !== published ? ` · Updated <time datetime="${modified}">${esc(longDate(modified))}</time>` : ""}</p>
         ${p.excerpt ? `<aside class="bg-[#FFF8E1] border-l-4 border-[#FCD116] rounded-xl p-5 mb-8" aria-label="Summary"><p class="font-semibold text-[#15191C] mb-1">In short</p><p class="text-lg text-[#15191C] m-0">${esc(p.excerpt)}</p></aside>` : ""}
