@@ -36,6 +36,13 @@ Each business has its own page at https://zanzibiz.com/business/{slug}, with a s
 - [Tours](https://zanzibiz.com/travel-guide/tours): the most popular tours and activities, with typical prices
 - [Airport transfers](https://zanzibiz.com/travel-guide/airport-transfers): taxi and transfer times and prices from ZNZ to each area
 
+## ZanziStory comics
+
+- [ZanziStory](https://zanzibiz.com/zanzistory): Zanzibar's own weekly comic series, free to read in the browser. New issue every week since 1 December 2026, published by ZanziBiz.
+- First series: Mfalme wa Mawimbi (Swahili for "The King of the Waves"). Amani Juma, a freediver from Jambiani, is chosen by a glowing cowrie shell to guard Zanzibar's seas as Kivuli wa Bahari, the Shadow of the Sea, rises. Set in real places: Jambiani, Stone Town, Nungwi, Mnemba Atoll and Prison Island. English, with Swahili character names and titles.
+- [Issue 1: The Awakening of the Cowrie Shell](https://zanzibiz.com/zanzistory/ep-1): 22 pages, with a full text version.
+- Local businesses can appear in an issue, with a credit linking to their ZanziBiz listing.
+
 ## Optional
 
 - [About ZanziBiz](https://zanzibiz.com/about): who runs the site and how listings are checked

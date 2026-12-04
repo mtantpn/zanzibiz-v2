@@ -6,6 +6,10 @@
 //     <!--zs:hero-status-->  "Issue N out now" or "Issue 1 coming soon"
 //     <!--zs:hero-cta-->     Read button for the latest issue, or Notify me
 //     <!--zs:cast-->         the cast, grouped, with a character-sheet dialog
+//     <!--zs:tagline-->      "Zanzibar's own weekly comic series..." (uses "schedule")
+//     <!--zs:facts-->        key facts box; <!--zs:faq--> questions and answers
+//     <!--zs:setting-->      real places the story visits
+//     <!--zs:jsonld-->       structured data: page, series, issues, cast, FAQ
 // - zanzistory/episode.html is the reader template. After the build, one static
 //   page per published issue is written to dist/zanzistory/ep-N.html
 //   (served at /zanzistory/ep-N), so every issue is a real, crawlable page.
@@ -54,10 +58,35 @@ export function loadCast() {
 
 const published = (eps) => eps.filter((e) => e.status === 'published');
 
+// episodes.json "schedule": { "day": "Tuesday" } names the weekly release day.
+// Leave day empty and pages say "every week". A 'soon' issue can carry a
+// "date" (YYYY-MM-DD); the page then shows when it is out.
+export function loadSchedule() {
+  const file = process.env.ZS_DATA ? path.resolve(process.env.ZS_DATA) : path.join(root, 'zanzistory/episodes.json');
+  const s = JSON.parse(readFileSync(file, 'utf8')).schedule || {};
+  return { day: String(s.day || '').trim() };
+}
+const every = (sch) => (sch.day ? `every ${sch.day}` : 'every week');
+const nextSoon = (eps) => eps.find((e) => e.status !== 'published');
+
+// Real places the story visits (rendered in "Where the story goes" and in the structured data).
+export const SETTING = [
+  ['Jambiani', 'Beaches and reef', 'Jambiani, Zanzibar'],
+  ['Stone Town', 'Rooftops', 'Stone Town, Zanzibar'],
+  ['Nungwi', 'Coral reefs', 'Nungwi, Zanzibar'],
+  ['Mnemba', 'Island and atoll', 'Mnemba Atoll, Zanzibar'],
+  ['Prison Island', 'Changuu', 'Changuu (Prison) Island, Zanzibar'],
+  ['The deep', 'Trenches where spirits live', ''],
+];
+
 function fmtDate(d) {
   if (!d) return '';
   const t = new Date(d + 'T12:00:00Z');
   return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+function fmtLong(d) {
+  if (!d) return '';
+  return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 const isNew = (d) => d && (Date.now() - new Date(d + 'T00:00:00Z').getTime()) / 864e5 < NEW_DAYS;
 const readMins = (e) => Math.max(1, Math.round(e.pages.length * 0.4));
@@ -91,7 +120,7 @@ export function renderList(eps) {
     return `<li class="zs-ep zs-ep--soon">
                 <div class="zs-ep-cover zs-ep-cover--soon" aria-hidden="true"><span>#${e.number}</span></div>
                 <div class="zs-ep-body">${no}${title}
-                    <p class="zs-ep-info"><span class="zs-badge zs-badge--ghost">Coming soon</span></p>
+                    <p class="zs-ep-info"><span class="zs-badge zs-badge--ghost">${e.date ? `Out ${esc(fmtDate(e.date))}` : 'Coming soon'}</span></p>
                     ${sum}
                     <a class="zs-btn zs-btn--line" href="${wa(`Hi ZanziBiz! Tell me when ${SERIES} ${ISSUE} ${e.number} is out.`)}" target="_blank" rel="noopener">Notify me</a>
                 </div>
@@ -104,18 +133,140 @@ export function renderList(eps) {
 export function renderHero(eps) {
   const pub = published(eps);
   const latest = pub[pub.length - 1];
+  const soon = nextSoon(eps);
   if (latest) {
     return {
-      status: `<span class="zs-badge">${ISSUE} #${latest.number} out now</span><span>${esc(latest.title)}</span>`,
+      status: `<span class="zs-badge">${ISSUE} #${latest.number} out now</span><span>${esc(latest.title)}</span>${soon && soon.date ? `<span>${ISSUE} #${soon.number} out ${esc(fmtDate(soon.date))}</span>` : ''}`,
       cta: `<a class="zs-btn zs-btn--y" href="${href(latest)}">Read ${ISSUE} #${latest.number}</a>`,
     };
   }
   const next = eps[0];
   const n = next ? next.number : 1;
   return {
-    status: `<span class="zs-badge zs-badge--ghost">${ISSUE} #${n} · Coming soon</span>${next && next.title ? `<span>${esc(next.title)}</span>` : ''}`,
+    status: `<span class="zs-badge zs-badge--ghost">${ISSUE} #${n} · ${next && next.date ? `Out ${esc(fmtDate(next.date))}` : 'Coming soon'}</span>${next && next.title ? `<span>${esc(next.title)}</span>` : ''}`,
     cta: `<a class="zs-btn zs-btn--y" href="${wa(`Hi ZanziBiz! Tell me when ${SERIES} ${ISSUE} ${n} is out.`)}" target="_blank" rel="noopener">Notify me</a>`,
   };
+}
+
+// The tagline under the logo: what ZanziStory is, in one line.
+export function renderTagline(sch) {
+  return `Zanzibar's own weekly comic series. A new issue ${every(sch)}, free to read on your phone.`;
+}
+
+export function renderSetting() {
+  return SETTING.map(([n, d]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join('\n                    ');
+}
+
+// Facts and questions. One source for the visible FAQ and the FAQPage data,
+// so the two always say the same thing.
+function faqItems(eps, sch) {
+  const pub = published(eps);
+  const first = pub[0];
+  const soon = nextSoon(eps);
+  const started = first && first.date ? ` ${ISSUE} 1 came out on ${fmtLong(first.date)}.` : '';
+  const nextLine = soon && soon.date ? ` ${ISSUE} ${soon.number} is out on ${fmtLong(soon.date)}.` : '';
+  return [
+    ['Is there a comic series set in Zanzibar?',
+      `Yes. ZanziStory is Zanzibar's own weekly comic series, free to read on zanzibiz.com. Its first story, ${SERIES} (The King of the Waves), is set on the island and in its seas: Jambiani, Stone Town, Nungwi, Mnemba Atoll and Prison Island.`],
+    ['How often does a new issue come out?',
+      `A new issue comes out ${every(sch)}.${started}${nextLine} Follow ZanziStory on WhatsApp to get each issue the day it's out.`],
+    [`What is ${SERIES} about?`,
+      `Amani Juma, a marine biologist and freediver from a fishing village near Jambiani, finds a glowing cowrie shell on an old coral reef. The ocean chooses him as ${SERIES}, the King of the Waves, a guardian spirit from his grandfather's stories, just as Kivuli wa Bahari, the Shadow of the Sea, rises from a trench of sunken ships.`],
+    [`What does "${SERIES}" mean?`,
+      `It is Swahili for "King of the Waves". The characters carry Swahili names and titles too: Kivuli wa Bahari is the Shadow of the Sea, Mzee Bahari is the old Keeper of Tides, and Mchawi wa Mawimbi is the Witch of the Tides.`],
+    ['Is it free? Do I need an app?',
+      `It is free, with no app and no sign-up. Each issue opens in your phone's browser and reads top to bottom like a printed comic, page by page. Issues also come with a text version.`],
+    ['What language is it in?',
+      `English, with Swahili names, titles and words from Zanzibar's coast.`],
+    ['Can my business appear in the comic?',
+      `Yes. The story runs through real places in Zanzibar. A dive centre, café, hotel or boat tour can be drawn into an upcoming issue, with a credit at the end that links to its ZanziBiz listing. Ask on WhatsApp.`],
+  ];
+}
+
+export function renderFaq(eps, sch) {
+  return faqItems(eps, sch).map(([q, a], i) =>
+    `<details class="zs-faq-item"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n            ');
+}
+
+// Key facts box: short, quotable lines for readers, search engines and AI answers.
+export function renderFacts(eps, sch) {
+  const first = published(eps)[0];
+  const rows = [
+    ['What', `Zanzibar's own weekly comic series`],
+    ['How often', `A new issue ${every(sch)}`],
+    ['Started', first && first.date ? fmtLong(first.date) : 'Coming soon'],
+    ['Set in', 'Zanzibar: Jambiani, Stone Town, Nungwi, Mnemba, Prison Island and the deep sea around them'],
+    ['Zanzibar roots', 'Swahili names and titles, sea spirits, coral reefs, dhows and fishing-village life'],
+    ['Language', 'English, with Swahili names and words'],
+    ['Price', 'Free, in your browser, no app'],
+    ['Published by', 'ZanziBiz, Zanzibar'],
+  ];
+  return rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n                    ');
+}
+
+// Structured data for /zanzistory: the page, the series with its issues and
+// characters, the FAQ and breadcrumbs.
+export function renderHubJsonLd(eps, sch, cast) {
+  const pub = published(eps);
+  const first = pub[0];
+  const latest = pub[pub.length - 1];
+  const hub = `${SITE}/zanzistory`;
+  const zanzibar = { '@type': 'Place', name: 'Zanzibar', address: { '@type': 'PostalAddress', addressRegion: 'Zanzibar', addressCountry: 'TZ' } };
+  const graph = [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${hub}#page`,
+      url: hub,
+      name: `${SERIES}, The King of the Waves: Zanzibar's own weekly comic series`,
+      description: `ZanziStory, Zanzibar's own weekly comic series. The cast, every issue of ${SERIES}, and how local businesses can appear in the story.`,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${SITE}/#website` },
+      publisher: { '@id': `${SITE}/#organization` },
+      primaryImageOfPage: `${SITE}/zanzistory/cover.webp`,
+      mainEntity: { '@id': `${hub}#series` },
+      breadcrumb: { '@id': `${hub}#breadcrumb` },
+      ...(latest && latest.date ? { dateModified: latest.date } : {}),
+    },
+    {
+      '@type': 'ComicSeries',
+      '@id': `${hub}#series`,
+      name: SERIES,
+      alternateName: ['The King of the Waves', 'ZanziStory'],
+      url: hub,
+      image: `${SITE}/zanzistory/cover.webp`,
+      description: `Zanzibar's own weekly comic series, free to read online, with a new issue ${every(sch)}. Amani Juma, a freediver from Jambiani, is chosen by a glowing cowrie shell to become ${SERIES}, the guardian of the island's seas, as Kivuli wa Bahari, the Shadow of the Sea, rises from the deep.`,
+      genre: ['Fantasy', 'Action', 'Mythology', 'Ocean adventure'],
+      keywords: 'Zanzibar comic, weekly comic, Swahili comic characters, Zanzibar sea legends, Jambiani, Stone Town, Tanzania comics',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      ...(first && first.date ? { startDate: first.date } : {}),
+      contentLocation: [zanzibar, ...SETTING.filter((x) => x[2]).map(([n, , full]) => ({ '@type': 'Place', name: full, containedInPlace: { '@type': 'Place', name: 'Zanzibar' } }))],
+      character: ((cast && cast.characters) || []).map((c) => ({ '@type': 'Person', name: c.name, ...(c.title ? { description: c.title } : {}) })),
+      hasPart: pub.map((e) => ({
+        '@type': 'ComicIssue',
+        '@id': `${SITE}${href(e)}#issue`,
+        url: `${SITE}${href(e)}`,
+        issueNumber: e.number,
+        name: e.title,
+        ...(e.date ? { datePublished: e.date } : {}),
+      })),
+      publisher: { '@id': `${SITE}/#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${hub}#faq`,
+      mainEntity: faqItems(eps, sch).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${hub}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ZanziBiz', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'ZanziStory', item: hub },
+      ],
+    },
+  ];
+  return jsonLd({ '@context': 'https://schema.org', '@graph': graph });
 }
 
 // Cast: a "who's who" spread. Each group is a comic page of panels; each panel
@@ -202,7 +353,7 @@ export function renderEpisode(tpl, eps, e, cast = loadCast()) {
   const upcoming = eps.find((x) => x.number > e.number && x.status !== 'published');
   const url = SITE + href(e);
   const name = `${SERIES}, ${ISSUE} ${e.number}: ${e.title}`;
-  const desc = e.summary || `${ISSUE} ${e.number} of ${SERIES} (The King of the Waves), a ZanziStory comic set in Zanzibar's seas.`;
+  const desc = e.summary || `${ISSUE} ${e.number} of ${SERIES} (The King of the Waves), Zanzibar's own weekly comic series.`;
   const ogImg = e.og || e.thumb || e.pages[0].src;
   const share = encodeURIComponent(`${SERIES}, ${ISSUE} ${e.number}: ${e.title} ${url}`);
 
@@ -245,8 +396,7 @@ export function renderEpisode(tpl, eps, e, cast = loadCast()) {
     ? `<p class="zs-credits">${e.credits.map(esc).join(' · ')}</p>`
     : '';
 
-  const ld = {
-    '@context': 'https://schema.org',
+  const issueLd = {
     '@type': 'ComicIssue',
     '@id': `${url}#issue`,
     url,
@@ -257,8 +407,21 @@ export function renderEpisode(tpl, eps, e, cast = loadCast()) {
     image: SITE + ogImg,
     inLanguage: e.lang || 'en',
     ...(e.date ? { datePublished: e.date } : {}),
-    isPartOf: { '@type': 'ComicSeries', '@id': `${SITE}/zanzistory#series`, name: SERIES, url: `${SITE}/zanzistory` },
+    isAccessibleForFree: true,
+    contentLocation: { '@type': 'Place', name: 'Zanzibar' },
+    isPartOf: { '@type': 'ComicSeries', '@id': `${SITE}/zanzistory#series`, name: SERIES, alternateName: 'The King of the Waves', description: "Zanzibar's own weekly comic series", url: `${SITE}/zanzistory` },
     publisher: { '@id': `${SITE}/#organization` },
+  };
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [issueLd, {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ZanziBiz', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'ZanziStory', item: `${SITE}/zanzistory` },
+        { '@type': 'ListItem', position: 3, name: `${ISSUE} ${e.number}: ${e.title}`, item: url },
+      ],
+    }],
   };
 
   const vals = {
@@ -301,7 +464,13 @@ export default function zanzistory() {
         if (!html.includes('<!--zs:')) return html;
         const eps = loadEpisodes();
         const hero = renderHero(eps);
+        const sch = loadSchedule();
         return html
+          .replace('<!--zs:jsonld-->', () => renderHubJsonLd(eps, sch, loadCast()))
+          .replace('<!--zs:tagline-->', () => esc(renderTagline(sch)))
+          .replace('<!--zs:facts-->', () => renderFacts(eps, sch))
+          .replace('<!--zs:faq-->', () => renderFaq(eps, sch))
+          .replace('<!--zs:setting-->', () => renderSetting())
           .replace('<!--zs:episodes-->', () => renderList(eps))
           .replace('<!--zs:hero-status-->', () => hero.status)
           .replace('<!--zs:hero-cta-->', () => hero.cta)
