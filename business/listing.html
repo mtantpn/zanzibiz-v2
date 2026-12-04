@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO meta tags — populated dynamically by JS below -->
+    <title>Business Directory | ZanziBiz</title>
+    <meta name="description" content="Find businesses, services and activities in Zanzibar.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ZanziBiz">
+    <meta property="og:title" content="Business Directory | ZanziBiz">
+    <meta property="og:description" content="Find businesses, services and activities in Zanzibar.">
+    <meta property="og:image" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Business Directory | ZanziBiz">
+    <meta name="twitter:description" content="Find businesses, services and activities in Zanzibar.">
+    <meta name="twitter:image" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+
+    <!-- JSON-LD structured data — populated dynamically -->
+    <script type="application/ld+json" id="structured-data">{}</script>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0A66B2">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <style>
+        body { font-family: 'Figtree', system-ui, sans-serif; background-color: #FFFFFF; color: #15191C; }
+        h1,h2,h3,h4 { font-family: 'Figtree', system-ui, sans-serif; color: #15191C; }
+        .brand-orange { color: #0A66B2; }
+        .bg-brand-orange { background-color: #FCD116; }
+        .bg-brand-dark { background-color: #15191C; }
+        .border-brand-orange { border-color: #0A66B2; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Nav -->
+    <!--zb:nav active="directory"-->
+
+    <!-- Loading state -->
+    <div id="loading-state" class="max-w-5xl mx-auto px-4 py-20 text-center"><!--ssr:start-->
+        <div class="inline-block w-10 h-10 border-4 border-gray-200 border-t-[#0A66B2] rounded-full animate-spin mb-4"></div>
+        <p class="text-gray-500">Loading listing…</p><!--ssr:end-->
+    </div>
+
+    <!-- Not-found state (noindex set by JS) -->
+    <div id="notfound-state" class="hidden max-w-5xl mx-auto px-4 py-20 text-center">
+        <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">Listing not found</h2>
+        <p class="text-gray-500 mb-6">This listing may have been removed or the URL is incorrect.</p>
+        <a href="/" class="inline-block bg-[#0A66B2] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium">Browse all listings</a>
+    </div>
+
+    <!-- Listing content -->
+    <div id="listing-content" class="hidden">
+
+        <!-- Breadcrumb -->
+        <div class="bg-white border-b border-gray-100">
+            <div class="max-w-5xl mx-auto px-4 py-3">
+                <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-gray-500">
+                    <a href="/" class="hover:text-[#0A66B2] transition-colors">Home</a>
+                    <span>/</span>
+                    <a id="bc-category" href="/" class="hover:text-[#0A66B2] transition-colors capitalize">Directory</a>
+                    <span>/</span>
+                    <span id="bc-title" class="text-gray-800 font-medium truncate max-w-xs"></span>
+                </nav>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- Main column -->
+                <div class="lg:col-span-2">
+
+                    <!-- Image gallery -->
+                    <div id="images-section" class="mb-6 hidden">
+                        <div id="gallery-stage" class="relative rounded-2xl overflow-hidden h-72 sm:h-96 bg-[#F3F4F6] select-none">
+                            <button type="button" id="main-open" class="block w-full h-full cursor-zoom-in" aria-label="Open photo full screen">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" id="main-image" alt="" class="w-full h-full object-contain">
+                            </button>
+                            <button type="button" id="gal-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#15191C] text-xl font-bold hover:bg-white" aria-label="Previous photo">&#8249;</button>
+                            <button type="button" id="gal-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#15191C] text-xl font-bold hover:bg-white" aria-label="Next photo">&#8250;</button>
+                            <span id="gal-count" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#15191C]/80 text-white text-sm font-semibold"></span>
+                        </div>
+                        <div id="image-thumbs" class="flex gap-2 mt-2 overflow-x-auto"></div>
+                    </div>
+                    <!-- Full-screen photo viewer -->
+                    <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/95 flex items-center justify-center select-none" role="dialog" aria-modal="true" aria-label="Photo viewer">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" id="lb-image" alt="" class="max-w-[94vw] max-h-[86vh] object-contain">
+                        <button type="button" id="lb-close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 text-white text-2xl hover:bg-white/25" aria-label="Close">&times;</button>
+                        <button type="button" id="lb-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 text-white text-3xl hover:bg-white/25" aria-label="Previous photo">&#8249;</button>
+                        <button type="button" id="lb-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 text-white text-3xl hover:bg-white/25" aria-label="Next photo">&#8250;</button>
+                        <span id="lb-count" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/90 text-sm font-semibold"></span>
+                    </div>
+
+                    <!-- Title + badges -->
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap gap-2 items-center mb-2">
+                                <span id="badge-category" class="text-xs font-semibold bg-[#0A66B2]/10 text-[#0A66B2] px-3 py-1 rounded-full capitalize"></span>
+                                <span id="badge-status" class="hidden text-xs font-semibold bg-[#FCD116] text-[#15191C] px-2 py-1 rounded"></span>
+                                <span id="badge-verified" class="hidden text-xs font-semibold bg-teal-50 text-teal-700 px-3 py-1 rounded-full flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                    Verified
+                                </span>
+                            </div>
+                            <h1 id="listing-title" class="text-3xl font-bold text-[#15191C] leading-tight"></h1>
+                            <p id="listing-business" class="text-gray-500 text-sm mt-1 hidden"></p>
+                            <button type="button" id="listing-save" data-fav="" class="zb-save-btn hidden mt-3" aria-label="Save this listing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-fav-label>Save</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Answer-first summary, built only from fields the business filled in -->
+                    <p id="listing-summary" class="hidden text-base text-[#15191C] leading-relaxed mb-5"></p>
+
+                    <!-- Rating -->
+                    <div id="rating-section" class="hidden flex items-center gap-2 mb-4">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-[#0A66B2] fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span id="rating-value" class="font-bold text-gray-800"></span>
+                        </div>
+                        <span id="rating-count" class="text-gray-500 text-sm"></span>
+                    </div>
+
+                    <!-- Description -->
+                    <div id="description-section" class="hidden mb-6">
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-2">About</h2>
+                        <p id="listing-description" class="text-gray-700 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Business hours -->
+                    <div id="hours-section" class="hidden mb-6 bg-white rounded-xl p-5 border border-gray-100">
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-3">Opening hours</h2>
+                        <div id="hours-list" class="space-y-1 text-sm text-gray-700"></div>
+                    </div>
+
+                    <!-- Features -->
+                    <div id="features-section" class="hidden mb-6">
+                        <h2 class="text-lg font-semibold text-[#15191C] mb-3">Features</h2>
+                        <div id="features-list" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-4">
+
+                    <!-- Contact card -->
+                    <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                        <h2 class="font-semibold text-[#15191C] mb-4">Contact and location</h2>
+
+                        <div id="contact-location" class="space-y-3 text-sm">
+                            <!-- populated by JS -->
+                        </div>
+
+                        <div id="cta-buttons" class="mt-5 space-y-3">
+                            <!-- populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Trust box -->
+                    <div id="trust-box" class="hidden bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                        <h2 id="trust-title" class="font-semibold text-[#15191C] mb-3">Listing details</h2>
+                        <ul id="trust-list" class="space-y-2 text-sm text-gray-700"></ul>
+                    </div>
+                    <!-- Price -->
+                    <div id="price-card" class="hidden bg-[#15191C] text-white rounded-2xl p-5">
+                        <p class="text-white/70 text-xs mb-1">Starting price</p>
+                        <p id="price-value" class="text-3xl font-bold"></p>
+                    </div>
+
+                    <!-- Category links -->
+                    <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                        <h3 class="font-semibold text-[#15191C] mb-3 text-sm">Browse more</h3>
+                        <div id="related-links" class="space-y-2 text-sm"></div>
+                    </div>
+
+                    <button type="button" id="report-open" class="hidden w-full text-left text-sm text-gray-500 hover:text-[#B00E1F] px-1 underline underline-offset-2">Report this listing</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report this listing -->
+    <dialog id="report-dialog" aria-labelledby="report-title" style="border:none;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px)">
+        <form id="report-form" class="p-6 space-y-4 text-sm" method="dialog">
+            <h2 id="report-title" class="text-lg font-bold text-[#15191C]">Report this listing</h2>
+            <p class="text-gray-600">Tell us what is wrong and we will check it. See our <a href="/listing-rules" class="text-[#0A66B2] underline">Listing rules</a>.</p>
+            <label class="block font-medium text-[#15191C]" for="report-reason">What is the problem?</label>
+            <select id="report-reason" required class="w-full px-3 py-2.5 border border-[#CFCAC0] rounded-lg bg-white">
+                <option value="">Choose one</option>
+                <option value="wrong_details">Wrong phone, address or details</option>
+                <option value="closed">This business has closed</option>
+                <option value="not_my_business">This is my business and I did not list it</option>
+                <option value="copyright">It uses my photos or content</option>
+                <option value="scam">It looks fake or like a scam</option>
+                <option value="not_allowed">It breaks the listing rules</option>
+                <option value="other">Something else</option>
+            </select>
+            <label class="block font-medium text-[#15191C]" for="report-details">Details</label>
+            <textarea id="report-details" rows="3" maxlength="2000" class="w-full px-3 py-2.5 border border-[#CFCAC0] rounded-lg"></textarea>
+            <label class="block font-medium text-[#15191C]" for="report-email">Your email (optional, so we can reply)</label>
+            <input id="report-email" type="email" maxlength="200" class="w-full px-3 py-2.5 border border-[#CFCAC0] rounded-lg">
+            <p id="report-msg" class="text-sm" role="status"></p>
+            <div class="flex gap-3 justify-end">
+                <button type="button" id="report-cancel" class="px-4 py-2.5 rounded-lg border border-[#CFCAC0] font-semibold">Cancel</button>
+                <button type="submit" id="report-send" class="px-4 py-2.5 rounded-lg bg-[#15191C] text-white font-semibold">Send report</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Sticky contact bar (phones) -->
+    <div id="contact-bar" class="hidden lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-white border-t border-[#E6E0D3] px-4 pt-3 pb-5 items-center gap-3" style="box-shadow:0 -6px 20px rgba(21,25,28,.08)">
+        <span class="flex flex-col flex-grow min-w-0"><strong id="cb-title" class="text-[15px] text-[#15191C] truncate"></strong><span id="cb-sub" class="text-xs text-gray-500 truncate"></span></span>
+        <a id="cb-call" href="#" class="hidden w-12 h-12 rounded-full border-[1.5px] border-[#CFCAC0] items-center justify-center text-[#15191C]" aria-label="Call"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
+        <a id="cb-wa" href="#" target="_blank" rel="noopener" class="hidden h-12 px-5 rounded-full bg-[#12803E] text-white font-bold items-center gap-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</a>
+    </div>
+
+    <!-- Footer -->
+    <!-- zb-browse-links -->
+    <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Figtree',system-ui,sans-serif">
+        <div style="max-width:80rem;margin:0 auto;padding:28px 16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+            <div>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
+                    <li><a href="/directory/accommodation" style="color:#0A66B2">Accommodation</a></li>
+                    <li><a href="/directory/activities" style="color:#0A66B2">Tours &amp; activities</a></li>
+                    <li><a href="/directory/automotive" style="color:#0A66B2">Car hire &amp; transport</a></li>
+                    <li><a href="/directory/business" style="color:#0A66B2">Local services</a></li>
+                    <li><a href="/directory/events" style="color:#0A66B2">Events</a></li>
+                    <li><a href="/directory/jobs" style="color:#0A66B2">Jobs</a></li>
+                </ul>
+            </div>
+            <div>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
+                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0A66B2">Flights to Zanzibar</a></li>
+                    <li><a href="/travel-guide/where-to-stay" style="color:#0A66B2">Where to stay</a></li>
+                    <li><a href="/travel-guide/hotels" style="color:#0A66B2">Hotels &amp; resorts</a></li>
+                    <li><a href="/travel-guide/tours" style="color:#0A66B2">Tours &amp; day trips</a></li>
+                    <li><a href="/travel-guide/airport-transfers" style="color:#0A66B2">Airport transfers</a></li>
+                    <li><a href="/travel-guide" style="color:#0A66B2">All guides</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+        <footer class="bg-[#15191C] text-white mt-16 py-8">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/70">
+            <div class="flex items-center gap-2">
+                <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-8 w-auto opacity-80">
+                <span>© 2026 ZanziBiz &middot; Run by SQN Web, Kibondeni, Zanzibar &middot; <a href="/contact#legal" style="color:inherit;text-decoration:underline">Business details</a></span>
+            </div>
+            <div class="flex gap-4">
+                <a href="/" class="hover:text-white transition-colors">Directory</a>
+                <a href="/travel-guide" class="hover:text-white transition-colors">Travel guide</a>
+                <a href="/about" class="hover:text-white transition-colors">About</a>
+                <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+                <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { createClient } from '@supabase/supabase-js';
+        import { statsAllowed, whenStatsAllowed } from '/lib/consent.js';
+        import { gaEvent } from '/lib/ga.js';
+
+        const supabase = createClient(
+            import.meta.env.VITE_SUPABASE_URL,
+            import.meta.env.VITE_SUPABASE_ANON_KEY,
+            { auth: { autoRefreshToken: true, persistSession: true } }
+        );
+
+        const CATEGORY_LABELS = {
+            business: 'Local Services',
+            activities: 'Tours & Activities',
+            accommodation: 'Accommodation',
+            automotive: 'Car hire & taxis',
+            jobs: 'Jobs',
+            events: 'Events',
+            'useful-info': 'Useful Info',
+        };
+
+        const RELATED_CATEGORIES = [
+            { key: 'business', label: 'Local Services' },
+            { key: 'activities', label: 'Tours & Activities' },
+            { key: 'accommodation', label: 'Accommodation' },
+            { key: 'automotive', label: 'Car hire & taxis' },
+            { key: 'jobs', label: 'Jobs' },
+            { key: 'events', label: 'Events' },
+        ];
+
+        // Owner-written fields go into innerHTML below: escape them.
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        // "stone-town" -> "Stone Town"; "other"/empty -> "" (same as the server).
+        const areaLabel = v => {
+            const s = String(v || '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+            return !s || /^(other|zanzibar)$/i.test(s) ? '' : s.toLowerCase().replace(/\b\p{L}/gu, c => c.toUpperCase());
+        };
+        // Set when netlify/functions/business.mts rendered this page: its head,
+        // canonical and JSON-LD are already right, so the script leaves them.
+        const SSR = document.documentElement.hasAttribute('data-ssr');
+        const SCHEMA_TYPE = { accommodation: 'LodgingBusiness', activities: 'TravelAgency', automotive: 'AutoRental' };
+
+        function setMeta(name, value, attr = 'name') {
+            let el = document.querySelector(`meta[${attr}="${name}"]`);
+            if (!el) { el = document.createElement('meta'); el.setAttribute(attr, name); document.head.appendChild(el); }
+            el.setAttribute('content', value);
+        }
+
+        function setNoindex() {
+            setMeta('robots', 'noindex, nofollow');
+        }
+
+        function setCanonical(url) {
+            let el = document.querySelector('link[rel="canonical"]');
+            if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
+            el.href = url;
+        }
+
+        async function loadListing() {
+            const params = new URLSearchParams(window.location.search);
+            let slug = params.get('slug');
+
+            if (!slug) {
+                const pathMatch = window.location.pathname.match(/\/business\/([^/?]+)/);
+                if (pathMatch) slug = decodeURIComponent(pathMatch[1]);
+            }
+
+            if (!slug) {
+                showNotFound();
+                return;
+            }
+
+            const { data: listing, error } = await supabase
+                .from('listings')
+                .select(`
+                    id, title, slug, description, category, subcategory, location, address, what3words,
+                    phone, email, website, whatsapp, images, features, business_hours,
+                    status, is_available, price, created_at,
+                    business_profiles(business_name, verified),
+                    reviews(rating)
+                `)
+                .eq(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug) ? 'id' : 'slug', slug)
+                .in('status', ['active', 'boosted', 'featured'])
+                .maybeSingle();
+
+            if (error && SSR) return; // keep the server-rendered listing
+            if (error || !listing) {
+                showNotFound(!error);
+                return;
+            }
+
+            renderListing(listing);
+        }
+
+        function showNotFound(confirmed = true) {
+            // noindex only when the database really said "no such listing",
+            // never because a request failed.
+            if (confirmed) setNoindex();
+            document.getElementById('loading-state').classList.add('hidden');
+            document.getElementById('notfound-state').classList.remove('hidden');
+        }
+
+        function avgRating(reviews) {
+            if (!reviews || reviews.length === 0) return null;
+            const sum = reviews.reduce((a, r) => a + (r.rating || 0), 0);
+            return (sum / reviews.length).toFixed(1);
+        }
+
+        function renderListing(l) {
+            const loadingState = document.getElementById('loading-state');
+            const content = document.getElementById('listing-content');
+            // Server-rendered page: keep its key facts, FAQ and related links
+            // (below the interactive view) and drop the rest, so the page has
+            // one h1 and nothing important is hidden.
+            const extra = loadingState.querySelector('[data-ssr-extra]');
+            if (extra) {
+                const wrap = document.createElement('div');
+                wrap.className = 'max-w-5xl mx-auto px-4 pb-16 text-left';
+                wrap.appendChild(extra);
+                content.appendChild(wrap);
+            }
+            loadingState.remove();
+            const t = document.querySelector('#listing-title[data-h1]');
+            if (t) {
+                const h1 = document.createElement('h1');
+                h1.id = t.id; h1.className = t.className;
+                t.replaceWith(h1);
+            }
+            content.classList.remove('hidden');
+
+            const canonicalUrl = `https://zanzibiz.com/business/${encodeURIComponent(l.slug || l.id)}`;
+            const categoryLabel = CATEGORY_LABELS[l.category] || l.category;
+            const rating = avgRating(l.reviews);
+            const reviewCount = l.reviews ? l.reviews.length : 0;
+            const businessName = l.business_profiles?.business_name || l.listed_by_name || '';
+            const isVerified = l.business_profiles?.verified;
+            const desc = l.description || `${l.title} — ${categoryLabel} in ${l.location || 'Zanzibar'}, Tanzania.`;
+            const ogImage = (l.images && l.images[0]) ? l.images[0] : 'https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop';
+
+            // ---- SEO meta (same values as netlify/functions/business.mts) ----
+            if (!SSR) {
+                const area = areaLabel(l.location) || 'Zanzibar';
+                const pageTitle = `${l.title} – ${categoryLabel} in ${area} | ZanziBiz`;
+                const metaDesc = desc.length > 155 ? desc.substring(0, 154).replace(/\s+\S*$/, '') + '…' : desc;
+                document.title = pageTitle;
+                setMeta('description', metaDesc);
+                setCanonical(canonicalUrl);
+                setMeta('og:title', pageTitle, 'property');
+                setMeta('og:description', metaDesc, 'property');
+                setMeta('og:url', canonicalUrl, 'property');
+                setMeta('og:image', ogImage, 'property');
+                setMeta('og:type', 'business.business', 'property');
+                setMeta('twitter:title', pageTitle);
+                setMeta('twitter:description', metaDesc);
+                setMeta('twitter:image', ogImage);
+
+                const schema = {
+                    '@context': 'https://schema.org',
+                    '@graph': [
+                        {
+                            '@type': 'BreadcrumbList',
+                            'itemListElement': [
+                                { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://zanzibiz.com/' },
+                                { '@type': 'ListItem', 'position': 2, 'name': categoryLabel, 'item': `https://zanzibiz.com/directory/${l.category}` },
+                                { '@type': 'ListItem', 'position': 3, 'name': l.title, 'item': canonicalUrl },
+                            ]
+                        },
+                        {
+                            '@type': SCHEMA_TYPE[l.category] || 'LocalBusiness',
+                            '@id': canonicalUrl,
+                            'name': l.title,
+                            'description': desc,
+                            'url': canonicalUrl,
+                            'image': l.images && l.images.length > 0 ? l.images.slice(0, 5) : undefined,
+                            'telephone': l.phone || undefined,
+                            'email': l.email || undefined,
+                            'address': {
+                                '@type': 'PostalAddress',
+                                'streetAddress': l.address || undefined,
+                                'addressLocality': area,
+                                'addressRegion': 'Zanzibar',
+                                'addressCountry': 'TZ'
+                            },
+                            ...(l.website ? { 'sameAs': [/^https?:\/\//i.test(l.website) ? l.website : 'https://' + l.website] } : {}),
+                        }
+                    ]
+                };
+                document.getElementById('structured-data').textContent = JSON.stringify(schema);
+            }
+
+            // ---- DOM ----
+            // Breadcrumb
+            document.getElementById('bc-title').textContent = l.title;
+            const bcCat = document.getElementById('bc-category');
+            bcCat.textContent = categoryLabel;
+            bcCat.href = `/directory/${l.category}`;
+
+            // Badges
+            document.getElementById('badge-category').textContent = categoryLabel;
+            if (l.status === 'boosted' || l.status === 'featured') {
+                const bs = document.getElementById('badge-status');
+                bs.textContent = 'Featured (paid)';
+                bs.classList.remove('hidden');
+            }
+            if (isVerified) document.getElementById('badge-verified').classList.remove('hidden');
+
+            // Title
+            document.getElementById('listing-title').textContent = l.title;
+            const saveBtn = document.getElementById('listing-save');
+            if (saveBtn) { saveBtn.dataset.fav = l.id; saveBtn.classList.remove('hidden'); window.zbFavRefresh?.(); }
+            if (businessName) {
+                const bEl = document.getElementById('listing-business');
+                bEl.textContent = `by ${businessName}`;
+                bEl.classList.remove('hidden');
+            }
+
+            // Rating
+            if (rating) {
+                const rs = document.getElementById('rating-section');
+                rs.classList.remove('hidden');
+                rs.classList.add('flex');
+                document.getElementById('rating-value').textContent = rating;
+                document.getElementById('rating-count').textContent = `(${reviewCount} review${reviewCount !== 1 ? 's' : ''})`;
+            }
+
+            // Images
+            const photos = Array.isArray(l.images) ? l.images.filter(Boolean) : [];
+            if (photos.length > 0) {
+                document.getElementById('images-section').classList.remove('hidden');
+                const mainImg = document.getElementById('main-image');
+                const thumbs = document.getElementById('image-thumbs');
+                const lb = document.getElementById('lightbox');
+                const lbImg = document.getElementById('lb-image');
+                const many = photos.length > 1;
+                let cur = 0;
+                const show = (i) => {
+                    cur = (i + photos.length) % photos.length;
+                    mainImg.src = photos[cur];
+                    mainImg.alt = `${l.title} photo ${cur + 1} of ${photos.length}`;
+                    lbImg.src = photos[cur];
+                    lbImg.alt = mainImg.alt;
+                    document.getElementById('gal-count').textContent = `${cur + 1} / ${photos.length}`;
+                    document.getElementById('lb-count').textContent = `${cur + 1} / ${photos.length}`;
+                    thumbs.querySelectorAll('button').forEach((b, j) => {
+                        b.classList.toggle('border-[#0A66B2]', j === cur);
+                        b.classList.toggle('border-transparent', j !== cur);
+                        b.setAttribute('aria-current', j === cur ? 'true' : 'false');
+                    });
+                    const active = thumbs.children[cur];
+                    if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                };
+                if (many) {
+                    thumbs.innerHTML = photos.map((url, i) => `
+                        <button type="button" class="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-transparent hover:border-[#0A66B2] transition-colors" aria-label="Show photo ${i + 1}">
+                            <img loading="lazy" decoding="async" src="${esc(url)}" alt="" class="w-full h-full object-cover">
+                        </button>
+                    `).join('');
+                    thumbs.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => show(i)));
+                    ['gal-prev', 'gal-next', 'gal-count'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+                    document.getElementById('gal-prev').addEventListener('click', () => show(cur - 1));
+                    document.getElementById('gal-next').addEventListener('click', () => show(cur + 1));
+                } else {
+                    ['lb-prev', 'lb-next', 'lb-count'].forEach(id => document.getElementById(id).classList.add('hidden'));
+                }
+                // Swipe left/right on touch screens
+                const swipe = (el) => {
+                    let x0 = null;
+                    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+                    el.addEventListener('touchend', e => {
+                        if (x0 === null || !many) return;
+                        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+                        if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+                    });
+                };
+                swipe(document.getElementById('gallery-stage'));
+                swipe(lb);
+                const openLb = () => { lb.classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); };
+                const closeLb = () => { lb.classList.add('hidden'); document.body.style.overflow = ''; };
+                document.getElementById('main-open').addEventListener('click', openLb);
+                document.getElementById('lb-close').addEventListener('click', closeLb);
+                document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+                document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+                lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+                document.addEventListener('keydown', e => {
+                    if (lb.classList.contains('hidden')) return;
+                    if (e.key === 'Escape') closeLb();
+                    else if (e.key === 'ArrowRight' && many) show(cur + 1);
+                    else if (e.key === 'ArrowLeft' && many) show(cur - 1);
+                });
+                show(0);
+            }
+
+            // Description
+            if (l.description) {
+                document.getElementById('description-section').classList.remove('hidden');
+                document.getElementById('listing-description').textContent = l.description;
+            }
+
+            // Business hours
+            if (l.business_hours && typeof l.business_hours === 'object' && Object.keys(l.business_hours).length > 0) {
+                const hs = document.getElementById('hours-section');
+                hs.classList.remove('hidden');
+                const days = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
+                document.getElementById('hours-list').innerHTML = days
+                    .filter(d => l.business_hours[d])
+                    .map(d => `<div class="flex justify-between"><span class="capitalize text-gray-500">${d}</span><span>${esc(l.business_hours[d])}</span></div>`)
+                    .join('');
+            }
+
+            // Features
+            if (l.features && l.features.length > 0) {
+                document.getElementById('features-section').classList.remove('hidden');
+                document.getElementById('features-list').innerHTML = l.features.map(f =>
+                    `<span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">${esc(f)}</span>`
+                ).join('');
+            }
+
+            // Contact sidebar
+            const contactItems = [];
+            if (l.location) contactItems.push(`
+                <div class="flex items-start gap-2 text-gray-700">
+                    <svg class="w-4 h-4 text-[#0A66B2] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>${esc(areaLabel(l.location) || 'Zanzibar')}${l.address ? ', ' + esc(l.address) : ''}${areaLabel(l.location) ? ', Zanzibar' : ''}</span>
+                </div>
+            `);
+            if (l.phone) contactItems.push(`
+                <div class="flex items-center gap-2 text-gray-700">
+                    <svg class="w-4 h-4 text-[#0A66B2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <a href="tel:${esc(String(l.phone).replace(/[^\d+]/g, ''))}" class="hover:text-[#0A66B2] transition-colors">${esc(l.phone)}</a>
+                </div>
+            `);
+            if (l.email) contactItems.push(`
+                <div class="flex items-center gap-2 text-gray-700">
+                    <svg class="w-4 h-4 text-[#0A66B2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <a href="mailto:${esc(l.email)}" class="hover:text-[#0A66B2] transition-colors truncate">${esc(l.email)}</a>
+                </div>
+            `);
+            if (l.website) {
+                const url = /^https?:\/\//i.test(l.website) ? l.website : 'https://' + l.website;
+                contactItems.push(`
+                    <div class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-[#0A66B2] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                        <a href="${esc(url)}" target="_blank" rel="nofollow noopener" class="hover:text-[#0A66B2] transition-colors truncate">${esc(l.website.replace(/^https?:\/\//, ''))}</a>
+                    </div>
+                `);
+            }
+            document.getElementById('contact-location').innerHTML = contactItems.join('');
+
+            // CTA buttons
+            const btns = [];
+            if (l.whatsapp) {
+                let wa = String(l.whatsapp).replace(/\D/g, ''); if (wa.startsWith('0')) wa = '255' + wa.slice(1);
+                btns.push(`<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-[#12803E] hover:bg-[#0E6A33] text-white px-4 py-3 rounded-full font-semibold transition-colors text-sm">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.975-1.305A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                    WhatsApp
+                </a>`);
+            }
+            if (l.phone) {
+                btns.push(`<a href="tel:${esc(String(l.phone).replace(/[^\d+]/g, ''))}" class="flex items-center justify-center gap-2 w-full bg-white border-[1.5px] border-[#CFCAC0] text-[#15191C] hover:border-[#15191C] px-4 py-3 rounded-full font-semibold transition-colors text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    Call
+                </a>`);
+            }
+            if (l.email) {
+                btns.push(`<a href="mailto:${esc(l.email)}" class="flex items-center justify-center gap-2 w-full border-2 border-[#0A66B2] text-[#0A66B2] hover:bg-[#0A66B2] hover:text-white px-4 py-3 rounded-full font-semibold transition-colors text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Email
+                </a>`);
+            }
+            document.getElementById('cta-buttons').innerHTML = btns.join('');
+
+            // Sticky contact bar on phones
+            {
+                const bar = document.getElementById('contact-bar');
+                const waNum = l.whatsapp ? (() => { let d = String(l.whatsapp).replace(/\D/g, ''); if (d.startsWith('0')) d = '255' + d.slice(1); return d; })() : '';
+                const tel = l.phone ? String(l.phone).replace(/[^\d+]/g, '') : '';
+                if (waNum || tel) {
+                    document.getElementById('cb-title').textContent = l.title;
+                    document.getElementById('cb-sub').textContent = l.price ? 'From ' + new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 }).format(l.price) : (categoryLabel || '');
+                    if (waNum) { const a = document.getElementById('cb-wa'); a.href = 'https://wa.me/' + waNum; a.classList.remove('hidden'); a.classList.add('flex'); }
+                    if (tel) { const a = document.getElementById('cb-call'); a.href = 'tel:' + tel; a.classList.remove('hidden'); a.classList.add('flex'); }
+                    bar.classList.remove('hidden'); bar.classList.add('flex');
+                    document.body.classList.add('pb-24', 'lg:pb-0');
+                }
+            }
+
+            // Trust box
+            {
+                const items = [];
+                if (l.business_profiles?.verified) { items.push('Business verified by ZanziBiz'); document.getElementById('trust-title').textContent = 'Checked by ZanziBiz'; }
+                if (l.whatsapp || l.phone) items.push('Contact by ' + [l.whatsapp && 'WhatsApp', l.phone && 'phone'].filter(Boolean).join(' and '));
+                if (l.created_at) items.push('On ZanziBiz since ' + new Date(l.created_at).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
+                if (items.length) {
+                    document.getElementById('trust-list').innerHTML = items.map(t => `<li class="flex gap-2"><span class="text-[#0A66B2] font-bold" aria-hidden="true">✓</span>${esc(t)}</li>`).join('');
+                    document.getElementById('trust-box').classList.remove('hidden');
+                }
+            }
+
+            // Price
+            if (l.price) {
+                document.getElementById('price-card').classList.remove('hidden');
+                document.getElementById('price-value').textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 }).format(l.price);
+            }
+
+            // Related category links
+            document.getElementById('related-links').innerHTML = RELATED_CATEGORIES
+                .filter(c => c.key !== l.category)
+                .slice(0, 5)
+                .map(c => `<a href="/directory/${c.key}" class="flex items-center justify-between text-gray-600 hover:text-[#0A66B2] transition-colors py-1 border-b border-gray-50 last:border-0">
+                    <span>${c.label}</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>`)
+                .join('');
+
+            // Answer-first summary (same facts as the server-rendered page)
+            try {
+                const KIND = { business: 'local business', activities: 'tour and activity provider', accommodation: 'place to stay', automotive: 'automotive business', jobs: 'job listing', events: 'event', 'useful-info': 'local information listing' };
+                const tc = s => s.toLowerCase().replace(/\b\p{L}/gu, c => c.toUpperCase());
+                const areaRaw = String(l.location || '').replace(/[-_]+/g, ' ').trim();
+                const place = areaRaw && !/^(other|zanzibar)$/i.test(areaRaw) ? `${tc(areaRaw)}, Zanzibar` : 'Zanzibar';
+                const kind = KIND[l.category] || 'local business';
+                const parts = [`${l.title} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind} in ${place}, Tanzania.`];
+                const ways = [];
+                const waDigits = String(l.whatsapp || '').replace(/\D/g, '');
+                if (waDigits) ways.push(`WhatsApp on +${waDigits}`);
+                if (l.phone && String(l.phone).replace(/\D/g, '') !== waDigits) ways.push(`phone on ${l.phone}`);
+                if (l.email) ways.push(`email at ${l.email}`);
+                if (ways.length) parts.push(`Contact by ${ways.length > 1 ? ways.slice(0, -1).join(', ') + ' or ' + ways[ways.length - 1] : ways[0]}.`);
+                if (l.price) parts.push(`Listed starting price: ${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 }).format(l.price)}.`);
+                const sumEl = document.getElementById('listing-summary');
+                sumEl.textContent = parts.join(' ');
+                sumEl.classList.remove('hidden');
+            } catch (e) { /* summary is optional */ }
+
+            // Report this listing
+            const dlg = document.getElementById('report-dialog');
+            const openBtn = document.getElementById('report-open');
+            if (dlg && openBtn) {
+                openBtn.classList.remove('hidden');
+                openBtn.addEventListener('click', () => dlg.showModal());
+                document.getElementById('report-cancel').addEventListener('click', () => dlg.close());
+                document.getElementById('report-form').addEventListener('submit', async (ev) => {
+                    ev.preventDefault();
+                    const msg = document.getElementById('report-msg');
+                    const send = document.getElementById('report-send');
+                    const reason = document.getElementById('report-reason').value;
+                    if (!reason) { msg.textContent = 'Choose what the problem is.'; return; }
+                    send.disabled = true;
+                    const { error } = await supabase.from('listing_reports').insert({
+                        listing_id: l.id,
+                        reason,
+                        details: document.getElementById('report-details').value.trim().slice(0, 2000) || null,
+                        reporter_email: document.getElementById('report-email').value.trim().slice(0, 200) || null,
+                    });
+                    send.disabled = false;
+                    if (error) { msg.style.color = '#B00E1F'; msg.textContent = 'Sorry, that did not send. Please email hello@zanzibiz.com.'; return; }
+                    msg.style.color = '#12803E';
+                    msg.textContent = 'Thank you. We will check this listing.';
+                    send.classList.add('hidden');
+                    setTimeout(() => dlg.close(), 1800);
+                });
+            }
+
+            // Increment view count (fire-and-forget)
+            // Counted only after the visitor accepts visit statistics.
+            whenStatsAllowed(() => supabase.rpc('increment_view_count', { listing_uuid: l.id }).then(() => {}, () => {}));
+
+            // Count WhatsApp / call / email / website taps (once per kind per visit)
+            const tapped = new Set();
+            document.addEventListener('click', (ev) => {
+                const a = ev.target.closest('a[href]');
+                if (!a) return;
+                const h = a.getAttribute('href');
+                const kind = /^https:\/\/wa\.me\//.test(h) ? 'wa' : h.startsWith('tel:') ? 'tel'
+                    : h.startsWith('mailto:') ? 'mail' : (a.rel || '').includes('nofollow') ? 'web' : null;
+                if (!kind || tapped.has(kind) || !statsAllowed()) return;
+                tapped.add(kind);
+                supabase.rpc('increment_contact_count', { listing_uuid: l.id }).then(() => {}, () => {});
+                gaEvent('contact_click', {
+                    method: { wa: 'whatsapp', tel: 'call', mail: 'email', web: 'website' }[kind],
+                    category: l.category || '',
+                    business: (l.slug || l.title || '').slice(0, 100),
+                });
+            });
+        }
+
+        loadListing();
+    </script>
+</body>
+</html>

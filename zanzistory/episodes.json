@@ -1,0 +1,196 @@
+{
+  "_help": "ZanziStory episodes. Add one object per episode, newest number last. status is 'soon' (listed, no reader page yet) or 'published' (gets a reader page at /zanzistory/ep-N). Images live in public/zanzistory/ep-N/. pages are read top to bottom. places link businesses that appear in the episode. A title-less 'soon' issue shows as 'Title to be announced'. cast lists cast.json slugs, or objects {name, title, face} for people without a card (face: a 320x320 crop from the issue's pages). credits print at the end of the issue. See scripts/vite-zanzistory.mjs and zanzistory/DESIGN.md. schedule.day is the weekly release day (e.g. \"Tuesday\"); leave it empty and pages say \"every week\". A soon issue can carry a date (YYYY-MM-DD) and the page shows when it is out.",
+  "schedule": {
+    "day": ""
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "status": "published",
+      "title": "The Awakening of the Cowrie Shell",
+      "summary": "Amani Juma, a marine biologist and freediver on Jambiani Reef, finds a glowing cowrie shell in the coral. The ocean chooses him as Mfalme wa Mawimbi, the King of the Waves, just as Kivuli wa Bahari, the Shadow of the Sea, rises from the deep.",
+      "date": "2026-12-01",
+      "thumb": "/zanzistory/ep-1/thumb.webp",
+      "og": "/zanzistory/ep-1/og.jpg",
+      "pages": [
+        {
+          "src": "/zanzistory/ep-1/01.webp",
+          "w": 1086,
+          "h": 1448,
+          "alt": "Cover: Mfalme wa Mawimbi, The King of the Waves. Issue 1, The Awakening of the Cowrie Shell. Fishermen haul a boat up a sunny Zanzibar beach.",
+          "text": "MFALME WA MAWIMBI. The King of the Waves. Issue #1: The Awakening of the Cowrie Shell. Narration (Amani): Where I come from, the ocean is not water. It is memory. It is life. It is danger. And now... it is calling."
+        },
+        {
+          "src": "/zanzistory/ep-1/02.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Amani in a wetsuit outside the Marine Conservation Project hut at Jambiani Reef, fixing an underwater drone, then looking out to sea.",
+          "text": "Caption: Amani Juma. Marine biologist. Freediver. Son of the sea. Amani (thinking): Coral bleaching... illegal fishing... plastic currents. Every day, the ocean suffers. Amani (thinking): Not on my watch."
+        },
+        {
+          "src": "/zanzistory/ep-1/03.webp",
+          "w": 1122,
+          "h": 1402,
+          "alt": "A woman with a headband warns Amani about diving alone. He puts on his mask and dives into the sea.",
+          "text": "Woman: You're diving alone again? That's dangerous, Amani. Amani: The sea won't wait. Woman: One day the sea will take you. Amani: It already did. I just keep swimming back."
+        },
+        {
+          "src": "/zanzistory/ep-1/04.webp",
+          "w": 1122,
+          "h": 1402,
+          "alt": "A full-page coral reef with a turtle and tropical fish in shafts of sunlight.",
+          "text": "Caption: Below the waves, the world is quiet. Peaceful. Until it isn't."
+        },
+        {
+          "src": "/zanzistory/ep-1/05.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Drone camera footage at 18.6 metres shows a shadow; a burst of current and a cloud of sand erupt from the reef.",
+          "text": "Amani (thinking): What is that...?"
+        },
+        {
+          "src": "/zanzistory/ep-1/06.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "A glowing light pulses from the deep. Amani swims closer and finds a glowing cowrie shell in ancient coral. A shockwave hits him.",
+          "text": "Caption: A strange glowing light pulses from the deep. Caption: Amani approaches cautiously. Caption: A close-up of a glowing cowrie shell half buried in ancient coral. Caption: A violent shockwave hits him. Sound: THUUMMM."
+        },
+        {
+          "src": "/zanzistory/ep-1/07.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Amani is thrown back. Dark currents swirl around the shell, and ghostly ancestral guardians with a trident appear before him.",
+          "text": "Amani: Argh! Voice of the guardians: Amani Juma... heir of the waves..."
+        },
+        {
+          "src": "/zanzistory/ep-1/08.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 8, Contact. Amani reaches for the humming shell and touches it with one finger.",
+          "text": "Amani (thinking): I need to get out... this isn't right... Caption: It's humming... the water is bending around it. Amani (thinking): ...What are you? Sound: THMMmmm. Caption: Everything goes still."
+        },
+        {
+          "src": "/zanzistory/ep-1/09.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 9, The Transformation. Energy from the shell surges into Amani's arm, his eyes glow, and the water wraps him like armour.",
+          "text": "Caption: Silence. The water freezes. Caption: Energy erupts from the shell into his arm. Sound: VMMMMMM. Caption: He screams, but no sound escapes. Caption: The water wraps around him like living armor."
+        },
+        {
+          "src": "/zanzistory/ep-1/10.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 10, Rebirth. Amani, changed and glowing, stands before the guardians as the shell dissolves into light and enters his chest.",
+          "text": "Caption: He is changed. Caption: The guardians appear once more... not as threats... but as witnesses. Caption: The shell dissolves into light and enters his chest. Sound: SHHHHHH. Caption: He opens his eyes. The ocean responds. The fish stop. The water calms. Light bends toward him. Voice (echoing): Rise... Mfalme wa Mawimbi. (Translation: King of the Waves.)"
+        },
+        {
+          "src": "/zanzistory/ep-1/11.webp",
+          "w": 1149,
+          "h": 1369,
+          "alt": "Page 11, The Villain Awakens. Twisted shipwrecks in a black trench, rattling chains, two white eyes, and a massive shadow rising.",
+          "text": "Caption: Deep in a black trench, ancient shipwrecks lie twisted. Caption: Chains rattle in the dark. Sound: Klang... klang... klang... Kivuli wa Bahari (whisper): ...Free... at last... Caption: A massive shadow rises from the depths."
+        },
+        {
+          "src": "/zanzistory/ep-1/12.webp",
+          "w": 1149,
+          "h": 1369,
+          "alt": "Page 12, The Villain Rises. The water swirls above the trench, ghostly pirate hands reach out, and a towering monster with a trident rises.",
+          "text": "Caption: Water above the trench begins swirling violently. Caption: Ghostly pirate hands emerge from the shadows. Sound: Grrraaahhh... Caption: Kivuli wa Bahari rises, towering and monstrous. Caption: Kivuli wa Bahari has returned."
+        },
+        {
+          "src": "/zanzistory/ep-1/13.webp",
+          "w": 1024,
+          "h": 1535,
+          "alt": "Page 13. Full-page portrait of Kivuli wa Bahari, the Shadow of the Sea, among shipwrecks and skeletal pirates.",
+          "text": "Caption: Kivuli wa Bahari, the Shadow of the Sea. Born from betrayal. Forged by darkness. Returned for vengeance. Kivuli: Zanzibar will drown... and be reborn."
+        },
+        {
+          "src": "/zanzistory/ep-1/14.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 14, Back on the Surface. Amani bursts out of the sea at sunset with glowing markings; a woman in a headscarf and fishermen run to him.",
+          "text": "Caption: Amani explodes out of the ocean, gasping. Woman: Amani! You were gone for twenty minutes! Amani: ...I think I saw something."
+        },
+        {
+          "src": "/zanzistory/ep-1/15.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 15. The woman holds a glowing shell and asks Amani what it is. The sea grows rough and a villager shouts a warning.",
+          "text": "Woman: What is this? Amani: ... Villager: The waves! Look out!"
+        },
+        {
+          "src": "/zanzistory/ep-1/16.webp",
+          "w": 1086,
+          "h": 1448,
+          "alt": "Page 16. A huge wave forms offshore, villagers panic, and Amani walks toward it as a glow surrounds him.",
+          "text": "Caption: A huge wave begins forming offshore. Caption: Villagers panic. Caption: Amani feels the shell burning with power. Caption: He steps toward the approaching wave. Caption: A glow surrounds him."
+        },
+        {
+          "src": "/zanzistory/ep-1/17.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Page 17. Amani raises his arms and parts the giant wave while villagers cheer.",
+          "text": "Villagers: Mfalme wa Mawimbi! King of the Waves! Guardian!"
+        },
+        {
+          "src": "/zanzistory/ep-1/18.webp",
+          "w": 1122,
+          "h": 1402,
+          "alt": "First Face-Off. Kivuli wa Bahari rises from the sea at sunset. Villagers point, and Amani faces the monster on the shore.",
+          "text": "Caption: The sea, once calm, now rages with ancient hatred. Villager: What is that thing?! Amani (thinking): Kivuli wa Bahari... I know your presence. Kivuli: You dare stand before me, child of the sea? Amani: This ocean is not yours to break. Kivuli: Then we shall see who rules..."
+        },
+        {
+          "src": "/zanzistory/ep-1/19.webp",
+          "w": 1086,
+          "h": 1448,
+          "alt": "Page 19, First Face-Off. Kivuli spreads dark tentacles; Amani clenches his fists and coral armour grows across his shoulders.",
+          "text": "Kivuli: Another guardian? Your light will drown. Amani: Try me."
+        },
+        {
+          "src": "/zanzistory/ep-1/20.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 20. Full-page clash: Amani in coral armour blasts blue water energy into Kivuli's dark tentacles.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-1/21.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 21, Cliffhanger. Amani lies on the sand, beaten. Kivuli looms over him, then sinks back into a whirlpool.",
+          "text": "Kivuli: You are not ready, little wave."
+        },
+        {
+          "src": "/zanzistory/ep-1/22.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 22. Amani kneels on the beach holding a glowing shell, determined.",
+          "text": "Amani: If the ocean chose me... then I will rise."
+        }
+      ],
+      "cover": "/zanzistory/cover.webp",
+      "cast": [
+        "amani",
+        {
+          "name": "The ancestral guardians",
+          "title": "Spirits of the reef",
+          "face": "/zanzistory/ep-1/cast/guardians-face.webp"
+        },
+        {
+          "name": "The woman",
+          "title": "Warns Amani not to dive alone",
+          "face": "/zanzistory/ep-1/cast/woman-face.webp"
+        },
+        "kivuli-wa-bahari"
+      ],
+      "credits": [
+        "Mfalme wa Mawimbi is a ZanziStory original",
+        "Published by ZanziBiz, Zanzibar"
+      ]
+    },
+    {
+      "number": 2,
+      "status": "soon"
+    }
+  ]
+}

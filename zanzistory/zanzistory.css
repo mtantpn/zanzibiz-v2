@@ -1,0 +1,105 @@
+/* ZanziStory: shared styles for the series page (zanzistory.html) and the issue
+   reader (zanzistory/episode.html). Scoped to these pages only. See DESIGN.md. */
+
+:root {
+  /* Night sea */
+  --zs-ink: #0A0E14;        /* page */
+  --zs-ink-2: #111823;      /* panel */
+  --zs-ink-3: #1A2432;      /* raised */
+  --zs-line: rgba(233, 222, 199, .22); /* panel rule on dark */
+  --zs-foam: #ECEFF1;       /* text */
+  --zs-mist: #9AA8B5;       /* secondary text */
+  /* Caption paper, taken from the issue's own caption boxes */
+  --zs-paper: #E9DCC0;
+  --zs-paper-2: #D9C7A2;
+  --zs-paper-ink: #1B160F;
+  /* Accents from the art; used small */
+  --zs-glow: #4CC9F0;       /* cowrie light, current */
+  --zs-coral: #EE7F86;
+  --zs-violet: #8C7BFF;
+  --zs-gold: #D6A84A;
+  /* Site brand (Bendera) */
+  --zs-yellow: #FCD116;
+  --zs-green: #12803E;
+  --zs-blue: #0A66B2;
+
+  --zs-sfx: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --zs-letter: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --zs-body: 'Figtree', system-ui, sans-serif;
+}
+
+body.zs { background: var(--zs-ink); color: var(--zs-foam); font-family: var(--zs-body); }
+.zs ::selection { background: var(--zs-glow); color: var(--zs-ink); }
+.zs h1, .zs h2, .zs h3, .zs h4 { letter-spacing: normal; }
+.zs-wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 1024px) { .zs-wrap { padding: 0 24px; } }
+.zs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Halftone: printed-dot texture, used only in a few large dark areas */
+.zs-halftone { position: relative; isolation: isolate; }
+.zs-halftone::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(236, 239, 241, .16) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(120% 90% at 100% 0%, #000 0, transparent 60%);
+          mask-image: radial-gradient(120% 90% at 100% 0%, #000 0, transparent 60%);
+}
+
+/* Caption box: aged paper, dark ink, condensed comic lettering */
+.zs-cap {
+  display: inline-flex; flex-direction: column; gap: 1px; margin: 0;
+  background: linear-gradient(170deg, var(--zs-paper) 0%, #E3D3B2 60%, var(--zs-paper-2) 100%);
+  color: var(--zs-paper-ink);
+  border: 1.5px solid var(--zs-paper-ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .85);
+  padding: 6px 10px 7px;
+  font-family: var(--zs-letter); font-style: italic; text-transform: uppercase;
+}
+.zs-cap-title { font-weight: 600; font-size: 13px; letter-spacing: .04em; line-height: 1.15; margin: 0; }
+.zs-cap-name { font-weight: 700; font-size: 19px; line-height: 1.05; letter-spacing: .02em; margin: 0; font-style: italic; }
+.zs-cap--line { font-weight: 600; font-size: 16px; line-height: 1.25; letter-spacing: .02em; padding: 8px 12px; }
+
+/* Badges, buttons */
+.zs-badge { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--zs-letter); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px 5px; background: var(--zs-yellow); color: #15191C; }
+.zs-badge--ghost { background: transparent; color: var(--zs-paper); box-shadow: inset 0 0 0 1.5px currentColor; }
+.zs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 2px solid #000; border-radius: 3px; font: 800 15px/1 var(--zs-body); text-decoration: none; color: #15191C; background: var(--zs-paper); cursor: pointer; box-shadow: 3px 3px 0 #000; transition: transform .12s, box-shadow .12s; }
+.zs-btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #000; }
+.zs-btn:focus-visible, .zs a:focus-visible, .zs button:focus-visible { outline: 2px solid var(--zs-glow); outline-offset: 3px; }
+.zs-btn svg { width: 18px; height: 18px; flex: none; }
+.zs-btn--y { background: var(--zs-yellow); }
+.zs-btn--wa { background: var(--zs-green); color: #fff; }
+.zs-btn--line { background: transparent; color: var(--zs-foam); border-color: var(--zs-line); box-shadow: none; }
+.zs-btn--line:hover { border-color: var(--zs-paper); transform: none; box-shadow: none; }
+
+/* Section heading: big display lettering with a caption kicker */
+.zs-sec { padding: 52px 0 8px; scroll-margin-top: 120px; }
+@media (min-width: 1024px) { .zs-sec { padding-top: 76px; } }
+.zs-sec-head { display: grid; gap: 10px; margin-bottom: 26px; }
+.zs-h2 { font-family: var(--zs-sfx); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 8vw, 76px); line-height: .9; letter-spacing: .01em; color: var(--zs-paper); margin: 0; text-shadow: 3px 3px 0 #000; }
+.zs-sub { color: var(--zs-mist); font-size: 16px; line-height: 1.6; max-width: 62ch; margin: 0; }
+
+/* Issue list: covers on a shelf */
+.zs-eps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 760px) { .zs-eps { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+.zs-ep { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: start; padding: 12px; background: var(--zs-ink-2); border: 1.5px solid var(--zs-line); color: inherit; text-decoration: none; height: 100%; }
+@media (min-width: 640px) { .zs-ep { grid-template-columns: 150px 1fr; gap: 20px; padding: 14px; } }
+a.zs-ep:hover { border-color: var(--zs-paper); }
+.zs-ep-cover { aspect-ratio: 3/4; overflow: hidden; background: var(--zs-ink-3); border: 2px solid #000; box-shadow: 3px 3px 0 #000; }
+.zs-ep-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zs-ep-cover--soon { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #131B26 0 8px, #0E141D 8px 16px); }
+.zs-ep-cover--soon span { font: 400 54px/1 var(--zs-sfx); color: transparent; -webkit-text-stroke: 1.5px var(--zs-paper); }
+.zs-ep-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.zs-ep-no { font: 700 13px var(--zs-letter); letter-spacing: .14em; text-transform: uppercase; color: var(--zs-glow); }
+.zs-ep-title { font: 400 clamp(22px, 3vw, 28px)/1.02 var(--zs-sfx); text-transform: uppercase; letter-spacing: .01em; color: var(--zs-foam); margin: 0; }
+.zs-ep-title--tba { font: italic 600 20px/1.1 var(--zs-letter); letter-spacing: .04em; color: var(--zs-mist); }
+.zs-ep-info { font-size: 14px; color: var(--zs-mist); margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.zs-ep-sum { font-size: 14.5px; line-height: 1.5; color: #C5CED6; margin: 0; }
+.zs-ep-body .zs-btn { margin-top: auto; min-height: 44px; }
+
+/* Shared episode thumb (reader's next-issue card) */
+.zs-ep-thumb { aspect-ratio: 1.4/1; overflow: hidden; background: var(--zs-ink-3); border: 2px solid #000; }
+.zs-ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zs-ep-thumb--soon { display: flex; align-items: center; justify-content: center; color: var(--zs-paper); background: repeating-linear-gradient(135deg, #131B26 0 8px, #0E141D 8px 16px); }
+.zs-ep-thumb--soon svg { width: 34px; height: 34px; }
+
+@media (prefers-reduced-motion: reduce) { .zs-btn { transition: none; } }

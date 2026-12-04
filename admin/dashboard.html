@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin | ZanziBiz</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#15191C">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --ink: #15191C; --ink-2: #2A3035; --paper: #FBF8F1; --card: #FFFFFF;
+            --line: #E6E0D3; --line-2: #D8D1C2; --muted: #5B6368; --faint: #6B7280;
+            --blue: #0A66B2; --blue-d: #08528F; --blue-t: #E7F0F8;
+            --green: #12803E; --green-t: #E5F3EA; --yellow: #FCD116; --yellow-t: #FEF6D0;
+            --red: #B42318; --red-t: #FDECEA;
+            --flag: linear-gradient(90deg, #12803E 0 33%, #FCD116 33% 38%, #15191C 38% 62%, #FCD116 62% 67%, #0A66B2 67% 100%);
+        }
+        html, body { height: 100%; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Figtree', system-ui, sans-serif; font-size: 15px; }
+        h1, h2, h3, h4, .font-display { font-family: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif; letter-spacing: -0.01em; color: var(--ink); }
+        button, input, select, textarea { font: inherit; }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        /* Shell */
+        .adm { display: flex; min-height: 100vh; }
+        .adm-side { width: 236px; flex-shrink: 0; background: var(--ink); color: #fff; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+        .adm-side::before { content: ""; display: block; height: 4px; background: var(--flag); }
+        .adm-brand { padding: 20px 20px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+        .adm-brand .zb-word { color: #fff; }
+        .adm-brand small { display: block; margin-top: 6px; color: #A3ACB4; font-size: 13px; }
+        .adm-nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; }
+        .adm-nav a, .adm-nav button { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; color: #D5DADE; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; width: 100%; font-weight: 500; transition: background-color .15s, color .15s; }
+        .adm-nav a:hover, .adm-nav button:hover { background: rgba(255,255,255,.07); color: #fff; }
+        .adm-nav .is-active { background: rgba(255,255,255,.09); color: #fff; box-shadow: inset 3px 0 0 var(--yellow); }
+        .adm-nav svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .adm-nav .badge { margin-left: auto; background: var(--yellow); color: var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; padding: 1px 8px; }
+        .adm-nav .sep { height: 1px; background: rgba(255,255,255,.1); margin: 8px 4px; }
+        .adm-foot { padding: 12px 10px 16px; border-top: 1px solid rgba(255,255,255,.1); }
+        .adm-foot button { color: #F3B3AC; }
+
+        .adm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .adm-top { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 18px 28px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+        .adm-top h1 { font-size: 24px; margin: 0; font-weight: 700; }
+        .adm-top p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+        .adm-search { position: relative; width: min(420px, 100%); }
+        .adm-search input { width: 100%; padding: 10px 14px 10px 38px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
+        .adm-search input:focus { outline: none; border-color: var(--blue); background: #fff; }
+        .adm-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); }
+        .adm-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(21,25,28,.12); max-height: 420px; overflow-y: auto; z-index: 40; }
+        .adm-results h5 { margin: 0; padding: 10px 14px 4px; font-size: 13px; color: var(--faint); font-weight: 600; font-family: 'Figtree', sans-serif; }
+        .adm-results button { display: block; width: 100%; text-align: left; padding: 8px 14px; background: none; border: 0; cursor: pointer; }
+        .adm-results button:hover, .adm-results button:focus { background: var(--paper); }
+        .adm-results small { color: var(--faint); display: block; font-size: 13px; }
+        .adm-content { padding: 24px 28px 48px; max-width: 1400px; width: 100%; }
+
+        /* Building blocks */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+        .kpi .k-label { font-size: 14px; color: var(--muted); font-weight: 600; margin: 0; }
+        .kpi .k-value { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+        .kpi .k-sub { font-size: 13px; color: var(--faint); margin: 0; }
+        .kpi.is-dark { background: var(--ink); border-color: var(--ink); }
+        .kpi.is-dark .k-label, .kpi.is-dark .k-sub { color: #A3ACB4; }
+        .kpi.is-dark .k-value { color: #fff; }
+        .kpi .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: middle; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 14px; min-width: 0; }
+        .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+        .panel-head h3 { margin: 0; font-size: 18px; font-weight: 700; }
+        .panel-head p { margin: 2px 0 0; font-size: 13px; color: var(--faint); }
+        .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .grid2 > .panel { margin-bottom: 14px; }
+        .chart-box { position: relative; height: 280px; }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .field { padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; min-width: 0; }
+        .field:focus { outline: none; border-color: var(--blue); }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 9px; border: 1.5px solid transparent; font-weight: 600; cursor: pointer; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; white-space: nowrap; }
+        .btn svg { width: 16px; height: 16px; }
+        .btn-primary { background: var(--yellow); color: var(--ink); }
+        .btn-primary:hover { background: #E8BE00; }
+        .btn-blue { background: var(--blue); color: #fff; }
+        .btn-blue:hover { background: var(--blue-d); }
+        .btn-line { background: #fff; color: var(--ink); border-color: var(--line-2); }
+        .btn-line:hover { border-color: var(--ink); }
+        .btn-sm { padding: 5px 10px; font-size: 13px; border-radius: 7px; }
+        .btn-danger { background: #fff; color: var(--red); border-color: #F0C7C2; }
+        .btn-danger:hover { background: var(--red-t); }
+        .btn-ok { background: #fff; color: var(--green); border-color: #BFE0CB; }
+        .btn-ok:hover { background: var(--green-t); }
+        .chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #F1EEE6; color: var(--ink-2); white-space: nowrap; }
+        .chip-green { background: var(--green-t); color: var(--green); }
+        .chip-blue { background: var(--blue-t); color: var(--blue); }
+        .chip-yellow { background: var(--yellow-t); color: #6B5600; }
+        .chip-red { background: var(--red-t); color: var(--red); }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chips button { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line-2); background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+        .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .table-wrap { overflow-x: auto; margin: 0 -20px; }
+        table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+        table.tbl th { text-align: left; font-weight: 600; color: var(--muted); font-size: 13px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #FDFBF6; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+        table.tbl td { padding: 10px 12px; border-bottom: 1px solid #F0ECE2; vertical-align: middle; }
+        table.tbl th:first-child, table.tbl td:first-child { padding-left: 20px; }
+        table.tbl th:last-child, table.tbl td:last-child { padding-right: 20px; }
+        table.tbl tr:hover td { background: #FDFBF6; }
+        table.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+        .t-main { font-weight: 600; color: var(--ink); }
+        .t-sub { color: var(--faint); font-size: 13px; }
+        .thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #F1EEE6; flex-shrink: 0; }
+        .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .empty { color: var(--faint); text-align: center; padding: 28px 12px; margin: 0; }
+        .note { background: var(--yellow-t); border: 1px solid #F4E3A0; color: #4D3F00; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+        .health li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0ECE2; }
+        .health li:last-child { border-bottom: 0; }
+        .health b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; }
+        .feed li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F0ECE2; font-size: 14px; }
+        .feed li:last-child { border-bottom: 0; }
+        .feed .when { color: var(--faint); font-size: 13px; white-space: nowrap; margin-left: auto; }
+        .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 7px 0; font-size: 14px; }
+        .bars .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #F1EEE6; overflow: hidden; }
+        .bars .bar i { display: block; height: 100%; background: var(--blue); }
+        .form-grid label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+        .form-grid .field { width: 100%; }
+        ul.plain { list-style: none; margin: 0; padding: 0; }
+
+        /* Modals keep their markup: map their old classes onto Bendera */
+        .bg-brand-green, .hover\:bg-brand-green:hover { background-color: var(--green) !important; color: #fff; }
+        .bg-brand-orange, .hover\:bg-brand-orange:hover { background-color: var(--yellow) !important; color: var(--ink) !important; }
+        .bg-brand-blue, .bg-brand-teal, .hover\:bg-brand-teal:hover { background-color: var(--blue) !important; color: #fff; }
+        .text-brand-green { color: var(--green) !important; }
+        .text-brand-orange, .text-brand-blue, .text-brand-teal { color: var(--blue) !important; }
+        .text-brand-gray { color: var(--ink) !important; }
+        .border-brand-teal, .border-brand-green, .border-brand-orange { border-color: var(--blue) !important; }
+        .bg-brand-orange\/5 { background-color: var(--paper) !important; }
+        .fixed.inset-0 .bg-white.rounded-xl { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(21,25,28,.25); }
+        .fixed.inset-0 .rounded-xl > .border-b:first-child { border-color: var(--line); }
+        .fixed.inset-0 h3 { font-size: 22px !important; }
+        .fixed.inset-0 input:not([type=checkbox]):not([type=radio]):not([type=file]), .fixed.inset-0 select, .fixed.inset-0 textarea { border: 1.5px solid var(--line) !important; border-radius: 9px !important; }
+        .fixed.inset-0 input:focus, .fixed.inset-0 select:focus, .fixed.inset-0 textarea:focus { outline: none; border-color: var(--blue) !important; box-shadow: none !important; }
+        .fixed.inset-0 label { color: var(--ink) !important; }
+        .bg-black.bg-opacity-50 { background-color: rgba(21,25,28,.55) !important; }
+        #blogPostModal { -webkit-overflow-scrolling: touch; }
+
+        #__auth_overlay { position: fixed; inset: 0; z-index: 99999; background: var(--paper); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; }
+        #__auth_overlay .auth-spinner { width: 40px; height: 40px; border: 3px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: auth-spin .75s linear infinite; }
+        #__auth_overlay p { font-size: 14px; color: var(--muted); margin: 0; }
+        @keyframes auth-spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { #__auth_overlay .auth-spinner { animation-duration: 2s; } }
+
+        /* Tablet and phone: the sidebar becomes a scrolling bar on top */
+        @media (max-width: 1100px) {
+            .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid2 { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .adm { flex-direction: column; }
+            .adm-side { width: 100%; height: auto; position: sticky; top: 0; z-index: 30; }
+            .adm-brand { display: none; }
+            .adm-nav { flex-direction: row; overflow-x: auto; padding: 8px; gap: 4px; }
+            .adm-nav a, .adm-nav button { width: auto; white-space: nowrap; padding: 8px 10px; }
+            .adm-nav .sep { display: none; }
+            .adm-nav .is-active { box-shadow: inset 0 -3px 0 var(--yellow); }
+            .adm-foot { display: none; }
+            .adm-top { position: static; flex-wrap: wrap; padding: 14px 16px; }
+            .adm-content { padding: 16px 16px 40px; }
+            .table-wrap { margin: 0 -20px; }
+        }
+        @media (max-width: 520px) {
+            .kpi .k-value { font-size: 26px; }
+            .panel { padding: 16px; }
+            .table-wrap { margin: 0 -16px; }
+            .hide-sm { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="__auth_overlay">
+        <div class="auth-spinner"></div>
+        <p>Checking your admin access…</p>
+    </div>
+
+    <div class="adm">
+        <aside class="adm-side" aria-label="Admin sections">
+            <div class="adm-brand">
+                <span class="zb-logo zb-logo--light" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                <small>Admin</small>
+            </div>
+            <nav class="adm-nav">
+                <button type="button" data-tab="overview" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</button>
+                <button type="button" data-tab="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visitors</button>
+                <button type="button" data-tab="zanzistory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 11h9M12 3v18M12 15h9"/></svg>ZanziStory</button>
+                <button type="button" data-tab="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Users</button>
+                <button type="button" data-tab="listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Listings</button>
+                <button type="button" data-tab="moderation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Check listings <span class="badge" id="modBadge" hidden>0</span></button>
+                <button type="button" data-tab="tokens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.2-3 1-3 2.3 1.3 2 3 2 3-.8 3-2"/></svg>Tokens</button>
+                <a href="payments.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h3"/></svg>Payments</a>
+                <button type="button" data-tab="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>Travel guides</button>
+                <div class="sep"></div>
+                <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View site</a>
+            </nav>
+            <div class="adm-foot adm-nav">
+                <button type="button" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7"/></svg>Sign out</button>
+            </div>
+        </aside>
+
+        <div class="adm-main">
+            <header class="adm-top">
+                <div>
+                    <h1 id="pageTitle">Overview</h1>
+                    <p>Signed in as <span id="adminName">Admin</span> · <span id="currentTime">--:--</span> Zanzibar time</p>
+                </div>
+                <div class="adm-search" role="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <input type="search" id="globalSearch" placeholder="Search users, businesses, listings" aria-label="Search users, businesses and listings" autocomplete="off">
+                    <div id="searchResults" class="adm-results" hidden></div>
+                </div>
+            </header>
+
+            <main class="adm-content">
+                <!-- Overview -->
+                <section id="overview-tab" class="tab-content active" aria-labelledby="pageTitle">
+                    <div class="kpis">
+                        <div class="kpi"><p class="k-label">Users</p><p class="k-value" id="totalUsers">–</p><p class="k-sub">+<span id="todayUsers">0</span> today · <span id="weekUsers">0</span> this week</p></div>
+                        <div class="kpi"><p class="k-label">Businesses</p><p class="k-value" id="totalBusinesses">–</p><p class="k-sub"><span id="verifiedBusinesses">0</span> verified</p></div>
+                        <div class="kpi"><p class="k-label">Live listings</p><p class="k-value" id="liveListings">–</p><p class="k-sub">+<span id="todayListings">0</span> today · <span id="totalListings">0</span> in total</p></div>
+                        <div class="kpi is-dark"><p class="k-label"><span class="dot" aria-hidden="true"></span>Online now</p><p class="k-value" id="activeUsers">–</p><p class="k-sub">visitors in the last 5 minutes</p></div>
+                    </div>
+                    <div class="kpis">
+                        <div class="kpi"><p class="k-label">Visitors today</p><p class="k-value" id="todayVisitorsKpi">–</p><p class="k-sub"><span id="todayViewsKpi">0</span> pages viewed</p></div>
+                        <div class="kpi"><p class="k-label">Leads</p><p class="k-value" id="totalLeads">–</p><p class="k-sub">WhatsApp, call, email and website taps</p></div>
+                        <div class="kpi"><p class="k-label">Business page views</p><p class="k-value" id="totalListingViews">–</p><p class="k-sub">counted since 30 Nov 2026</p></div>
+                        <div class="kpi"><p class="k-label">Paid top-ups, 30 days</p><p class="k-value" id="totalRevenue">–</p><p class="k-sub" id="avgPurchase">TZS</p></div>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Sign-ups and new listings</h3><p>Last 30 days</p></div></div>
+                            <div class="chart-box"><canvas id="growthChart" aria-label="Sign-ups and new listings per day" role="img"></canvas></div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Listings by category</h3><p>All listings</p></div></div>
+                            <div class="chart-box"><canvas id="categoryChart" aria-label="Listings per category" role="img"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="grid2">
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Top listings</h3><p>Ranked by leads, then views</p></div></div>
+                            <div id="topListings" class="table-wrap"><p class="empty">Loading…</p></div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Data health</h3><p>Things worth fixing in the directory</p></div><button type="button" class="btn btn-line btn-sm" data-goto="moderation">Open checks</button></div>
+                            <ul id="healthList" class="plain health"><li class="empty">Loading…</li></ul>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Recent activity</h3><p>New sign-ups and listings</p></div></div>
+                        <ul id="recentActivity" class="plain feed"><li class="empty">Loading…</li></ul>
+                    </div>
+                </section>
+
+                <!-- Visitors -->
+                <section id="analytics-tab" class="tab-content">
+                    <p class="note" id="trackingNote" hidden></p>
+                    <div class="kpis">
+                        <div class="kpi"><p class="k-label">Pages viewed today</p><p class="k-value" id="todayTraffic">–</p><p class="k-sub">every page load on zanzibiz.com</p></div>
+                        <div class="kpi"><p class="k-label">Visitors today</p><p class="k-value" id="uniqueVisitors">–</p><p class="k-sub">one per browser tab session</p></div>
+                        <div class="kpi"><p class="k-label">Visitors in period</p><p class="k-value" id="periodVisitors">–</p><p class="k-sub"><span id="periodViews">0</span> pages viewed</p></div>
+                        <div class="kpi"><p class="k-label">Pages per visit</p><p class="k-value" id="pagesPerVisit">–</p><p class="k-sub">in the selected period</p></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>Visitors per day</h3><p>Counted by ZanziBiz itself: no cookies, no IP addresses</p></div>
+                            <select id="trafficPeriod" class="field" aria-label="Period">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <div class="chart-box" style="height:320px"><canvas id="trafficChart" aria-label="Visitors and page views per day" role="img"></canvas></div>
+                    </div>
+                    <div class="grid2">
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Most viewed pages</h3><p>Selected period</p></div></div>
+                            <ul id="topPages" class="plain bars"><li class="empty">No visits recorded yet</li></ul>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Where visitors come from</h3><p>Other websites that sent visitors</p></div></div>
+                            <ul id="topSources" class="plain bars"><li class="empty">No visits recorded yet</li></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ZanziStory -->
+                <section id="zanzistory-tab" class="tab-content">
+                    <p class="note" id="zsNote" hidden></p>
+                    <div class="kpis">
+                        <div class="kpi"><p class="k-label">Readers in period</p><p class="k-value" id="zsVisitors">–</p><p class="k-sub"><span id="zsViews">0</span> pages viewed · <span id="zsShare">0</span>% of all site visitors</p></div>
+                        <div class="kpi"><p class="k-label">Readers today</p><p class="k-value" id="zsToday">–</p><p class="k-sub"><span id="zsOnline">0</span> on ZanziStory right now</p></div>
+                        <div class="kpi"><p class="k-label">Average reading time</p><p class="k-value" id="zsReadTime">–</p><p class="k-sub">per visit to an issue (median <span id="zsReadMedian">–</span>)</p></div>
+                        <div class="kpi"><p class="k-label">Read to the last page</p><p class="k-value" id="zsFinish">–</p><p class="k-sub">of visits that started an issue</p></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>ZanziStory readers per day</h3><p>Visitors and page views on /zanzistory and every issue</p></div>
+                            <select id="zsPeriod" class="field" aria-label="Period">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <div class="chart-box" style="height:300px"><canvas id="zsChart" aria-label="ZanziStory visitors and page views per day" role="img"></canvas></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>How far readers get</h3><p>Out of the visits that started an issue, how many reached each page</p></div>
+                            <select id="zsIssue" class="field" aria-label="Issue"></select>
+                        </div>
+                        <div class="chart-box" style="height:280px"><canvas id="zsReachChart" aria-label="Readers reaching each page of the issue" role="img"></canvas></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Pages</h3><p>Time is counted only while the tab is open and the reader is active</p></div></div>
+                        <div class="table-wrap" id="zsPages"><p class="empty">Loading…</p></div>
+                    </div>
+                    <div class="grid2">
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Clicks</h3><p>What readers tapped</p></div></div>
+                            <ul id="zsClicks" class="plain bars"><li class="empty">No clicks recorded yet</li></ul>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Characters opened</h3><p>Character sheets opened on the cast page</p></div></div>
+                            <ul id="zsCharacters" class="plain bars"><li class="empty">No characters opened yet</li></ul>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Where readers come from</h3><p>Other websites that sent readers</p></div></div>
+                            <ul id="zsSources" class="plain bars"><li class="empty">No visits recorded yet</li></ul>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Most zoomed pages</h3><p>Pages readers opened full screen</p></div></div>
+                            <ul id="zsZooms" class="plain bars"><li class="empty">No zooms recorded yet</li></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users -->
+                <section id="users-tab" class="tab-content">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>Users</h3><p id="usersCount">Loading…</p></div>
+                            <div class="toolbar">
+                                <input type="search" id="userSearch" class="field" placeholder="Name, email or ID" aria-label="Search users">
+                                <select id="userTypeFilter" class="field" aria-label="Account type">
+                                    <option value="">All types</option>
+                                    <option value="user">Users</option>
+                                    <option value="business">Businesses</option>
+                                    <option value="admin">Admins</option>
+                                    <option value="banned">Banned</option>
+                                </select>
+                                <button type="button" class="btn btn-line" onclick="exportData('users')">Export CSV</button>
+                                <button type="button" class="btn btn-primary" onclick="openCreateUserModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add user</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Name and email</th><th>Type</th><th class="hide-sm">Joined</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody id="usersTableBody"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Listings -->
+                <section id="listings-tab" class="tab-content">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>Listings</h3><p id="listingsCount">Loading…</p></div>
+                            <div class="toolbar">
+                                <input type="search" id="listingSearch" class="field" placeholder="Title or business" aria-label="Search listings">
+                                <select id="categoryFilter" class="field" aria-label="Category"><option value="">All categories</option></select>
+                                <select id="statusFilter" class="field" aria-label="Status">
+                                    <option value="">Any status</option>
+                                    <option value="active">Active</option>
+                                    <option value="boosted">Boosted</option>
+                                    <option value="featured">Featured</option>
+                                    <option value="inactive">Hidden</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                                <button type="button" class="btn btn-line" onclick="exportData('listings')">Export CSV</button>
+                                <button type="button" class="btn btn-primary" onclick="openCreateListingModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add listing</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Listing</th><th class="hide-sm">Category</th><th>Status</th><th class="num hide-sm">Views</th><th class="num hide-sm">Leads</th><th>Actions</th></tr></thead>
+                                <tbody id="listingsGrid"><tr><td colspan="6" class="empty">Loading listings…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Moderation -->
+                <section id="moderation-tab" class="tab-content">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>Check listings</h3><p>Listings go live straight away. Use this list to spot problems.</p></div>
+                            <div class="chips" role="group" aria-label="Show">
+                                <button type="button" data-mod="reports" aria-pressed="false">Reports <span id="modReports"></span></button>
+                                <button type="button" data-mod="new" aria-pressed="true">New this week <span id="modNew"></span></button>
+                                <button type="button" data-mod="nophoto" aria-pressed="false">No photo <span id="modNoPhoto"></span></button>
+                                <button type="button" data-mod="nocontact" aria-pressed="false">No phone or WhatsApp <span id="modNoContact"></span></button>
+                                <button type="button" data-mod="hidden" aria-pressed="false">Hidden <span id="modHidden"></span></button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="tbl">
+                                <thead><tr><th>Listing</th><th class="hide-sm">Added</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody id="moderationQueue"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tokens -->
+                <section id="tokens-tab" class="tab-content">
+                    <div class="grid2">
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Give tokens to a business</h3><p>Tokens are added straight away and written to the token log</p></div></div>
+                            <form id="grantTokensForm" class="form-grid" style="display:grid;gap:14px">
+                                <div><label for="businessSelect">Business</label><select id="businessSelect" class="field" required><option value="">Choose a business…</option></select></div>
+                                <div><label for="tokenAmount">Tokens</label><input type="number" id="tokenAmount" class="field" min="1" max="10000" required placeholder="e.g. 50"></div>
+                                <div><label for="tokenReason">Reason</label><textarea id="tokenReason" class="field" rows="3" placeholder="e.g. Launch gift, refund for a failed boost"></textarea></div>
+                                <div><button type="submit" class="btn btn-primary">Give tokens</button></div>
+                            </form>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><div><h3>Token log</h3><p>Latest 30 changes</p></div></div>
+                            <ul id="tokenTransactions" class="plain feed"><li class="empty">Loading…</li></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Travel guides -->
+                <section id="blog-tab" class="tab-content">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div><h3>Travel guides</h3><p>Articles shown under /travel-guide</p></div>
+                            <div class="toolbar">
+                                <input type="search" id="blogSearchInput" class="field" placeholder="Search guides" aria-label="Search guides">
+                                <select id="blogStatusFilter" onchange="loadBlogPosts()" class="field" aria-label="Status">
+                                    <option value="all">Any status</option>
+                                    <option value="published">Published</option>
+                                    <option value="draft">Draft</option>
+                                </select>
+                                <button type="button" onclick="openCreatePostModal()" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New guide</button>
+                            </div>
+                        </div>
+                        <div id="blogPostsList" style="display:grid;gap:10px"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="createUserModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full mx-4">
+            <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+                <h3 class="font-display text-2xl font-bold text-brand-gray">Add a user</h3>
+                <button type="button" onclick="closeCreateUserModal()" class="text-gray-400 hover:text-gray-600" aria-label="Close">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <form id="createUserForm" class="p-6 space-y-4">
+                <div>
+                    <label for="newUserName" class="block text-sm font-medium text-gray-700 mb-2">Full name</label>
+                    <input type="text" id="newUserName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Asha Juma">
+                </div>
+                <div>
+                    <label for="newUserEmail" class="block text-sm font-medium text-gray-700 mb-2">Email address</label>
+                    <input type="email" id="newUserEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="asha@example.com">
+                    <p class="text-sm text-gray-500 mt-1">They get an email to confirm the account and a second one to set their own password.</p>
+                </div>
+                <div>
+                    <label for="newUserType" class="block text-sm font-medium text-gray-700 mb-2">Account type</label>
+                    <select id="newUserType" class="w-full px-4 py-2 border border-gray-300 rounded-lg" onchange="toggleBusinessFields()">
+                        <option value="user">Regular user</option>
+                        <option value="business">Business</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div id="businessFields" class="hidden space-y-4">
+                    <div>
+                        <label for="newBusinessName" class="block text-sm font-medium text-gray-700 mb-2">Business name</label>
+                        <input type="text" id="newBusinessName" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Business name">
+                    </div>
+                    <div>
+                        <label for="newUserTokens" class="block text-sm font-medium text-gray-700 mb-2">Extra tokens</label>
+                        <input type="number" id="newUserTokens" min="0" max="10000" value="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        <p class="text-sm text-gray-500 mt-1">On top of the 100 every new business gets.</p>
+                    </div>
+                </div>
+                <div id="newUserCaptcha" class="pt-2"></div>
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="flex-1 bg-brand-orange py-3 px-6 rounded-lg font-semibold">Add user</button>
+                    <button type="button" onclick="closeCreateUserModal()" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Blog Post Modal -->
+    <div id="blogPostModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 overflow-y-auto">
+        <div class="min-h-screen flex items-start justify-center p-4 sm:p-6 md:p-8">
+            <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full my-8">
+                <div class="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white rounded-t-xl z-10">
+                <h3 class="font-display text-2xl font-bold text-brand-gray" id="blogModalTitle">New guide</h3>
+                <button onclick="closeBlogPostModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="blogPostForm" class="p-6 space-y-6" novalidate>
+                <input type="hidden" id="postId" value="">
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                    <input type="text" id="postTitle" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent" placeholder="e.g., Complete Guide to Zanzibar Beaches">
+                    <p class="text-xs text-gray-500 mt-1">URL will be auto-generated from title</p>
+                    <p id="postTitleError" class="text-xs text-red-600 mt-1 hidden">Title is required</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                    <select id="postCategory" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent">
+                        <option value="">Select a category</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="accommodation">Accommodation</option>
+                        <option value="food">Food & Dining</option>
+                        <option value="culture">Culture & History</option>
+                        <option value="activities">Activities</option>
+                        <option value="beaches">Beaches</option>
+                        <option value="tips">Travel Tips</option>
+                    </select>
+                    <p id="postCategoryError" class="text-xs text-red-600 mt-1 hidden">Category is required</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Short Summary *</label>
+                    <textarea id="postExcerpt" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent" placeholder="Brief description shown on listing page (2-3 sentences)"></textarea>
+                    <p id="postExcerptError" class="text-xs text-red-600 mt-1 hidden">Short summary is required</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Content *</label>
+                    <textarea id="postContent" rows="12" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent" placeholder="Write your complete guide here. You can use line breaks for paragraphs."></textarea>
+                    <p class="text-xs text-gray-500 mt-1">Tip: Press Enter twice to create new paragraphs</p>
+                    <p id="postContentError" class="text-xs text-red-600 mt-1 hidden">Full content is required</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Content Images (Optional)</label>
+                    <p class="text-xs text-gray-600 mb-3">Add images with optional links to break up long content. Images will appear every 2-4 paragraphs throughout your guide.</p>
+                    <div id="contentImagesContainer" class="space-y-3"></div>
+                    <button type="button" onclick="addContentImage()" class="mt-2 px-4 py-2 text-brand-teal border border-brand-teal rounded-lg hover:bg-brand-teal/5 transition-colors text-sm font-medium">
+                        + Add Content Image
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Featured Image</label>
+                    <input type="file" id="postFeaturedImageFile" accept="image/*" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent">
+                    <input type="hidden" id="postFeaturedImage">
+                    <p class="text-xs text-gray-500 mt-1">Main image shown at top of guide and in listings</p>
+                    <div id="featuredImagePreview" class="mt-2 hidden">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Preview" class="max-w-xs rounded-lg shadow-sm">
+                        <button type="button" onclick="removeFeaturedImage()" class="mt-2 text-red-600 text-sm hover:text-red-800">Remove image</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Additional Images (Optional)</label>
+                    <div class="flex gap-2">
+                        <input type="file" id="additionalImagesFiles" accept="image/*" multiple class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent">
+                        <button type="button" onclick="clearAllAdditionalImages()" class="px-4 py-2 text-red-600 border border-red-300 rounded-lg hover:bg-red-50 transition-colors text-sm">
+                            Clear All
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">You can select multiple images at once. Click X on each image to remove it.</p>
+                    <div id="additionalImagesPreview" class="mt-3 grid grid-cols-3 gap-3"></div>
+                    <div id="additionalImagesContainer" class="hidden"></div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Useful Links (Optional)</label>
+                    <p class="text-xs text-gray-500 mb-3">Add relevant links for this guide (e.g., official websites, booking pages)</p>
+                    <div id="usefulLinksContainer" class="space-y-3">
+                        <div class="useful-link-item grid grid-cols-2 gap-3">
+                            <input type="text" class="link-text w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent" placeholder="Link text (e.g., Chamber of Commerce)">
+                            <input type="text" class="link-url w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    <button type="button" onclick="addUsefulLink()" class="mt-2 text-brand-teal text-sm hover:text-brand-teal/80">+ Add another link</button>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tags (Optional)</label>
+                    <input type="text" id="postTags" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent" placeholder="beach, snorkeling, sunset">
+                    <p class="text-xs text-gray-500 mt-1">Separate tags with commas</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Status *</label>
+                    <div class="flex items-center space-x-6">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="status" value="draft" id="statusDraft" checked class="w-4 h-4 text-brand-teal focus:ring-brand-teal">
+                            <span class="text-sm">Draft (not visible to public)</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="status" value="published" id="statusPublished" class="w-4 h-4 text-brand-teal focus:ring-brand-teal">
+                            <span class="text-sm">Published (visible to everyone)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-4 border-t">
+                    <button type="submit" class="flex-1 bg-brand-teal text-white py-3 px-6 rounded-lg font-semibold hover:bg-brand-teal/90 transition-all">
+                        <span id="saveButtonText">Create guide</span>
+                    </button>
+                    <button type="button" onclick="closeBlogPostModal()" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Listing Modal -->
+    <div id="createListingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 overflow-y-auto">
+        <div class="min-h-screen flex items-start justify-center p-4 sm:p-6">
+            <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full my-8">
+                <div class="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white rounded-t-xl z-10">
+                    <h3 class="font-display text-2xl font-bold text-brand-gray">Add a listing</h3>
+                    <button onclick="closeCreateListingModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <form id="createListingForm" class="p-6 space-y-5" novalidate>
+
+                    <div class="p-4 bg-brand-orange/5 border border-[#0A66B2]/20 rounded-lg">
+                        <h4 class="font-semibold text-brand-gray mb-3">Listed By</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Business / Person Name *</label>
+                                <input type="text" id="createListingByName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="e.g. Grayson Msovela">
+                                <p class="text-xs text-gray-500 mt-1">Name shown on the listing card. Can be anyone, registered or not.</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Link to Registered Business (Optional)</label>
+                                <select id="createListingBusinessId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                    <option value="">None - unregistered business</option>
+                                </select>
+                                <p class="text-xs text-gray-500 mt-1">Only select if this business has an account. Leave empty otherwise.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                            <input type="text" id="createListingTitle" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="e.g. Stone Town Spice Tour">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <textarea id="createListingDescription" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="Describe the business, service or product..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Category *</label>
+                            <select id="createListingCategory" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                <option value="">Select category...</option>
+                                <option value="jobs">Jobs</option>
+                                <option value="events">Events</option>
+                                <option value="business">Business</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="activities">Activities</option>
+                                <option value="useful-info">Useful Info</option>
+                                <option value="accommodation">Accommodation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Subcategory</label>
+                            <input type="text" id="createListingSubcategory" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="e.g. Restaurant, Hotel...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Location *</label>
+                            <input type="text" id="createListingLocation" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="e.g. stone-town, nungwi...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <input type="text" id="createListingAddress" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="Street address">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                            <input type="number" id="createListingPrice" min="0" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="0.00">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                            <select id="createListingStatus" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="pending">Pending</option>
+                                <option value="featured">Featured</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="text" id="createListingPhone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="+255...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
+                            <input type="text" id="createListingWhatsapp" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="+255...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="createListingEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="contact@business.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Website</label>
+                            <input type="text" id="createListingWebsite" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Images</label>
+                        <input type="file" id="createListingImages" accept="image/*" multiple class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        <p class="text-xs text-gray-500 mt-1">Select one or more images for this listing.</p>
+                        <div id="createListingImagesPreview" class="mt-3 grid grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <div class="flex gap-3 pt-4 border-t">
+                        <button type="submit" id="createListingSubmitBtn" class="flex-1 bg-brand-orange text-[#15191C] py-3 px-6 rounded-lg font-semibold hover:bg-[#E8BE00]/90 transition-all">
+                            Create listing
+                        </button>
+                        <button type="button" onclick="closeCreateListingModal()" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Listing Modal -->
+    <div id="editListingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 overflow-y-auto">
+        <div class="min-h-screen flex items-start justify-center p-4 sm:p-6">
+            <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full my-8">
+                <div class="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white rounded-t-xl z-10">
+                    <h3 class="font-display text-2xl font-bold text-brand-gray">Edit listing</h3>
+                    <button onclick="closeEditListingModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <form id="editListingForm" class="p-6 space-y-5" novalidate>
+                    <input type="hidden" id="editListingId">
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Listed By Name</label>
+                        <input type="text" id="editListingByName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent" placeholder="Business or person name shown on listing">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                            <input type="text" id="editListingTitle" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <textarea id="editListingDescription" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                            <select id="editListingCategory" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                <option value="jobs">Jobs</option>
+                                <option value="events">Events</option>
+                                <option value="business">Business</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="activities">Activities</option>
+                                <option value="useful-info">Useful Info</option>
+                                <option value="accommodation">Accommodation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Subcategory</label>
+                            <input type="text" id="editListingSubcategory" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                            <input type="text" id="editListingLocation" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <input type="text" id="editListingAddress" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                            <input type="number" id="editListingPrice" min="0" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                            <select id="editListingStatus" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="pending">Pending</option>
+                                <option value="boosted">Boosted</option>
+                                <option value="featured">Featured</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="text" id="editListingPhone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="editListingEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Website</label>
+                            <input type="text" id="editListingWebsite" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
+                            <input type="text" id="editListingWhatsapp" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Current Images</label>
+                        <div id="editListingCurrentImages" class="grid grid-cols-3 gap-3 mb-3"></div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Add New Images</label>
+                        <input type="file" id="editListingNewImages" accept="image/*" multiple class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        <p class="text-xs text-gray-500 mt-1">Select multiple images to add. Existing images are kept unless you remove them.</p>
+                        <div id="editListingNewImagesPreview" class="mt-3 grid grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <div class="flex gap-3 pt-4 border-t">
+                        <button type="submit" class="flex-1 bg-brand-orange text-[#15191C] py-3 px-6 rounded-lg font-semibold hover:bg-[#E8BE00]/90 transition-all">
+                            Save changes
+                        </button>
+                        <button type="button" onclick="closeEditListingModal()" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="userProfileModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 overflow-y-auto">
+        <div class="min-h-screen flex items-start justify-center p-4 sm:p-6">
+            <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full my-8">
+                <div class="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white rounded-t-xl z-10">
+                    <h3 class="font-display text-2xl font-bold text-brand-gray">User profile</h3>
+                    <button onclick="closeUserProfileModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <form id="editUserProfileForm" class="p-6 space-y-5">
+                    <input type="hidden" id="editUserId">
+
+                    <div class="flex items-center space-x-6 mb-2">
+                        <div class="relative">
+                            <div id="userProfileAvatarDisplay" class="w-24 h-24 rounded-full bg-brand-orange flex items-center justify-center text-[#15191C] text-3xl font-bold overflow-hidden">
+                                U
+                            </div>
+                            <label class="absolute bottom-0 right-0 bg-white rounded-full p-1 shadow cursor-pointer border border-gray-200 hover:bg-gray-50">
+                                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <input type="file" id="editUserProfilePicture" accept="image/*" class="hidden" onchange="previewUserProfilePicture(this)">
+                            </label>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">User ID</p>
+                            <p id="editUserIdDisplay" class="text-xs font-mono text-gray-600"></p>
+                            <p class="text-sm text-gray-500 mt-2 mb-1">Joined</p>
+                            <p id="editUserJoinedDate" class="text-sm font-medium text-gray-700"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="editUserFullName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="editUserEmail" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent bg-gray-50" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="text" id="editUserPhone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Account Type</label>
+                            <select id="editUserType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                <option value="user">Regular User</option>
+                                <option value="business">Business</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Language</label>
+                            <select id="editUserLanguage" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-transparent">
+                                <option value="en">English</option>
+                                <option value="sw">Swahili</option>
+                                <option value="it">Italian</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Account Status</label>
+                            <div id="editUserStatusDisplay" class="flex items-center space-x-3 mt-2"></div>
+                        </div>
+                    </div>
+
+                    <div id="editUserBusinessSection" class="hidden p-4 bg-gray-50 rounded-lg">
+                        <h4 class="font-semibold text-brand-gray mb-3">Business Details</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <p class="text-gray-500">Business Name</p>
+                                <p id="editUserBusinessName" class="font-medium text-gray-800"></p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Token Balance</p>
+                                <p id="editUserTokenBalance" class="font-medium text-gray-800"></p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Verified</p>
+                                <p id="editUserVerified" class="font-medium text-gray-800"></p>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Total Tokens Purchased</p>
+                                <p id="editUserTotalPurchased" class="font-medium text-gray-800"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-4 border-t">
+                        <button type="submit" class="flex-1 bg-brand-orange text-[#15191C] py-3 px-6 rounded-lg font-semibold hover:bg-[#E8BE00]/90 transition-all">
+                            Save changes
+                        </button>
+                        <button type="button" onclick="closeUserProfileModal()" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./admin-enhanced.js"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Listings in Zanzibar | ZanziBiz</title>
+    <meta name="description" id="pageDescription" content="Browse local businesses and services in Zanzibar.">
+    <link rel="canonical" id="pageCanonical" href="https://zanzibiz.com/directory/">
+
+    <meta property="og:title" id="ogTitle" content="Listings in Zanzibar | ZanziBiz">
+    <meta property="og:description" id="ogDescription" content="Browse local businesses and services in Zanzibar.">
+    <meta property="og:url" id="ogUrl" content="https://zanzibiz.com/directory/">
+    <meta property="og:image" id="ogImage" content="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg/1280px-Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="twitterTitle" content="Listings in Zanzibar | ZanziBiz">
+    <meta name="twitter:description" id="twitterDescription" content="Browse local businesses and services in Zanzibar.">
+    <meta name="twitter:image" id="twitterImage" content="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg/1280px-Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg">
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0A66B2">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <script type="application/ld+json" id="pageSchema">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Zanzibar Business Directory",
+        "url": "https://zanzibiz.com/directory/"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+
+    <style>
+        .font-heading { font-family: 'Figtree', system-ui, sans-serif; }
+        .font-body { font-family: 'Figtree', sans-serif; }
+        .listing-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .listing-card:hover {
+            
+            box-shadow: 0 10px 28px rgba(0,0,0,0.10);
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+    </style>
+</head>
+<body class="font-body" style="background-color: #FFFFFF; color: #15191C;">
+    <!--zb:nav active="directory"-->
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav id="breadcrumb" class="flex text-sm text-gray-500 gap-2 items-center">
+                <a href="/" class="hover:text-[#0A66B2] transition-colors">Home</a>
+                <span>/</span>
+                <a href="/directory/" class="hover:text-[#0A66B2] transition-colors">Directory</a>
+                <span>/</span>
+                <span id="breadcrumbCategory" class="text-[#15191C] font-medium">Category</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Page header -->
+    <section class="zb-head zb-head--index">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex items-center gap-3 mb-3">
+                <span id="categoryIcon" class="hidden"></span>
+                <h1 id="pageHeading" class="font-heading font-bold text-[#15191C]">Zanzibar business directory</h1>
+            </div>
+            <p id="pageSubheading" class="text-gray-600 text-base"></p>
+        </div>
+    </section>
+
+    <!-- Not found state (hidden by default) -->
+    <div id="notFoundState" class="hidden max-w-2xl mx-auto text-center px-4 py-24">
+        <p class="text-5xl mb-4">&#128269;</p>
+        <h2 class="font-heading text-2xl font-bold text-[#15191C] mb-3">Category not found</h2>
+        <p class="text-gray-500 mb-6">The category you're looking for doesn't exist. Browse all categories in our directory.</p>
+        <a href="/directory/" class="inline-block bg-[#15191C] text-white px-6 py-3 rounded-xl font-semibold hover:bg-[#2d5a6e] transition-colors">View all categories</a>
+    </div>
+
+    <!-- Main listings content -->
+    <main id="mainContent" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Static crawlable listings for search engines; JS replaces with live data -->
+        <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><!--ssr:start-->
+            <a href="/business/tiki-beach-club-resort-1781949552213" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Tiki Beach Club &amp; Resort</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Paje</p></div>
+            </a>
+            <a href="/business/stone-town-heritage-house" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Stone Town Heritage House</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Stone Town</p></div>
+            </a>
+            <a href="/business/family-paradise-resort" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Family Paradise Resort</h3><p class="text-xs text-gray-400 mt-1">Accommodation &middot; Kiwengwa</p></div>
+            </a>
+            <a href="/business/jozani-forest-monkey-tour" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Jozani Forest Monkey Tour</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Jozani</p></div>
+            </a>
+            <a href="/business/sunset-dhow-cruise-experience" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Sunset Dhow Cruise Experience</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Stone Town</p></div>
+            </a>
+            <a href="/business/proud-zanzibar-tours-1774934113113" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Proud Zanzibar Tours</h3><p class="text-xs text-gray-400 mt-1">Activities &middot; Stone Town</p></div>
+            </a>
+            <a href="/business/nathero-car-rental-1776695285351" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Nathero Car Rental</h3><p class="text-xs text-gray-400 mt-1">Automotive &middot; East Coast</p></div>
+            </a>
+            <a href="/business/u-trip-1776695089031" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">U Trip Transport</h3><p class="text-xs text-gray-400 mt-1">Automotive &middot; East Coast</p></div>
+            </a>
+            <a href="/business/zanzibar-wellness-spa-massage" class="listing-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 block">
+                <div class="h-44 bg-[#E6F0FA] flex items-center justify-center"><img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="h-12 opacity-60"></div>
+                <div class="p-5"><h3 class="font-heading font-bold text-[#15191C] text-base">Zanzibar Wellness Spa &amp; Massage</h3><p class="text-xs text-gray-400 mt-1">Business &middot; Paje</p></div>
+            </a><!--ssr:end-->
+        </div>
+
+        <!-- Listings grid (populated by JS) -->
+        <div id="listingsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="hidden text-center py-20">
+            <p class="text-4xl mb-4">&#128203;</p>
+            <h3 class="font-heading text-xl font-bold text-[#15191C] mb-2">No listings yet</h3>
+            <p class="text-gray-500 text-sm mb-5">Be the first to list your business in this category.</p>
+            <a href="/" class="inline-block bg-[#0A66B2] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#b07822] transition-colors">View all listings</a>
+        </div>
+
+        <!-- Other categories -->
+        <div id="otherCategories" class="mt-16 pt-12 border-t border-gray-200">
+            <h2 class="font-heading text-xl font-bold text-[#15191C] mb-6">Browse other categories</h2>
+            <div id="otherCategoriesGrid" class="flex flex-wrap gap-3">
+                <a href="/directory/accommodation" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Accommodation</a>
+                <a href="/directory/activities" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Tours and activities</a>
+                <a href="/directory/automotive" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Car hire &amp; taxis</a>
+                <a href="/directory/business" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Local services</a>
+                <a href="/directory/events" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Events</a>
+                <a href="/directory/jobs" class="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors">Jobs</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- zb-browse-links -->
+    <nav aria-label="Explore ZanziBiz" style="background:#FFFFFF;border-top:1px solid #EBEBEB;font-family:'Figtree',system-ui,sans-serif">
+        <div style="max-width:80rem;margin:0 auto;padding:28px 16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+            <div>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar business directory</p>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
+                    <li><a href="/directory/accommodation" style="color:#0A66B2">Accommodation</a></li>
+                    <li><a href="/directory/activities" style="color:#0A66B2">Tours &amp; activities</a></li>
+                    <li><a href="/directory/automotive" style="color:#0A66B2">Car hire &amp; transport</a></li>
+                    <li><a href="/directory/business" style="color:#0A66B2">Local services</a></li>
+                    <li><a href="/directory/events" style="color:#0A66B2">Events</a></li>
+                    <li><a href="/directory/jobs" style="color:#0A66B2">Jobs</a></li>
+                </ul>
+            </div>
+            <div>
+                <p style="font-weight:700;color:#15191C;font-size:14px;margin:0 0 8px">Zanzibar travel guide</p>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px">
+                    <li><a href="/travel-guide/flights-to-zanzibar" style="color:#0A66B2">Flights to Zanzibar</a></li>
+                    <li><a href="/travel-guide/where-to-stay" style="color:#0A66B2">Where to stay</a></li>
+                    <li><a href="/travel-guide/hotels" style="color:#0A66B2">Hotels &amp; resorts</a></li>
+                    <li><a href="/travel-guide/tours" style="color:#0A66B2">Tours &amp; day trips</a></li>
+                    <li><a href="/travel-guide/airport-transfers" style="color:#0A66B2">Airport transfers</a></li>
+                    <li><a href="/travel-guide" style="color:#0A66B2">All guides</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+        <footer class="bg-[#15191C] text-white mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+                <div>
+                    <span class="zb-logo zb-logo--light zb-logo--lg mb-3" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <p class="text-white/60 text-sm max-w-xs">Zanzibar's trusted business directory and travel guide.</p>
+                </div>
+                <div class="flex flex-wrap gap-x-10 gap-y-4">
+                    <div>
+                        <p class="font-semibold text-sm mb-2">Directory</p>
+                        <ul class="space-y-1 text-sm text-white/60">
+                            <li><a href="/directory/accommodation" class="hover:text-white transition-colors">Accommodation</a></li>
+                            <li><a href="/directory/activities" class="hover:text-white transition-colors">Activities</a></li>
+                            <li><a href="/directory/automotive" class="hover:text-white transition-colors">Car hire &amp; taxis</a></li>
+                            <li><a href="/directory/business" class="hover:text-white transition-colors">Services</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm mb-2">Company</p>
+                        <ul class="space-y-1 text-sm text-white/60">
+                            <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
+                            <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
+                            <li><a href="/privacy" class="hover:text-white transition-colors">Privacy</a></li>
+                            <li><a href="/terms" class="hover:text-white transition-colors">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/40">
+                &copy; 2026 ZanziBiz. All rights reserved. Run by SQN Web, Kibondeni, Zanzibar &middot; <a href="/contact#legal" style="color:inherit;text-decoration:underline">Business details</a>.
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+    import { createClient } from '@supabase/supabase-js';
+
+    const supabase = createClient(
+        import.meta.env.VITE_SUPABASE_URL,
+        import.meta.env.VITE_SUPABASE_ANON_KEY
+    );
+
+    const CATEGORIES = {
+        accommodation: {
+            h1: 'Hotels, guesthouses and villas',
+            seoTitle: 'Zanzibar Accommodation: Hotels & Guesthouses | ZanziBiz',
+            label: 'Accommodation',
+            icon: '🏨',
+            description: 'Hotels, resorts, villas, guesthouses and beach bungalows in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Kendwa_Beach_%28Sunset_Kendwa_Hotel%29.JPG/1280px-Kendwa_Beach_%28Sunset_Kendwa_Hotel%29.JPG'
+        },
+        activities: {
+            h1: 'Tours and activities',
+            seoTitle: 'Zanzibar Tour Operators & Activities | ZanziBiz',
+            label: 'Tours & Activities',
+            icon: '🤿',
+            description: 'Snorkelling, diving, dhow cruises, spice tours, safaris and more in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Zanzibar_Dhow.jpg/1280px-Zanzibar_Dhow.jpg'
+        },
+        automotive: {
+            h1: 'Car hire, taxis and transfers',
+            seoTitle: 'Zanzibar Car Hire, Taxis & Transport | ZanziBiz',
+            label: 'Car hire & taxis',
+            icon: '🚗',
+            description: 'Car hire, scooter rental, tuk-tuks, taxis and airport transfers in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/DalaDala.jpg/1280px-DalaDala.jpg'
+        },
+        business: {
+            h1: 'Local services and shops',
+            seoTitle: 'Local Services & Businesses in Zanzibar | ZanziBiz',
+            label: 'Local Services',
+            icon: '🏪',
+            description: 'Tradespeople, professionals, shops and everyday local businesses in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Darajani_Market.jpg/1280px-Darajani_Market.jpg'
+        },
+        events: {
+            h1: 'Events and what’s on',
+            seoTitle: "Events in Zanzibar: Festivals & What's On | ZanziBiz",
+            label: 'Events',
+            icon: '🎉',
+            description: 'Festivals, cultural events, markets and things happening in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Food_Market%2C_Stone_Town_%2810164244853%29.jpg/1280px-Food_Market%2C_Stone_Town_%2810164244853%29.jpg'
+        },
+        jobs: {
+            h1: 'Jobs and vacancies',
+            seoTitle: 'Jobs in Zanzibar: Vacancies & Careers | ZanziBiz',
+            label: 'Jobs',
+            icon: '💼',
+            description: 'Job listings, vacancies and career opportunities in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Darajani_market_fruit_sellers.jpg/1280px-Darajani_market_fruit_sellers.jpg'
+        },
+        'useful-info': {
+            h1: 'Useful info',
+            seoTitle: 'Useful Info for Zanzibar | ZanziBiz',
+            label: 'Useful Info',
+            icon: 'ℹ️',
+            description: 'Essential information, tips and resources for living and working in Zanzibar.',
+            og: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg/1280px-Dhow_Sunset%2C_Zanzibar_%2810164046475%29.jpg'
+        }
+    };
+
+    function getStarRating(reviews) {
+        if (!reviews || reviews.length === 0) return null;
+        const avg = reviews.reduce((sum, r) => sum + (r.rating || 0), 0) / reviews.length;
+        return { avg: avg.toFixed(1), count: reviews.length };
+    }
+
+    function renderStars(avg) {
+        const full = Math.floor(avg);
+        const half = avg - full >= 0.5;
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+            if (i < full) html += '<span class="text-yellow-400">&#9733;</span>';
+            else if (i === full && half) html += '<span class="text-yellow-300">&#9733;</span>';
+            else html += '<span class="text-gray-300">&#9733;</span>';
+        }
+        return html;
+    }
+
+    function renderListingCard(listing) {
+        const imgs = Array.isArray(listing.images) ? listing.images.filter(Boolean) : [];
+        const title = escapeHtml(listing.title);
+        const initials = escapeHtml(String(listing.title || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase());
+        const rating = getStarRating(listing.reviews);
+        const featured = listing.status === 'boosted' || listing.status === 'featured';
+        let wa = String(listing.whatsapp || listing.phone || '').replace(/\D/g, ''); if (wa.startsWith('0')) wa = '255' + wa.slice(1);
+        const tel = String(listing.phone || '').replace(/[^\d+]/g, '');
+        const href = `/business/${encodeURIComponent(listing.slug || listing.id)}`;
+        const area = areaLabel(listing.location) || 'Zanzibar';
+        const catLabel = (CATEGORIES[listing.category] && CATEGORIES[listing.category].label) || '';
+        const verified = listing.business_profiles?.verified ? '<svg class="zb-card-tick" viewBox="0 0 24 24" role="img" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#0A66B2"/><path d="M7.5 12.5l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '';
+        return `
+        <article class="zb-card" onclick="if(!event.target.closest('a,button'))location.href='${href}'">
+            <div class="zb-card-photo">
+                ${imgs[0] ? `<img class="zb-card-blur" src="${escapeHtml(imgs[0])}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="zb-card-img" src="${escapeHtml(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
+                ${featured ? '<span class="zb-card-pill">Featured</span>' : ''}
+                ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
+                <button type="button" data-fav="${escapeHtml(listing.id)}" class="zb-card-save" aria-label="Save ${title}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+            </div>
+            <div class="zb-card-body">
+                <div class="zb-card-meta"><span>${escapeHtml(catLabel ? catLabel + ' · ' + area : area)}</span>${rating ? `<span class="zb-card-rating">★ ${rating.avg} <span>(${rating.count})</span></span>` : ''}</div>
+                <h3 class="zb-card-title"><a href="${href}">${title}</a>${verified}</h3>
+                ${listing.description ? `<p class="zb-card-desc">${escapeHtml(listing.description)}</p>` : ''}
+                <div class="zb-card-actions">
+                    ${wa ? `<a class="zb-btn-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</a>` : `<a class="zb-btn-view" href="${href}">View details</a>`}
+                    ${tel ? `<a class="zb-btn-call" href="tel:${escapeHtml(tel)}" aria-label="Call ${title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>` : ''}
+                </div>
+            </div>
+        </article>`;
+    }
+
+    function areaLabel(v) {
+        const s = String(v || '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+        return !s || /^(other|zanzibar)$/i.test(s) ? '' : s.toLowerCase().replace(/\b\p{L}/gu, c => c.toUpperCase());
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function setMeta(category, categoryData, listingCount, listings = []) {
+        const title = categoryData.seoTitle || `${categoryData.label} in Zanzibar | ZanziBiz`;
+        const description = listingCount > 0
+            ? `${categoryData.description} Compare ${listingCount} local listing${listingCount !== 1 ? 's' : ''} and contact them directly.`
+            : `${categoryData.description} Browse local listings on ZanziBiz.`;
+        const canonical = `https://zanzibiz.com/directory/${category}`;
+
+        document.getElementById('pageTitle').textContent = title;
+        document.getElementById('pageDescription').setAttribute('content', description);
+        document.getElementById('pageCanonical').setAttribute('href', canonical);
+        document.getElementById('ogTitle').setAttribute('content', title);
+        document.getElementById('ogDescription').setAttribute('content', description);
+        document.getElementById('ogUrl').setAttribute('content', canonical);
+        document.getElementById('ogImage').setAttribute('content', categoryData.og);
+        document.getElementById('twitterTitle').setAttribute('content', title);
+        document.getElementById('twitterDescription').setAttribute('content', description);
+        document.getElementById('twitterImage').setAttribute('content', categoryData.og);
+
+        document.getElementById('pageHeading').innerHTML = '<em>' + categoryData.h1 + '</em> in Zanzibar';
+        document.getElementById('categoryIcon').textContent = categoryData.icon;
+        document.getElementById('pageSubheading').textContent = `${listingCount} listing${listingCount !== 1 ? 's' : ''} — ${categoryData.description}`;
+        document.getElementById('breadcrumbCategory').textContent = categoryData.label;
+
+        const schemaEl = document.getElementById('pageSchema');
+        schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zanzibiz.com/" },
+                        { "@type": "ListItem", "position": 2, "name": "Directory", "item": "https://zanzibiz.com/directory/" },
+                        { "@type": "ListItem", "position": 3, "name": categoryData.label, "item": canonical }
+                    ]
+                },
+                {
+                    "@type": "CollectionPage",
+                    "@id": canonical,
+                    "url": canonical,
+                    "name": `${categoryData.label} in Zanzibar`,
+                    "description": description,
+                    "isPartOf": { "@id": "https://zanzibiz.com/#website" },
+                    "mainEntity": {
+                        "@type": "ItemList",
+                        "name": `${categoryData.label} in Zanzibar`,
+                        "numberOfItems": listingCount,
+                        "itemListElement": listings.map((l, i) => ({
+                            "@type": "ListItem",
+                            "position": i + 1,
+                            "url": `https://zanzibiz.com/business/${encodeURIComponent(l.slug || l.id)}`,
+                            "name": l.title
+                        }))
+                    }
+                }
+            ]
+        });
+    }
+
+    async function init() {
+        const params = new URLSearchParams(window.location.search);
+        let category = params.get('category');
+
+        if (!category) {
+            const pathMatch = window.location.pathname.match(/\/directory\/([^/?]+)/);
+            if (pathMatch) category = decodeURIComponent(pathMatch[1]);
+        }
+
+        if (!category || !CATEGORIES[category]) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('notFoundState').classList.remove('hidden');
+            document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
+            return;
+        }
+
+        const categoryData = CATEGORIES[category];
+
+        const { data: listings, error } = await supabase
+            .from('listings')
+            .select(`
+                id, title, slug, description, category, location, images, status, phone, whatsapp, created_at,
+                business_profiles(verified),
+                reviews(rating)
+            `)
+            .eq('category', category)
+            .in('status', ['active', 'boosted', 'featured'])
+            .order('status', { ascending: false })
+            .order('created_at', { ascending: false })
+            .limit(60);
+
+        if (error) {
+            console.error('Error fetching listings:', error);
+        }
+
+        // Set when netlify/functions/directory.mts rendered this page: the head,
+        // h1, ItemList and listing cards are already right. On a failed request
+        // keep them, instead of showing "No listings yet" over real listings.
+        const ssr = document.documentElement.hasAttribute('data-ssr');
+        if (error && ssr) return;
+
+        const results = listings || [];
+        if (!ssr) setMeta(category, categoryData, results.length, results);
+
+        document.getElementById('loadingState').classList.add('hidden');
+
+        if (results.length === 0) {
+            document.getElementById('emptyState').classList.remove('hidden');
+        } else {
+            const grid = document.getElementById('listingsGrid');
+            grid.innerHTML = results.map(renderListingCard).join('');
+            grid.classList.remove('hidden');
+        }
+
+        // Other categories links
+        const otherGrid = document.getElementById('otherCategoriesGrid');
+        otherGrid.innerHTML = '';
+        Object.entries(CATEGORIES)
+            .filter(([key]) => key !== category)
+            .forEach(([key, data]) => {
+                const a = document.createElement('a');
+                a.href = `/directory/${key}`;
+                a.className = 'inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 text-sm font-medium text-[#15191C] hover:border-[#0A66B2] hover:text-[#0A66B2] transition-colors';
+                a.textContent = data.label;
+                otherGrid.appendChild(a);
+            });
+        document.getElementById('otherCategories').classList.remove('hidden');
+    }
+
+    init();
+    </script>
+</body>
+</html>

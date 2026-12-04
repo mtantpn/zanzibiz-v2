@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Liked Listings - ZanziBiz</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0A66B2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <style>
+        #__auth_overlay {
+            position: fixed; inset: 0; z-index: 99999;
+            background: #FFFFFF;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 16px;
+        }
+        #__auth_overlay .auth-spinner {
+            width: 44px; height: 44px;
+            border: 3px solid #e5e0d8;
+            border-top-color: #0A66B2;
+            border-radius: 50%;
+            animation: auth-spin 0.75s linear infinite;
+        }
+        #__auth_overlay p {
+            font-family: 'Figtree', system-ui, sans-serif;
+            font-size: 14px; color: #6b7280; margin: 0;
+        }
+        @keyframes auth-spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body class="font-body bg-ivory zb-dash">
+    <div id="__auth_overlay">
+        <div class="auth-spinner"></div>
+        <p>Loading your favourites&hellip;</p>
+    </div>
+    <!--zb:nav-->
+    <!--zb:acct active="liked"-->
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+            <div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#15191C]">Liked listings</h1>
+                <p class="text-gray-600 mt-2">Your favorite businesses and places</p>
+            </div>
+            <div class="flex items-center space-x-2 text-[#D93025]">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                </svg>
+                <span id="likedCount" class="font-semibold">0 liked</span>
+            </div>
+        </div>
+
+        <div id="emptyState" class="hidden text-center py-16">
+            <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">No liked listings yet</h3>
+            <p class="text-gray-500 mb-6">Start exploring and save your favorite businesses</p>
+            <a href="/directory/" style="background:#FCD116;color:#15191C;border-radius:10px;font-family:'Figtree',sans-serif;font-weight:700;" class="inline-block px-6 py-3 hover:opacity-90 transition-opacity">
+                Browse listings
+            </a>
+        </div>
+
+        <div id="loadingState" class="text-center py-16">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#0A66B2]"></div>
+            <p class="text-gray-600 mt-4">Loading your liked listings...</p>
+        </div>
+
+        <div id="listingsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from '../lib/supabase.js';
+        import { requireAuth } from '../lib/auth-guard.js';
+
+        async function loadLikedListings() {
+            const authResult = await requireAuth('any');
+            if (!authResult) return;
+
+            const session = { user: authResult.user };
+
+            // Load user profile for dropdown menu
+            const { data: profile } = await supabase
+                .from('profiles')
+                .select('full_name, user_type, business_profiles(*)')
+                .eq('id', session.user.id)
+                .maybeSingle();
+
+            if (profile) {
+                const fullName = profile.full_name || session.user.email.split('@')[0];
+                const firstName = fullName.split(' ')[0];
+                document.getElementById('userMenuName').textContent = firstName;
+                document.getElementById('userMenuInitial').textContent = firstName.charAt(0).toUpperCase();
+
+                // Show dashboard link for business users
+                if (profile.user_type === 'business') {
+                    document.getElementById('businessDashboardLink').classList.remove('hidden');
+                }
+            }
+
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            const listingsGrid = document.getElementById('listingsGrid');
+
+            loadingState.classList.remove('hidden');
+
+            try {
+                const { data: favorites, error } = await supabase
+                    .from('favorites')
+                    .select(`
+                        listing_id,
+                        listings (
+                            id,
+                            title,
+                            description,
+                            category,
+                            location,
+                            price,
+                            images,
+                            slug
+                        )
+                    `)
+                    .eq('user_id', session.user.id)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const likedListings = favorites?.map(f => f.listings).filter(l => l !== null) || [];
+
+                loadingState.classList.add('hidden');
+                document.getElementById('likedCount').textContent = `${likedListings.length} liked`;
+
+                if (likedListings.length === 0) {
+                    listingsGrid.classList.add('hidden');
+                    listingsGrid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    listingsGrid.classList.remove('hidden');
+                    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+                    const safeUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? esc(u) : '';
+                    listingsGrid.innerHTML = likedListings.map(listing => `
+                        <div data-liked-card="${esc(listing.id)}" class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] overflow-hidden hover:shadow-md transition-shadow">
+                            <div class="h-48 bg-[#F3EFE6] relative overflow-hidden">
+                                ${listing.images && safeUrl(listing.images[0]) ?
+                                    `<img src="${safeUrl(listing.images[0])}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-125 brightness-90"><img src="${safeUrl(listing.images[0])}" alt="${esc(listing.title)}" class="relative w-full h-full object-contain">` :
+                                    `<div class="w-full h-full flex items-center justify-center bg-[#E3EEF8] text-[#0A66B2] text-5xl font-extrabold" style="font-family:'Bricolage Grotesque',sans-serif">${esc((listing.title||'?').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase())}</div>`
+                                }
+                                <button type="button" onclick="unlikeListing('${esc(listing.id)}', this)" aria-label="Remove ${esc(listing.title)} from saved" class="absolute top-3 right-3 bg-white rounded-full p-2 hover:bg-gray-100 transition-colors">
+                                    <svg class="w-5 h-5 text-[#D93025] fill-current" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-semibold text-lg text-[#15191C] mb-2">${esc(listing.title)}</h3>
+                                <p class="text-gray-600 text-sm mb-3 line-clamp-2">${esc(listing.description || 'No description available')}</p>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-gray-500 capitalize">${esc(listing.category)}</span>
+                                    <span class="text-gray-500">${esc(String(listing.location || 'Zanzibar').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()))}</span>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <a href="/business/${encodeURIComponent(listing.slug || listing.id)}" class="text-[#0A66B2] hover:opacity-80 font-medium">View details →</a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading liked listings:', error);
+                loadingState.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.querySelector('h3').textContent = 'Error Loading Listings';
+                emptyState.querySelector('p').textContent = 'Please try again later';
+            }
+        }
+
+        async function checkUserType() {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) return;
+
+            const { data: profile } = await supabase
+                .from('profiles')
+                .select('user_type')
+                .eq('id', session.user.id)
+                .maybeSingle();
+
+            if (profile?.user_type === 'business') {
+                document.getElementById('businessDashboardLink').classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            supabase.auth.signOut({ scope: 'local' });
+            window.location.href = '../index.html';
+        }
+
+        checkUserType();
+        window.unlikeListing = async function(listingId, btn) {
+            if (btn) btn.disabled = true;
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                alert('Please log in to manage favorites');
+                return;
+            }
+
+            try {
+                const { error } = await supabase
+                    .from('favorites')
+                    .delete()
+                    .eq('user_id', session.user.id)
+                    .eq('listing_id', listingId);
+
+                if (error) throw error;
+
+                const card = document.querySelector(`[data-liked-card="${CSS.escape(listingId)}"]`);
+                if (card && document.querySelectorAll('[data-liked-card]').length > 1) {
+                    card.remove();
+                    const left = document.querySelectorAll('[data-liked-card]').length;
+                    document.getElementById('likedCount').textContent = `${left} liked`;
+                } else {
+                    await loadLikedListings();
+                }
+            } catch (error) {
+                console.error('Error removing favorite:', error);
+                if (btn) btn.disabled = false;
+                alert('Sorry, that could not be removed. Please try again.');
+            }
+        };
+
+        // Toggle user dropdown
+        document.getElementById('userMenuButton')?.addEventListener('click', () => {
+            document.getElementById('userDropdown').classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const userMenu = document.getElementById('userMenu');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenu && !userMenu.contains(e.target)) {
+                userDropdown?.classList.add('hidden');
+            }
+        });
+
+        loadLikedListings();
+    </script>
+    <p style="text-align:center;font-size:12px;color:#6B7A8D;padding:24px 16px 32px;margin:0"><a href="/terms" style="color:inherit">Terms of use</a> · <a href="/privacy" style="color:inherit">Privacy policy</a> · <a href="/listing-rules" style="color:inherit">Listing rules</a></p>
+</body>
+</html>
