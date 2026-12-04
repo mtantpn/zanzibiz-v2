@@ -5,3 +5,12 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Netlify Image CDN (/.netlify/images): remote photos it may resize and cache.
+# Used by lib/img.js and the homepage hero.
+[images]
+  remote_images = [
+    "https://jaoyujiwqzzrdhmzntlj\\.supabase\\.co/storage/.*",
+    "https://images\\.pexels\\.com/.*",
+    "https://upload\\.wikimedia\\.org/.*"
+  ]

@@ -37,9 +37,33 @@ function siteNav() {
   };
 }
 
+// Homepage only: put its CSS straight into the HTML instead of 3 separate
+// stylesheet requests that block the first paint (PageSpeed "render-blocking
+// requests"). Other pages keep cached /assets/*.css files.
+const INLINE_CSS_PAGES = new Set(['index.html']);
+function inlineHomeCss() {
+  return {
+    name: 'zb-inline-home-css',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      for (const page of INLINE_CSS_PAGES) {
+        const html = bundle[page];
+        if (!html || html.type !== 'asset') continue;
+        let src = String(html.source);
+        src = src.replace(/<link rel="stylesheet"(?: crossorigin)? href="\/(assets\/[^"]+\.css)">/g, (tag, file) => {
+          const css = bundle[file];
+          return css && css.type === 'asset' ? `<style>${String(css.source)}</style>` : tag;
+        });
+        html.source = src;
+      }
+    },
+  };
+}
+
 export default defineConfig({
   root: '.',
-  plugins: [siteNav(), zanzistory()],
+  plugins: [siteNav(), zanzistory(), inlineHomeCss()],
   css: {
     postcss: {
       plugins: [

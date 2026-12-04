@@ -38,10 +38,15 @@
     <meta name="msapplication-TileColor" content="#15191C">
     <meta name="msapplication-config" content="/browserconfig.xml">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://upload.wikimedia.org">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts are served from this site (no Google Fonts round trips) and the
+         hero photo through Netlify's image CDN (same origin, resized, WebP/AVIF). -->
+    <link rel="preload" href="/fonts/bricolage-grotesque-v9-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/figtree-v9-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" media="(min-width: 1024px)" imagesrcset="/.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=640&amp;q=72 640w, /.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=960&amp;q=72 960w, /.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=1280&amp;q=72 1280w, /.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=1920&amp;q=72 1920w" imagesizes="(min-width:1024px) 46vw, 100vw" fetchpriority="high">
+    <style>
+        @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 800;font-stretch:100%;font-display:swap;src:url(/fonts/bricolage-grotesque-v9-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+        @font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/figtree-v9-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    </style>
     <link rel="stylesheet" href="/lib/design-system.css">
     <link rel="stylesheet" href="/src/tailwind.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
@@ -694,7 +699,7 @@
             </ul>
         </div>
         <figure class="v3-photo">
-            <img class="v3-photo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/1280px-Harvesting_seaweed_in_Jambiani.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/960px-Harvesting_seaweed_in_Jambiani.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Harvesting_seaweed_in_Jambiani.jpg/1920px-Harvesting_seaweed_in_Jambiani.jpg 1920w" sizes="(min-width:1024px) 46vw, 100vw" alt="Seaweed farmers in the lagoon at Jambiani, Zanzibar" fetchpriority="high" width="1920" height="1280">
+            <img class="v3-photo-img" src="/.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=960&amp;q=72" srcset="/.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=640&amp;q=72 640w, /.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=960&amp;q=72 960w, /.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=1280&amp;q=72 1280w, /.netlify/images?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F85%2FHarvesting_seaweed_in_Jambiani.jpg%2F1920px-Harvesting_seaweed_in_Jambiani.jpg&amp;w=1920&amp;q=72 1920w" sizes="(min-width:1024px) 46vw, 100vw" alt="Seaweed farmers in the lagoon at Jambiani, Zanzibar" decoding="async" width="1920" height="1280">
             <figcaption><a href="https://commons.wikimedia.org/wiki/File:Harvesting_seaweed_in_Jambiani.jpg" rel="noopener">Seaweed farmers, Jambiani. Photo: Yann Macherez, CC BY-SA 4.0</a></figcaption>
         </figure>
         </div>
@@ -1289,6 +1294,7 @@
         import { initPWA } from './lib/pwa.js';
         import { initLanguage, setLanguage, getCurrentLanguage, t } from './lib/i18n.js';
         import { gaEvent } from './lib/ga.js';
+        import { cdnImg } from './lib/img.js';
 
         // Ensure DOM is ready before initializing
         function initializeApp() {
@@ -1455,7 +1461,7 @@
             return `
                 <article class="zb-card" onclick="viewListingDetail('${listing.id}')">
                     <div class="zb-card-photo">
-                        ${imgs[0] ? `<img class="zb-card-blur" src="${zbEsc(imgs[0])}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="zb-card-img" src="${zbEsc(imgs[0])}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
+                        ${imgs[0] ? `<img class="zb-card-blur" src="${zbEsc(cdnImg(imgs[0], 160))}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="zb-card-img" src="${zbEsc(cdnImg(imgs[0], 640))}" alt="${title}" loading="lazy" decoding="async">` : `<span class="zb-card-initials" aria-hidden="true">${initials}</span>`}
                         ${pill}
                         ${imgs.length > 1 ? `<span class="zb-card-count">${imgs.length} photos</span>` : ''}
                         <button type="button" data-fav="${listing.id}" class="zb-card-save" aria-label="Save ${title}" aria-pressed="false">
@@ -1485,7 +1491,7 @@
                 <div class="compact-listing cursor-pointer" onclick="viewListingDetail('${zbEsc(listing.id)}')">
                     <div class="relative">
                         ${listing.images && listing.images[0] ?
-                            `<img loading="lazy" decoding="async" src="${zbEsc(listing.images[0])}" alt="${zbEsc(listing.title)}">` :
+                            `<img loading="lazy" decoding="async" src="${zbEsc(cdnImg(listing.images[0], 640))}" alt="${zbEsc(listing.title)}">` :
                             `<div class="w-[120px] h-[120px] bg-white rounded-lg flex items-center justify-center">
                                 <img loading="lazy" decoding="async" width="320" height="320" src="/brand/mark.svg" alt="" class="w-16 h-16 object-contain opacity-60">
                             </div>`
@@ -1567,10 +1573,10 @@
                                     <!-- Image Section -->
                                     <div class="md:w-64 h-40 md:h-auto overflow-hidden flex-shrink-0">
                                         <img loading="lazy" decoding="async"
-                                            src="${randomPost.featured_image || 'https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg'}"
+                                            src="${cdnImg(randomPost.featured_image || 'https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg', 640)}"
                                             alt="${randomPost.title}"
                                             class="w-full h-full object-cover"
-                                            onerror="this.src='https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg'"
+                                            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg?auto=compress&cs=tinysrgb&w=640'"
                                         />
                                     </div>
 
@@ -1739,7 +1745,7 @@
             if (!mdPhotos.length) return;
             mdCur = ((relative ? mdCur + i : i) + mdPhotos.length) % mdPhotos.length;
             const main = document.getElementById('mdMain');
-            if (main) { main.src = mdPhotos[mdCur]; main.alt = `Photo ${mdCur + 1} of ${mdPhotos.length}`; }
+            if (main) { main.src = cdnImg(mdPhotos[mdCur], 1200); main.alt = `Photo ${mdCur + 1} of ${mdPhotos.length}`; }
             const count = document.getElementById('mdCount');
             if (count) count.textContent = `${mdCur + 1} / ${mdPhotos.length}`;
             document.querySelectorAll('#mdThumbs button').forEach((b, j) => {
@@ -1778,7 +1784,7 @@
                 ${hasImages ? `
                     <div class="mb-6">
                         <div id="mdStage" class="relative h-72 sm:h-96 bg-[#F3F4F6] rounded-xl overflow-hidden select-none">
-                            <img id="mdMain" decoding="async" src="${escAttr(images[0])}" alt="${escAttr(listing.title)} photo 1" class="w-full h-full object-contain">
+                            <img id="mdMain" decoding="async" src="${escAttr(cdnImg(images[0], 1200))}" alt="${escAttr(listing.title)} photo 1" class="w-full h-full object-contain">
                             ${renderBadges(listing)}
                             ${images.length > 1 ? `
                                 <button type="button" onclick="mdShow(-1, true)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow text-[#15191C] text-xl font-bold hover:bg-white" aria-label="Previous photo">&#8249;</button>
@@ -1790,7 +1796,7 @@
                             <div id="mdThumbs" class="flex gap-2 mt-3 overflow-x-auto">
                                 ${images.map((img, i) => `
                                     <button type="button" onclick="mdShow(${i})" class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${i === 0 ? 'border-[#0A66B2]' : 'border-transparent'} hover:border-[#0A66B2] transition-colors" aria-label="Show photo ${i + 1}">
-                                        <img loading="lazy" decoding="async" src="${escAttr(img)}" alt="" class="w-full h-full object-cover">
+                                        <img loading="lazy" decoding="async" src="${escAttr(cdnImg(img, 240))}" alt="" class="w-full h-full object-cover">
                                     </button>
                                 `).join('')}
                             </div>
