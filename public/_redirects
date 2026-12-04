@@ -29,6 +29,9 @@
 # Clean travel-guide sub-page URLs (specific static pages first, then dynamic slug catch-all)
 /travel-guide /travel-guide.html 200
 /travel-guide/all /blog.html 200
+# /travel-guide, /travel-guide/all and /travel-guide/topics/:topic are server-rendered by
+# netlify/functions/guides-hub.mts; these rewrites are only the client-side fallback.
+/travel-guide/topics/:topic /blog.html 200
 /travel-guide/flights-to-zanzibar /travel-guide/flights-to-zanzibar.html 200
 /travel-guide/where-to-stay /travel-guide/where-to-stay.html 200
 /travel-guide/hotels /travel-guide/hotels.html 200
