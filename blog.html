@@ -147,7 +147,7 @@
             if (a.dataset.topicLink === topicKey) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
         });
         if (topic && !ssr) {
-            document.getElementById('archiveTitle').textContent = topic.label + ' in Zanzibar';
+            document.getElementById('archiveTitle').textContent = /zanzibar/i.test(topic.label) ? topic.label : topic.label + ' in Zanzibar';
             document.getElementById('archiveIntro').textContent = topic.intro;
         }
 
