@@ -209,7 +209,7 @@ export default async (req: Request, context: Context) => {
     ? `<p class="mt-8 text-sm" style="color:#5B6368;">More on this: ${topic.extra.map(([l, u]) => `<a href="${u}" style="color:#0A66B2;font-weight:600;">${esc(l)}</a>`).join(" · ")}</p>`
     : "";
   html = fillPlaceholder(html, `<div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">${list.map(archiveCard).join("")}</div>${extras}`);
-  html = html.replace(/(<h1 id="archiveTitle"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${esc(topic ? topic.label + " in Zanzibar" : "All Zanzibar travel guides")}$2`);
+  html = html.replace(/(<h1 id="archiveTitle"[^>]*>)[\s\S]*?(<\/h1>)/, `$1${esc(topic ? (/zanzibar/i.test(topic.label) ? topic.label : topic.label + " in Zanzibar") : "All Zanzibar travel guides")}$2`);
   if (topic) html = html.replace(/(<p id="archiveIntro"[^>]*>)[\s\S]*?(<\/p>)/, `$1${esc(topic.intro)}$2`);
   html = html.replace(/<body\b([^>]*)>/i, `<body$1 data-topic="${topic ? topic.key : "all"}">`);
   return htmlResponse(html);
