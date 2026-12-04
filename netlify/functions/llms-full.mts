@@ -6,6 +6,7 @@
 import type { Config } from "@netlify/functions";
 import { db, plain, SITE, stagingHeaders } from "./_lib/seo.mts";
 import { areaLabel, subLabel, isoDate, clean } from "./_lib/aio.mts";
+import zanzistory from "../../zanzistory/episodes.json";
 
 const CATEGORIES: [string, string][] = [
   ["accommodation", "Accommodation"],
@@ -95,6 +96,16 @@ export default async () => {
     const excerpt = htmlLine(p.excerpt || p.content, 200);
     out.push(`- [${line(p.title, 140)}](${SITE}/travel-guide/${encodeURIComponent(p.slug)})${updated ? ` (updated ${updated})` : ""}${excerpt ? `: ${excerpt}` : ""}`);
   }
+  // ZanziStory: the comic series, from the same episodes.json that builds its pages.
+  const issues = ((zanzistory as any).episodes || []).filter((e: any) => e.status === "published");
+  const day = String((zanzistory as any).schedule?.day || "").trim();
+  out.push(
+    "", "## ZanziStory comics", "",
+    `${SITE}/zanzistory: ZanziStory is Zanzibar's own weekly comic series, free to read in the browser, with a new issue ${day ? `every ${day}` : "every week"}${issues[0]?.date ? ` since ${issues[0].date}` : ""}. Published by ZanziBiz.`,
+    "First series: Mfalme wa Mawimbi (Swahili for \"The King of the Waves\"). Set in Zanzibar (Jambiani, Stone Town, Nungwi, Mnemba Atoll, Prison Island), in English with Swahili character names and titles.",
+    "",
+  );
+  for (const e of issues) out.push(`- [Issue ${e.number}: ${line(e.title, 140)}](${SITE}/zanzistory/ep-${e.number})${e.date ? ` (${e.date})` : ""}: ${line(e.summary, 240)}`);
   out.push("", "## About", "", `- [About ZanziBiz](${SITE}/about): who runs the site and how listings work`, `- [Contact](${SITE}/contact)`, `- [Sitemap](${SITE}/sitemap.xml)`, "");
 
   return new Response(out.join("\n"), {

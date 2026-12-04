@@ -1,5 +1,8 @@
 {
-  "_help": "ZanziStory episodes. Add one object per episode, newest number last. status is 'soon' (listed, no reader page yet) or 'published' (gets a reader page at /zanzistory/ep-N). Images live in public/zanzistory/ep-N/. pages are read top to bottom. places link businesses that appear in the episode. A title-less 'soon' issue shows as 'Title to be announced'. cast lists cast.json slugs, or objects {name, title, face} for people without a card (face: a 320x320 crop from the issue's pages). credits print at the end of the issue. See scripts/vite-zanzistory.mjs and zanzistory/DESIGN.md.",
+  "_help": "ZanziStory episodes. Add one object per episode, newest number last. status is 'soon' (listed, no reader page yet) or 'published' (gets a reader page at /zanzistory/ep-N). Images live in public/zanzistory/ep-N/. pages are read top to bottom. places link businesses that appear in the episode. A title-less 'soon' issue shows as 'Title to be announced'. cast lists cast.json slugs, or objects {name, title, face} for people without a card (face: a 320x320 crop from the issue's pages). credits print at the end of the issue. See scripts/vite-zanzistory.mjs and zanzistory/DESIGN.md. schedule.day is the weekly release day (e.g. \"Tuesday\"); leave it empty and pages say \"every week\". A soon issue can carry a date (YYYY-MM-DD) and the page shows when it is out.",
+  "schedule": {
+    "day": ""
+  },
   "episodes": [
     {
       "number": 1,

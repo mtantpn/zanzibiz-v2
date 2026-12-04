@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mfalme wa Mawimbi, The King of the Waves: a Zanzibar comic | ZanziStory</title>
-    <meta name="description" content="Mfalme wa Mawimbi is a ZanziStory comic. Amani Juma, a freediver from Jambiani, is chosen by a glowing cowrie shell to guard Zanzibar's seas against Kivuli wa Bahari, the Shadow of the Sea. Meet the cast and read it free.">
+    <title>Mfalme wa Mawimbi: Zanzibar's own weekly comic series | ZanziStory</title>
+    <meta name="description" content="ZanziStory is Zanzibar's own weekly comic series, free to read on your phone. In Mfalme wa Mawimbi, a freediver from Jambiani is chosen by a glowing cowrie shell to guard the island's seas. New issue every week.">
     <link rel="canonical" href="https://zanzibiz.com/zanzistory">
     <meta name="theme-color" content="#0A0E14">
-    <meta property="og:title" content="Mfalme wa Mawimbi: The King of the Waves">
-    <meta property="og:description" content="A Zanzibar comic. The ocean chose Amani Juma. Now the Shadow of the Sea is rising.">
+    <meta property="og:title" content="Mfalme wa Mawimbi: Zanzibar's own weekly comic">
+    <meta property="og:description" content="Zanzibar's own weekly comic series. The ocean chose Amani Juma. Now the Shadow of the Sea is rising. Free to read.">
     <meta property="og:url" content="https://zanzibiz.com/zanzistory">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ZanziBiz">
@@ -16,8 +16,8 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mfalme wa Mawimbi: The King of the Waves">
-    <meta name="twitter:description" content="A Zanzibar comic. The ocean chose Amani Juma. Now the Shadow of the Sea is rising.">
+    <meta name="twitter:title" content="Mfalme wa Mawimbi: Zanzibar's own weekly comic">
+    <meta name="twitter:description" content="Zanzibar's own weekly comic series. The ocean chose Amani Juma. Now the Shadow of the Sea is rising. Free to read.">
     <meta name="twitter:image" content="https://zanzibiz.com/zanzistory/og.jpg">
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
@@ -198,6 +198,23 @@
         .zs-steps li { counter-increment: s; display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,.45); border: 1.5px solid var(--zs-paper-ink); padding: 11px 14px; font: 600 15px/1.4 var(--zs-body); }
         .zs-steps li::before { content: counter(s); font: 400 30px/1 var(--zs-sfx); min-width: 20px; color: var(--zs-blue); }
 
+        .zs-tagline { margin: 0 0 22px; max-width: 34ch; font: 600 17px/1.45 var(--zs-body); color: var(--zs-paper); }
+        .zs-logo-sub { margin-bottom: 14px; }
+        /* About ZanziStory: key facts + questions */
+        .zs-faq { display: grid; gap: 28px; }
+        @media (min-width: 900px) { .zs-faq { grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: start; } }
+        .zs-facts { margin: 0; border: 2px solid #000; outline: 1.5px solid var(--zs-line); background: #0D131B; padding: 6px 18px; }
+        .zs-facts div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--zs-line); }
+        .zs-facts div:last-child { border-bottom: 0; }
+        .zs-facts dt { font: 700 13.5px/1.4 var(--zs-letter); letter-spacing: .1em; text-transform: uppercase; color: var(--zs-glow); }
+        .zs-facts dd { margin: 0; font-size: 15px; line-height: 1.5; color: #D3DAE0; }
+        .zs-faq-list { border-top: 1px solid var(--zs-line); }
+        .zs-faq-item { border-bottom: 1px solid var(--zs-line); }
+        .zs-faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font: 700 17px/1.35 var(--zs-body); color: var(--zs-paper); }
+        .zs-faq-item summary::-webkit-details-marker { display: none; }
+        .zs-faq-item summary::after { content: "+"; flex: none; font: 400 24px/1 var(--zs-sfx); color: var(--zs-glow); }
+        .zs-faq-item[open] summary::after { content: "–"; }
+        .zs-faq-item p { margin: 0 0 18px; max-width: 62ch; font-size: 16px; line-height: 1.65; color: #D3DAE0; }
         /* Follow strip */
         .zs-follow { margin: 64px 0 0; border-top: 1px solid var(--zs-line); background: #070A0F; }
         .zs-wrap.zs-follow-in { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; padding-top: 34px; padding-bottom: 34px; }
@@ -205,45 +222,7 @@
         .zs-follow p { margin: 0; color: var(--zs-mist); }
     </style>
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "CollectionPage",
-                "@id": "https://zanzibiz.com/zanzistory#page",
-                "url": "https://zanzibiz.com/zanzistory",
-                "name": "Mfalme wa Mawimbi, The King of the Waves: a ZanziStory comic",
-                "description": "The series home of Mfalme wa Mawimbi: the cast, the issues, and how local businesses can appear in the story.",
-                "inLanguage": "en",
-                "isPartOf": { "@id": "https://zanzibiz.com/#website" },
-                "publisher": { "@id": "https://zanzibiz.com/#organization" },
-                "primaryImageOfPage": "https://zanzibiz.com/zanzistory/cover.webp",
-                "mainEntity": { "@id": "https://zanzibiz.com/zanzistory#series" },
-                "dateModified": "2026-12-01"
-            },
-            {
-                "@type": "ComicSeries",
-                "@id": "https://zanzibiz.com/zanzistory#series",
-                "name": "Mfalme wa Mawimbi",
-                "alternateName": "The King of the Waves",
-                "url": "https://zanzibiz.com/zanzistory",
-                "image": "https://zanzibiz.com/zanzistory/cover.webp",
-                "description": "A comic set in Zanzibar. Amani Juma, a freediver from Jambiani, is chosen by a glowing cowrie shell to become Mfalme wa Mawimbi, the guardian of the island's seas, as Kivuli wa Bahari, the Shadow of the Sea, rises from the deep.",
-                "genre": ["Fantasy", "Action", "Mythology"],
-                "inLanguage": "en",
-                "isAccessibleForFree": true,
-                "contentLocation": { "@type": "Place", "name": "Zanzibar" },
-                "character": [
-                    { "@type": "Person", "name": "Amani Juma" },
-                    { "@type": "Person", "name": "Kivuli wa Bahari" },
-                    { "@type": "Person", "name": "Kito" },
-                    { "@type": "Person", "name": "Zuri" },
-                    { "@type": "Person", "name": "Mzee Bahari" }
-                ],
-                "publisher": { "@id": "https://zanzibiz.com/#organization" }
-            }
-        ]
-    }
+<!--zs:jsonld-->
     </script>
 </head>
 <body class="zs">
@@ -261,6 +240,7 @@
                 <p class="zs-cap zs-presents"><span class="zs-cap-title">ZanziStory presents</span></p>
                 <h1 class="zs-logo" id="zsTitle" lang="sw"><span>Mfalme</span><span>wa Mawimbi</span></h1>
                 <p class="zs-logo-sub">The King of the Waves</p>
+                <p class="zs-tagline"><!--zs:tagline--></p>
                 <ul class="zs-narr" aria-label="From Issue 1">
                     <li class="zs-cap zs-cap--line">Where I come from, the ocean is not water.</li>
                     <li class="zs-cap zs-cap--line">It is memory. It is life. It is danger.</li>
@@ -273,7 +253,7 @@
                     <a class="zs-btn zs-btn--wa" href="https://wa.me/255651532484?text=Hi%20ZanziBiz%21%20Please%20send%20me%20new%20Mfalme%20wa%20Mawimbi%20issues." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>Follow on WhatsApp</a>
                 </div>
                 <ul class="zs-chips" aria-label="About this comic">
-                    <li>Ocean fantasy</li><li>Swahili myth</li><li>Set in Zanzibar</li><li>Free to read</li>
+                    <li>Weekly comic</li><li>Set in Zanzibar</li><li>Swahili names</li><li>Ocean fantasy</li><li>Free to read</li>
                 </ul>
             </div>
         </div>
@@ -285,6 +265,7 @@
                 <li><a href="#cast" class="is-on">The cast</a></li>
                 <li><a href="#story">The story</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#sponsor">Your business</a></li>
             </ul>
         </div>
@@ -326,13 +307,25 @@
             <div>
                 <p class="zs-places-h">Where the story goes</p>
                 <ul class="zs-places">
-                    <li><b>Jambiani</b><span>Beaches and reef</span></li>
-                    <li><b>Stone Town</b><span>Rooftops</span></li>
-                    <li><b>Nungwi</b><span>Coral reefs</span></li>
-                    <li><b>Mnemba</b><span>Island and atoll</span></li>
-                    <li><b>Prison Island</b><span>Changuu</span></li>
-                    <li><b>The deep</b><span>Trenches where spirits live</span></li>
+                    <!--zs:setting-->
                 </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. What ZanziStory is: key facts and common questions -->
+    <section class="zs-sec" id="faq" aria-labelledby="zsFaqH">
+        <div class="zs-sec-head">
+            <p class="zs-cap" style="justify-self:start"><span class="zs-cap-title">About ZanziStory</span></p>
+            <h2 class="zs-h2" id="zsFaqH">Zanzibar's own comic</h2>
+            <p class="zs-sub">ZanziStory is a weekly comic series made for Zanzibar: set on the island, with Swahili names, the island's reefs and fishing villages, and spirits of the sea. Here's what to know.</p>
+        </div>
+        <div class="zs-faq">
+            <dl class="zs-facts" aria-label="Key facts">
+                    <!--zs:facts-->
+            </dl>
+            <div class="zs-faq-list">
+            <!--zs:faq-->
             </div>
         </div>
     </section>
@@ -362,7 +355,7 @@
             </div>
             <div class="zs-actions">
                 <a class="zs-btn zs-btn--wa" href="https://wa.me/255651532484?text=Hi%20ZanziBiz%21%20Please%20send%20me%20new%20Mfalme%20wa%20Mawimbi%20issues." target="_blank" rel="noopener">Follow on WhatsApp</a>
-                <a class="zs-btn zs-btn--line" href="https://wa.me/?text=Mfalme%20wa%20Mawimbi%2C%20a%20comic%20set%20in%20Zanzibar%3A%20https%3A%2F%2Fzanzibiz.com%2Fzanzistory" target="_blank" rel="noopener">Share with a friend</a>
+                <a class="zs-btn zs-btn--line" href="https://wa.me/?text=Mfalme%20wa%20Mawimbi%2C%20Zanzibar%27s%20own%20weekly%20comic%3A%20https%3A%2F%2Fzanzibiz.com%2Fzanzistory" target="_blank" rel="noopener">Share with a friend</a>
             </div>
         </div>
     </section>
