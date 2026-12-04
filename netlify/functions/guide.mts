@@ -106,6 +106,9 @@ export default async (req: Request, context: Context) => {
   // The server article has the page's h1; the client view's title (unused
   // when the page is server-rendered) must not be a second one.
   html = html.replace(/<h1 id="postTitle"([^>]*)><\/h1>/, '<div id="postTitle"$1></div>');
+  // The client-side "Guide not found" panel is hidden, but crawlers still read
+  // its text; a found article does not need it.
+  html = html.replace(/<div id="postNotFound"[\s\S]*?<\/a>\s*<\/div>/, '<div id="postNotFound" class="hidden"></div>');
   return htmlResponse(html);
 };
 
