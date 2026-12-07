@@ -9,6 +9,21 @@ import type { Config, Context } from "@netlify/functions";
 import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
 import { ORG_ID, isoDate, longDate } from "./_lib/aio.mts";
 import { TOPICS, topicOf, topicBySlug, topicUrl } from "../../lib/guide-topics.js";
+import { PARTNERS, partnerOrder } from "../../lib/partners.js";
+
+// "Book your trip" rows, boosted partners first (see lib/partners.js).
+// Kiwi has its own row above these (our flights guide), so it is skipped here.
+function partnerRows() {
+  return partnerOrder()
+    .filter((id) => id !== "kiwi")
+    .map((id) => {
+      const x = (PARTNERS as any)[id];
+      return `<a class="tg-book-row" href="${esc(x.url)}" target="_blank" rel="sponsored noopener noreferrer" data-affiliate-partner="${esc(id)}" data-affiliate-stage="sidebar">
+                        <span><b>${esc(x.label)}</b><small>via ${esc(x.name)}</small></span><span class="tg-book-btn">${esc(x.cta.split(" ")[0])}</span>
+                    </a>`;
+    })
+    .join("\n                    ");
+}
 
 interface Post {
   title: string;
@@ -175,6 +190,7 @@ export default async (req: Request, context: Context) => {
     html = fillPlaceholder(html, hubLatest(posts));
     html = html.replace(/<!--ssr:topics-->[\s\S]*?<!--ssr:topics-end-->/, hubTopics(posts));
     html = html.replace(/(<span id="guideCount">)[^<]*(<\/span>)/, `$1${posts.length}$2`);
+    html = html.replace(/<!--ssr:partners-->[\s\S]*?<!--ssr:partners-end-->/, partnerRows());
     return htmlResponse(html);
   }
 

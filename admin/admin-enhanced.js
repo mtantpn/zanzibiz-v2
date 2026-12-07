@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { supabase, getCurrentUser } from '../lib/supabase.js';
 import { requireAuth } from '../lib/auth-guard.js';
 import { mountCaptcha } from '../lib/captcha.js';
+import { uniqueSlug } from '../lib/slug.js';
 
 // ---------------------------------------------------------------- helpers
 // Everything shown here comes from users and businesses, so escape it.
@@ -1351,7 +1352,7 @@ document.getElementById('blogPostForm')?.addEventListener('submit', async (e) =>
             if (error) throw error;
             alert('Guide updated ');
         } else {
-            postData.slug = generateSlug(title) + '-' + Date.now();
+            postData.slug = await uniqueSlug(supabase, 'blog_posts', title);
             const user = await getCurrentUser();
             postData.created_by = user.id;
 
@@ -1806,7 +1807,7 @@ document.getElementById('createListingForm')?.addEventListener('submit', async (
         submitBtn.textContent = 'Creating listing...';
 
         const businessId = document.getElementById('createListingBusinessId').value || null;
-        const slug = generateSlug(title) + '-' + Date.now();
+        const slug = await uniqueSlug(supabase, 'listings', title);
 
         const listingData = {
             title,

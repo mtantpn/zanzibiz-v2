@@ -227,6 +227,7 @@
     <script type="module">
         const dbEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
         import { supabase, getBusinessProfile } from '../lib/supabase.js';
+        import { uniqueSlug } from '../lib/slug.js';
         import { requireAuth } from '../lib/auth-guard.js';
         import { gaEvent } from '../lib/ga.js';
 
@@ -489,10 +490,8 @@
                 const imageFiles = document.getElementById('imageUpload').files;
 
                 const title = document.getElementById('title').value;
-                const slug = title.toLowerCase()
-                    .replace(/[^a-z0-9]+/g, '-')
-                    .replace(/^-+|-+$/g, '')
-                    .substring(0, 100) + '-' + Date.now();
+                // Only used for new listings (an edit keeps its address, see below).
+                const slug = listingId ? '' : await uniqueSlug(supabase, 'listings', title);
 
                 let imageUrls = [];
 
@@ -513,7 +512,7 @@
                             optimizedFile = file;
                         }
 
-                        const fileName = `${businessProfile.id}/${slug}-${i}.jpg`;
+                        const fileName = `${businessProfile.id}/${slug || "listing"}-${Date.now()}-${i}.jpg`;
 
                         submitBtn.textContent = `Uploading image ${i + 1}/${imageFiles.length}...`;
 
