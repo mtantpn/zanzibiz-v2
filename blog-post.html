@@ -62,14 +62,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/tailwind.css">
-    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
-  (function () {
-      var script = document.createElement("script");
-      script.async = 1;
-      script.src = 'https://emrldtp.com/NTMxNDI0.js?t=531424';
-      document.head.appendChild(script);
-  })();
-</script>
+    <!-- Partner links: counts taps (with consent). The Travelpayouts script (emrldtp.com) was removed on 7 Dec 2026: it loaded tracking before cookie consent, and the partner links work without it. -->
+    <script type="module" src="/lib/partner-clicks.js"></script>
 </head>
 <body class="font-body" style="background-color: #FFFFFF; color: #15191C;">
     <!--zb:nav active="guide"-->
@@ -596,6 +590,13 @@
         .prose a:hover { color: #08528F; }
         .prose ul, .prose ol { margin-left: 1.5em; margin-bottom: 1.5em; }
         .prose li { margin-bottom: 0.5em; line-height: 1.7; }
+        .prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+        .prose h2[id], .zb-guide-body h2 { scroll-margin-top: 90px; }
+        /* Partner boxes sit inside the article text: keep their own look. */
+        .prose .not-prose p { margin: 0 0 .25rem; line-height: 1.5; }
+        .prose .not-prose a { text-decoration: none; }
+        .prose .not-prose a[data-affiliate-partner] { color: #fff; }
+        .prose .not-prose a[data-affiliate-partner]:hover { background: #08528F; color: #fff; }
         .prose blockquote {
             border-left: 3px solid #0A66B2;
             padding-left: 1.5em;

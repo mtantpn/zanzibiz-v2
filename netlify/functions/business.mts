@@ -3,6 +3,7 @@
 // the first HTML response, and unknown slugs get a real 404.
 import type { Config, Context } from "@netlify/functions";
 import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
+import { topicOf, topicByKey, topicUrl } from "../../lib/guide-topics.js";
 import { listingFacts, listingSummary, factsHtml, listingFaqs, faqHtml, openingHoursSpec, longDate, areaLabel, ORG_ID } from "./_lib/aio.mts";
 
 const LABELS: Record<string, string> = {
@@ -23,6 +24,13 @@ const SCHEMA_TYPE: Record<string, string> = {
   automotive: "AutoRental",
 };
 
+// <title>: as much of "Name – Category in Area | ZanziBiz" as fits in the
+// ~60 characters search results show, dropping the least useful part first.
+function listingTitle(name: string, cat: string, area: string): string {
+  const options = [`${name} – ${cat} in ${area} | ZanziBiz`, `${name} – ${cat} in ${area}`, `${name}, ${area} | ZanziBiz`, `${name} | ZanziBiz`];
+  return options.find((t) => t.length <= 60) || name;
+}
+
 export default async (req: Request, context: Context) => {
   const slug = decodeURIComponent(context.params.slug || "");
   const page = await template(req, "/business/listing.html");
@@ -34,6 +42,14 @@ export default async (req: Request, context: Context) => {
     rows = await db(`${SELECT}&slug=eq.${encodeURIComponent(slug)}${LIVE}`);
     // Older listings without a slug are linked by id: find them, and send
     // ids of listings that do have a slug to the slug URL.
+    // Renamed listings (migration 055 removed the long number from old
+    // addresses): send the old address on to the new one.
+    if (!rows.length) {
+      const moved = await db<any[]>(`old_slugs?select=new_slug&kind=eq.listing&old_slug=eq.${encodeURIComponent(slug)}&limit=1`).catch(() => []);
+      if (moved[0]?.new_slug) {
+        return new Response(null, { status: 301, headers: { location: `/business/${encodeURIComponent(moved[0].new_slug)}` } });
+      }
+    }
     if (!rows.length && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug)) {
       rows = await db(`${SELECT}&id=eq.${slug}${LIVE}`);
       if (rows[0]?.slug) {
@@ -64,7 +80,12 @@ export default async (req: Request, context: Context) => {
   const area = facts.area || "Zanzibar";
   const url = `${SITE}/business/${encodeURIComponent(l.slug || l.id)}`;
   const images: string[] = Array.isArray(l.images) ? l.images.filter(Boolean) : [];
-  const description = plain(l.description, 155) || `${l.title}: ${cat} in ${area}, Zanzibar.`;
+  // Meta description: the owner's text if it says enough, else a summary
+  // built from the listing's own facts (see listingSummary in _lib/aio.mts).
+  const description =
+    plain(l.description, 1000).length >= 70
+      ? plain(l.description, 155)
+      : plain(listingSummary(facts, l.description), 155) || `${l.title}: ${cat} in ${area}, Zanzibar.`;
   let wa = String(l.whatsapp || l.phone || "").replace(/\D/g, "");
   if (wa.startsWith("0")) wa = "255" + wa.slice(1); // local numbers: 07xx… -> 2557xx…
 
@@ -123,6 +144,23 @@ export default async (req: Request, context: Context) => {
         </nav>`
     : "";
 
+  // "Plan your visit": travel guides on the topic closest to this listing.
+  const TOPIC_OF_CATEGORY: Record<string, string> = { accommodation: "stay", activities: "do", automotive: "around", events: "do", business: "living", jobs: "living" };
+  const tkey = TOPIC_OF_CATEGORY[l.category] || "plan";
+  const topic = topicByKey(tkey);
+  const guides = (await db<any[]>(
+    "blog_posts?select=title,slug,category&status=eq.published&slug=not.is.null&order=updated_at.desc&limit=200",
+  ).catch(() => [])).filter((g) => topicOf(g) === tkey).slice(0, 4);
+  const guidesHtml = guides.length && topic
+    ? `<nav class="mt-10" aria-labelledby="guides-heading">
+          <h2 id="guides-heading" class="text-xl font-semibold mb-3">Plan your visit: Zanzibar guides</h2>
+          <ul class="space-y-2">${guides
+            .map((g) => `<li><a class="text-[#0A66B2] font-medium" href="/travel-guide/${esc(encodeURIComponent(g.slug))}">${esc(g.title)}</a></li>`)
+            .join("")}</ul>
+          <p class="mt-3"><a class="text-[#0A66B2] font-semibold" href="${topicUrl(topic)}">More on ${esc(topic.label.toLowerCase())}</a></p>
+        </nav>`
+    : "";
+
   const summary = listingSummary(facts, l.description);
   const faqs = listingFaqs(facts);
   const body = `
@@ -147,6 +185,7 @@ export default async (req: Request, context: Context) => {
         </section>
         ${faqHtml(faqs, `Questions about ${l.title}`)}
         ${relatedHtml}
+        ${guidesHtml}
         <p class="mt-8 text-xs text-gray-500">Details on this page are supplied by the business${facts.verified ? " and the profile has been verified by the ZanziBiz team" : ""}${facts.updated ? `; last updated ${esc(longDate(facts.updated))}` : ""}. Check prices and hours with the business before you travel. Source: <a class="text-[#0A66B2]" href="${esc(url)}">ZanziBiz, the Zanzibar business directory</a>. <a class="text-[#0A66B2]" href="/about#listings">How listings work</a>.</p>
         </div>
       </article>`;
@@ -154,7 +193,7 @@ export default async (req: Request, context: Context) => {
   let html = rewriteHead(page, {
     ssr: true,
     ldId: "structured-data",
-    title: `${l.title} – ${cat} in ${area} | ZanziBiz`,
+    title: listingTitle(l.title, cat, area),
     description,
     canonical: url,
     image: images[0],
