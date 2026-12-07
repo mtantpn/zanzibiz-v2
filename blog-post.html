@@ -12,14 +12,14 @@
     <meta property="og:title" id="ogTitle" content="Guide - ZanziBiz">
     <meta property="og:description" id="ogDescription" content="Zanzibar travel guide and information">
     <meta property="og:url" id="ogUrl" content="https://zanzibiz.com/travel-guide">
-    <meta property="og:image" id="ogImage" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg">
+    <meta property="og:image" id="ogImage" content="https://zanzibiz.com/img/zanzibar/default-hero.jpg">
     <meta property="og:type" content="article">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" id="twitterTitle" content="Guide - ZanziBiz">
     <meta name="twitter:description" id="twitterDescription" content="Zanzibar travel guide and information">
-    <meta name="twitter:image" id="twitterImage" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg">
+    <meta name="twitter:image" id="twitterImage" content="https://zanzibiz.com/img/zanzibar/default-hero.jpg">
 
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0A66B2">
@@ -36,7 +36,7 @@
         "@type": "BlogPosting",
         "headline": "Guide - ZanziBiz",
         "description": "Zanzibar travel guide and information",
-        "image": "https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg",
+        "image": "https://zanzibiz.com/img/zanzibar/default-hero.jpg",
         "author": {
             "@type": "Organization",
             "name": "ZanziBiz"
@@ -248,7 +248,7 @@
 
                 // Canonical URL: /travel-guide/{slug} (old /blog/{slug} links 301 here)
                 const canonicalUrl = `https://zanzibiz.com/travel-guide/${post.slug}`;
-                const imageUrl = post.featured_image || 'https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg';
+                const imageUrl = post.featured_image || 'https://zanzibiz.com/img/zanzibar/default-hero.jpg';
 
                 document.getElementById('pageCanonical').setAttribute('href', canonicalUrl);
                 document.getElementById('ogTitle').setAttribute('content', `${post.title} | ZanziBiz Travel Guide`);

@@ -37,7 +37,7 @@ interface Post {
 }
 
 const HUB_IMAGE =
-  "https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop";
+  "https://zanzibiz.com/img/zanzibar/default-hero.jpg";
 
 const href = (p: Post) => `/travel-guide/${encodeURIComponent(p.slug)}`;
 const minutes = (p: Post) => Math.max(2, Math.round(plain(p.content, 1e6).split(" ").length / 220));

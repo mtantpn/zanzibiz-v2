@@ -3,7 +3,7 @@
 
 export const SITE = "https://zanzibiz.com";
 export const DEFAULT_IMAGE =
-  "https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop";
+  "https://zanzibiz.com/img/zanzibar/default-hero.jpg";
 
 export async function db<T = any>(path: string): Promise<T> {
   const url = Netlify.env.get("VITE_SUPABASE_URL");

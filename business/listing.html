@@ -10,11 +10,11 @@
     <meta property="og:site_name" content="ZanziBiz">
     <meta property="og:title" content="Business Directory | ZanziBiz">
     <meta property="og:description" content="Find businesses, services and activities in Zanzibar.">
-    <meta property="og:image" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+    <meta property="og:image" content="https://zanzibiz.com/img/zanzibar/default-hero.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Business Directory | ZanziBiz">
     <meta name="twitter:description" content="Find businesses, services and activities in Zanzibar.">
-    <meta name="twitter:image" content="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+    <meta name="twitter:image" content="https://zanzibiz.com/img/zanzibar/default-hero.jpg">
 
     <!-- JSON-LD structured data — populated dynamically -->
     <script type="application/ld+json" id="structured-data">{}</script>
@@ -407,7 +407,7 @@
             const businessName = l.business_profiles?.business_name || l.listed_by_name || '';
             const isVerified = l.business_profiles?.verified;
             const desc = l.description || `${l.title} — ${categoryLabel} in ${l.location || 'Zanzibar'}, Tanzania.`;
-            const ogImage = (l.images && l.images[0]) ? l.images[0] : 'https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop';
+            const ogImage = (l.images && l.images[0]) ? l.images[0] : 'https://zanzibiz.com/img/zanzibar/default-hero.jpg';
 
             // ---- SEO meta (same values as netlify/functions/business.mts) ----
             if (!SSR) {
