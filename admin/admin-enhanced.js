@@ -32,6 +32,8 @@ const catLabel = (c) => ({ 'useful-info': 'Useful info' }[c] || (c ? c.charAt(0)
 const C = { ink: '#15191C', blue: '#0A66B2', green: '#12803E', yellow: '#FCD116', line: '#E6E0D3', muted: '#5B6368' };
 
 let allUsers = [];
+let myId = null;
+const selectedUsers = new Set();
 let allListings = [];
 let allBusinesses = [];
 let charts = {};
@@ -49,6 +51,7 @@ async function checkAdminAccess() {
     const result = await requireAuth('admin');
     if (!result) return;
     setText('adminName', result.profile.full_name || 'Admin');
+    myId = result.user.id;
     initDashboard();
 }
 
@@ -270,9 +273,15 @@ function renderUsers() {
     });
     setText('usersCount', `${fmt(rows.length)} of ${fmt(allUsers.length)} accounts`);
     const tbody = $('usersTableBody');
-    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty">No users match</td></tr>'; return; }
-    tbody.innerHTML = rows.slice(0, 300).map(u => `
-        <tr>
+    const shown = rows.slice(0, 300);
+    visibleDeletable = shown.filter(canDelete).map(u => u.id);
+    updateSelectionBar();
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">No users match</td></tr>'; return; }
+    tbody.innerHTML = shown.map(u => `
+        <tr${selectedUsers.has(u.id) ? ' class="is-selected"' : ''}>
+            <td class="sel">${canDelete(u)
+                ? `<input type="checkbox" data-select-user="${esc(u.id)}" aria-label="Select ${esc(u.email)}" ${selectedUsers.has(u.id) ? 'checked' : ''}>`
+                : ''}</td>
             <td><div class="t-main">${esc(u.full_name || '(no name)')}</div><div class="t-sub">${esc(u.email)}</div></td>
             <td>
                 <select class="field" style="padding:5px 8px" aria-label="Account type for ${esc(u.email)}" data-user-type="${esc(u.id)}" data-old="${esc(u.user_type)}">
@@ -288,10 +297,119 @@ function renderUsers() {
                 ${u.is_banned
                     ? `<button type="button" class="btn btn-ok btn-sm" onclick="unbanUser('${esc(u.id)}')">Unban</button>`
                     : `<button type="button" class="btn btn-danger btn-sm" onclick="banUser('${esc(u.id)}')">Ban</button>`}
+                ${canDelete(u) ? `<button type="button" class="btn btn-danger btn-sm" data-delete-user="${esc(u.id)}">Delete</button>` : ''}
             </div></td>
-        </tr>`).join('') + (rows.length > 300 ? `<tr><td colspan="5" class="empty">Showing the first 300. Search to narrow it down.</td></tr>` : '');
+        </tr>`).join('') + (rows.length > 300 ? `<tr><td colspan="6" class="empty">Showing the first 300. Search to narrow it down.</td></tr>` : '');
 }
 window.searchUsers = renderUsers;
+
+// ------------------------------------------------------------ delete users
+// Admin accounts and your own account cannot be deleted (the database
+// refuses them too, see migration 056).
+let visibleDeletable = [];
+const canDelete = (u) => u.user_type !== 'admin' && u.id !== myId;
+
+function updateSelectionBar() {
+    // Drop selections for accounts that no longer exist.
+    const ids = new Set(allUsers.map(u => u.id));
+    [...selectedUsers].forEach(id => { if (!ids.has(id)) selectedUsers.delete(id); });
+    const n = selectedUsers.size;
+    const bar = $('userBulkBar');
+    if (bar) bar.hidden = n === 0;
+    setText('userBulkCount', `${fmt(n)} selected`);
+    const all = $('userSelectAll');
+    if (all) {
+        const picked = visibleDeletable.filter(id => selectedUsers.has(id)).length;
+        all.checked = picked > 0 && picked === visibleDeletable.length;
+        all.indeterminate = picked > 0 && picked < visibleDeletable.length;
+        all.disabled = visibleDeletable.length === 0;
+    }
+}
+
+document.addEventListener('change', (e) => {
+    const box = e.target.closest('[data-select-user]');
+    if (box) {
+        box.checked ? selectedUsers.add(box.dataset.selectUser) : selectedUsers.delete(box.dataset.selectUser);
+        box.closest('tr')?.classList.toggle('is-selected', box.checked);
+        updateSelectionBar();
+    }
+    if (e.target.id === 'userSelectAll') {
+        visibleDeletable.forEach(id => e.target.checked ? selectedUsers.add(id) : selectedUsers.delete(id));
+        renderUsers();
+    }
+});
+document.addEventListener('click', (e) => {
+    const one = e.target.closest('[data-delete-user]');
+    if (one) openDeleteUsers([one.dataset.deleteUser]);
+    if (e.target.closest('#userBulkDelete')) openDeleteUsers([...selectedUsers]);
+    if (e.target.closest('#userBulkClear')) { selectedUsers.clear(); renderUsers(); }
+});
+
+let pendingDelete = [];
+function openDeleteUsers(ids) {
+    const users = ids.map(id => allUsers.find(u => u.id === id)).filter(u => u && canDelete(u));
+    if (!users.length) return;
+    pendingDelete = users.map(u => u.id);
+    const n = users.length;
+    const dlg = $('deleteUsersDialog');
+    setText('deleteUsersTitle', n === 1 ? 'Delete this account?' : `Delete ${fmt(n)} accounts?`);
+    $('deleteUsersList').innerHTML = users.slice(0, 8).map(u =>
+        `<li><b>${esc(u.full_name || '(no name)')}</b> <span class="t-sub">${esc(u.email)} · ${esc(u.user_type)}</span></li>`).join('') +
+        (n > 8 ? `<li class="t-sub">and ${fmt(n - 8)} more</li>` : '');
+    const biz = users.filter(u => u.user_type === 'business').length;
+    $('deleteUsersBizNote').hidden = biz === 0;
+    setText('deleteUsersBizNote', n === 1
+        ? 'This is a business account. Its business profile and listings will be removed from the site too.'
+        : `${fmt(biz)} of these ${biz === 1 ? 'is a business account' : 'are business accounts'}. Their business profiles and listings will be removed from the site too.`);
+    $('deleteUsersConfirm').value = '';
+    $('deleteUsersGo').disabled = true;
+    setText('deleteUsersGo', n === 1 ? 'Delete account' : `Delete ${fmt(n)} accounts`);
+    $('deleteUsersError').hidden = true;
+    dlg.showModal();
+    $('deleteUsersConfirm').focus();
+}
+window.openDeleteUsers = openDeleteUsers;
+
+$('deleteUsersConfirm')?.addEventListener('input', (e) => {
+    $('deleteUsersGo').disabled = e.target.value.trim().toUpperCase() !== 'DELETE';
+});
+$('deleteUsersCancel')?.addEventListener('click', () => $('deleteUsersDialog').close());
+$('deleteUsersForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if ($('deleteUsersConfirm').value.trim().toUpperCase() !== 'DELETE' || !pendingDelete.length) return;
+    const go = $('deleteUsersGo');
+    go.disabled = true;
+    go.textContent = 'Deleting…';
+    const { data, error } = await supabase.rpc('admin_delete_users', { target_ids: pendingDelete });
+    if (error) {
+        const err = $('deleteUsersError');
+        err.textContent = 'Nothing was deleted: ' + error.message;
+        err.hidden = false;
+        go.textContent = 'Try again';
+        go.disabled = false;
+        return;
+    }
+    pendingDelete.forEach(id => selectedUsers.delete(id));
+    pendingDelete = [];
+    $('deleteUsersDialog').close();
+    const failed = (data && data.failed) || [];
+    const done = (data && data.deleted) || 0;
+    toast(failed.length
+        ? `Deleted ${fmt(done)}. ${fmt(failed.length)} not deleted: ${failed.slice(0, 3).map(f => `${f.email || f.id} (${f.reason})`).join('; ')}`
+        : `Deleted ${fmt(done)} ${done === 1 ? 'account' : 'accounts'}.`, failed.length ? 'warn' : 'ok');
+    await Promise.all([loadUsers(), loadBusinesses(), loadAllListings()]);
+    loadOverviewStats(); loadHealth();
+});
+
+function toast(msg, kind = 'ok') {
+    let el = $('admToast');
+    if (!el) { el = document.createElement('div'); el.id = 'admToast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.className = 'adm-toast ' + kind;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => { el.hidden = true; }, kind === 'ok' ? 4000 : 10000);
+}
 
 // ------------------------------------------------------------- businesses
 async function loadBusinesses() {
@@ -1691,6 +1809,9 @@ window.viewUserProfile = async function(userId) {
                 <span class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium">Active</span>
                 <button type="button" onclick="banUser('${profile.id}'); closeUserProfileModal();" class="text-red-600 hover:text-red-800 text-sm font-medium">Ban User</button>
             `;
+        }
+        if (canDelete(profile)) {
+            statusDiv.insertAdjacentHTML('beforeend', `<button type="button" onclick="closeUserProfileModal(); openDeleteUsers(['${esc(profile.id)}']);" class="text-red-700 hover:text-red-900 text-sm font-medium" style="margin-left:12px">Delete account</button>`);
         }
 
         const businessSection = document.getElementById('editUserBusinessSection');
