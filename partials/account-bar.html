@@ -1,0 +1,22 @@
+<div class="zb-acct" id="userMenu" data-active="{{active}}">
+    <div class="zb-acct-in">
+        <div class="zb-acct-who">
+            <span class="zb-acct-av" aria-hidden="true"><span id="{{initialId}}">U</span></span>
+            <div class="zb-acct-id"><b id="{{nameId}}">My account</b><small>Your ZanziBiz account</small></div>
+        </div>
+        <nav class="zb-acct-tabs" aria-label="Account">
+            <a href="/business/dashboard.html" id="businessDashboardLink" data-acct="dashboard" class="{{dashHidden}}">Dashboard</a>
+            <a href="/business/topup.html" data-acct="tokens" class="zb-acct-biz {{dashHidden}}">Tokens</a>
+            <a href="/user/profile.html" data-acct="profile">Profile</a>
+            <a href="/user/liked.html" data-acct="liked">Liked</a>
+            <a href="/user/settings.html" data-acct="settings">Settings</a>
+        </nav>
+        <div class="zb-acct-end">
+            <a href="/business/topup.html" id="tokenDisplay" class="zb-acct-tokens {{dashHidden}}">Tokens <b id="tokenBalance">0</b></a>
+            <button type="button" class="zb-acct-logout">Log out</button>
+        </div>
+    </div>
+    <span id="userMenuButton" hidden></span><div id="userDropdown" class="hidden" hidden></div>
+</div>
+<link rel="stylesheet" href="/lib/dash.css">
+<script type="module" src="/lib/account-bar.js"></script>

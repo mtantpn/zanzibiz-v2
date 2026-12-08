@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ZanziStory reader template. Filled per issue by scripts/vite-zanzistory.mjs; never served as is. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <meta name="description" content="{{desc}}">
+    <link rel="canonical" href="{{url}}">
+    <meta name="theme-color" content="#0A0E14">
+    <meta property="og:title" content="{{name}}">
+    <meta property="og:description" content="{{desc}}">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="ZanziBiz">
+    <meta property="og:image" content="{{ogImage}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{name}}">
+    <meta name="twitter:description" content="{{desc}}">
+    <meta name="twitter:image" content="{{ogImage}}">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <link rel="stylesheet" href="/zanzistory/zanzistory.css">
+    <style>
+        .zs-rwrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+
+        /* Issue header: like the inside front cover */
+        .zs-rhead { padding: 12px 0 14px; border-bottom: 1px solid var(--zs-line); }
+        @media (min-width: 820px) { .zs-rhead { padding: 34px 0 30px; } }
+        .zs-rhead-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .zs-back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--zs-mist); text-decoration: none; font: 700 14px var(--zs-letter); letter-spacing: .1em; text-transform: uppercase; }
+        .zs-back b { font: 400 19px/1 var(--zs-sfx); letter-spacing: .01em; color: var(--zs-paper); }
+        .zs-back:hover b { color: var(--zs-glow); }
+        .zs-rtitle { margin: 6px 0 6px; font: 400 clamp(27px, 7.4vw, 62px)/.95 var(--zs-sfx); text-transform: uppercase; color: var(--zs-paper); text-shadow: 3px 3px 0 #000; }
+        @media (min-width: 820px) { .zs-rtitle { margin: 16px 0 10px; } }
+        .zs-rmeta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font: 600 13px var(--zs-body); color: var(--zs-mist); }
+        @media (min-width: 820px) { .zs-rmeta { font-size: 14px; } }
+
+        /* The issue: printed pages, one under the other, with gutters */
+        .zs-strip { max-width: 820px; margin: 0 auto; padding: 12px 0 0; display: grid; gap: 12px; }
+        @media (min-width: 820px) { .zs-strip { padding-top: 28px; gap: 40px; } }
+        .zs-page { margin: 0; position: relative; background: #000; cursor: zoom-in; }
+        .zs-page img { display: block; width: 100%; height: auto; }
+        @media (min-width: 820px) { .zs-page { border: 1.5px solid var(--zs-line); box-shadow: 8px 8px 0 #000; } }
+        /* Folio: printed in the gutter under the page, never over the lettering */
+        .zs-folio { display: flex; justify-content: space-between; padding: 5px 10px 0; background: var(--zs-ink); font: italic 600 12px var(--zs-letter); letter-spacing: .12em; text-transform: uppercase; color: var(--zs-mist); }
+        .zs-folio span { font-style: normal; color: #5E6B78; }
+        @media (min-width: 820px) { .zs-page .zs-folio { position: absolute; left: 0; right: 0; top: 100%; padding: 12px 2px 0; background: none; } }
+        .zs-page-zoom { position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; display: grid; place-items: center; background: rgba(10,14,20,.7); color: #fff; border: 1px solid rgba(255,255,255,.35); cursor: zoom-in; opacity: 0; transition: opacity .15s; }
+        .zs-page:hover .zs-page-zoom, .zs-page-zoom:focus-visible { opacity: 1; }
+        .zs-page-zoom svg { width: 20px; height: 20px; }
+
+        /* Cast of characters: the intro panel after the cover */
+        .zs-issuecast { margin: 0 16px; padding: 18px 14px 16px; background: var(--zs-ink-2); border: 1.5px solid var(--zs-paper-2); box-shadow: 6px 6px 0 #000; }
+        @media (min-width: 820px) { .zs-issuecast { margin: 0; padding: 26px 26px 22px; } }
+        .zs-cap--head { margin: -34px 0 16px; }
+        @media (min-width: 820px) { .zs-cap--head { margin-top: -44px; } }
+        .zs-cap--head .zs-cap-name { font-size: 24px; }
+        .zs-ic-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (min-width: 620px) { .zs-ic-list { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+        .zs-ic { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; height: 100%; }
+        .zs-ic-face { aspect-ratio: 1; display: block; border: 1.5px solid var(--zs-paper-2); background: var(--zs-ink-3); overflow: hidden; }
+        .zs-ic-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .zs-ic-blank { display: grid; place-items: center; height: 100%; font: 400 46px/1 var(--zs-sfx); color: transparent; -webkit-text-stroke: 1.2px var(--zs-mist); background: repeating-linear-gradient(135deg, #131B26 0 8px, #0E141D 8px 16px); }
+        .zs-ic-txt b { display: block; font: 400 17px/1.05 var(--zs-sfx); text-transform: uppercase; letter-spacing: .01em; color: var(--zs-foam); }
+        .zs-ic-txt span { display: block; margin-top: 3px; font: italic 600 14px/1.2 var(--zs-letter); text-transform: uppercase; letter-spacing: .03em; color: var(--zs-mist); }
+        a.zs-ic:hover b { color: var(--zs-glow); }
+
+        /* End of issue */
+        .zs-end { padding-top: 40px; padding-bottom: 120px; }
+        .zs-end-mark { text-align: center; margin: 0 0 30px; }
+        .zs-end-mark strong { display: block; font: 400 clamp(56px, 14vw, 96px)/.9 var(--zs-sfx); text-transform: uppercase; color: var(--zs-paper); text-shadow: 4px 4px 0 #000; }
+        .zs-end-mark .zs-cap { margin-top: 14px; }
+        .zs-next { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; padding: 12px; color: inherit; text-decoration: none; background: var(--zs-ink-2); border: 1.5px solid var(--zs-line); }
+        @media (min-width: 640px) { .zs-next { grid-template-columns: 200px 1fr; } }
+        .zs-next .zs-btn { margin-top: 12px; }
+        .zs-ep-no { display: block; }
+        .zs-share { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
+        .zs-share .zs-btn { flex: 1 1 200px; }
+        .zs-end-sec { margin-top: 36px; }
+        .zs-transcript { margin-top: 36px; border: 1.5px solid var(--zs-line); background: rgba(255,255,255,.03); }
+        .zs-transcript summary { cursor: pointer; padding: 14px 16px; font: italic 700 17px/1.2 var(--zs-letter); letter-spacing: .08em; text-transform: uppercase; color: var(--zs-foam); }
+        .zs-transcript ol { margin: 0; padding: 0 16px 16px 36px; color: var(--zs-paper); font-size: 15px; line-height: 1.55; }
+        .zs-transcript li { margin: 0 0 10px; }
+        .zs-transcript b { display: block; font-weight: 700; }
+        .zs-end-h { font: italic 700 20px/1 var(--zs-letter); letter-spacing: .1em; text-transform: uppercase; color: var(--zs-foam); margin: 0 0 12px; }
+        .zs-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+        .zs-places a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--zs-ink-2); border: 1.5px solid var(--zs-line); color: inherit; text-decoration: none; }
+        .zs-places a:hover { border-color: var(--zs-paper); }
+        .zs-places b { font-weight: 800; }
+        .zs-places span { font-size: 14px; color: var(--zs-mist); }
+        .zs-sponsor { margin-top: 36px; padding: 18px; background: linear-gradient(165deg, var(--zs-paper), var(--zs-paper-2)); color: var(--zs-paper-ink); border: 2px solid #000; box-shadow: 6px 6px 0 #000; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+        .zs-sponsor p { margin: 0; font: italic 700 19px/1.2 var(--zs-letter); text-transform: uppercase; letter-spacing: .02em; max-width: 34ch; }
+        .zs-sponsor .zs-btn { background: #15191C; color: #fff; }
+        .zs-credits { margin: 30px 0 0; font-size: 13.5px; color: var(--zs-mist); text-align: center; }
+
+        /* Bottom bar: hides while reading down, comes back on scroll up */
+        .zs-rbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(7,10,15,.96); border-top: 1px solid var(--zs-line); transition: transform .2s; padding-bottom: env(safe-area-inset-bottom); }
+        .zs-rbar.is-hidden { transform: translateY(110%); }
+        .zs-rbar-in { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+        .zs-rbar-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 14px; font: 700 15px var(--zs-letter); letter-spacing: .08em; text-transform: uppercase; color: var(--zs-foam); text-decoration: none; }
+        .zs-rbar-btn:first-child { justify-content: flex-start; }
+        .zs-rbar-btn:last-child { justify-content: flex-end; }
+        .zs-rbar-btn[aria-disabled] { color: var(--zs-mist); font-style: italic; font-weight: 600; }
+        a.zs-rbar-btn:hover { color: var(--zs-glow); }
+        .zs-rbar-mid { color: var(--zs-paper); }
+        .zs-rbar-prog { position: absolute; left: 0; top: -1px; height: 2px; background: var(--zs-glow); width: 0; }
+
+        /* Page zoom */
+        .zs-zoom { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: #000; color: #fff; }
+        .zs-zoom::backdrop { background: #000; }
+        .zs-zoom-sc { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+        .zs-zoom-sc img { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
+        .zs-zoom.is-2x .zs-zoom-sc img { width: 200%; max-width: none; }
+        @media (min-width: 900px) { .zs-zoom.is-2x .zs-zoom-sc img { width: auto; max-width: none; } }
+        .zs-zoom-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
+        .zs-zoom-bar button { min-width: 48px; min-height: 46px; padding: 0 14px; background: rgba(20,26,34,.9); color: #fff; border: 1px solid rgba(255,255,255,.3); font: 700 15px var(--zs-letter); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+        .zs-zoom-bar span { font: 700 14px var(--zs-letter); letter-spacing: .1em; }
+        .zs-zoom-x { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; display: grid; place-items: center; background: var(--zs-paper); color: #111; border: 2px solid #000; cursor: pointer; }
+        .zs-zoom-x svg { width: 22px; height: 22px; }
+        @media (prefers-reduced-motion: reduce) { .zs-rbar { transition: none; } }
+    </style>
+    <script type="application/ld+json">
+{{jsonld}}
+    </script>
+</head>
+<body class="zs">
+    <!--zb:nav active="story"-->
+
+    <main>
+        <header class="zs-rhead zs-halftone">
+            <div class="zs-rwrap">
+                <div class="zs-rhead-top">
+                    <a class="zs-back" href="/zanzistory">← <b lang="sw">{{series}}</b></a>
+                    <p class="zs-cap"><span class="zs-cap-title">{{issue}} #{{n}}</span></p>
+                </div>
+                <h1 class="zs-rtitle">{{epTitle}}</h1>
+                <p class="zs-rmeta"><span>{{date}}</span><span>{{pageCount}} pages</span><span>{{mins}} min read</span><span>Tap a page to zoom</span></p>
+            </div>
+        </header>
+
+        <div class="zs-strip" id="strip">
+            <!--zs:pages-->
+        </div>
+
+        <div class="zs-rwrap zs-end">
+            <div class="zs-end-mark">
+                <strong>The end…</strong>
+                <p class="zs-cap"><span class="zs-cap-title">To be continued in</span><span class="zs-cap-name">{{issue}} #{{nextN}}</span></p>
+            </div>
+            <!--zs:nextcard-->
+            <div class="zs-share">
+                <a class="zs-btn zs-btn--wa" href="https://wa.me/?text={{share}}" target="_blank" rel="noopener">Share on WhatsApp</a>
+                <a class="zs-btn zs-btn--line" href="/zanzistory#cast">Meet the cast</a>
+            </div>
+            <!--zs:places-->
+            <!--zs:transcript-->
+            <div class="zs-sponsor">
+                <p>Want your business in the next issue?</p>
+                <a class="zs-btn" href="https://wa.me/255651532484?text=Hi%20ZanziBiz%21%20I%20would%20like%20my%20business%20to%20appear%20in%20Mfalme%20wa%20Mawimbi.%20My%20business%20is%3A" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            </div>
+            <!--zs:credits-->
+        </div>
+    </main>
+
+    <nav class="zs-rbar" id="rbar" aria-label="Issues">
+        <div class="zs-rbar-prog" id="rprog" aria-hidden="true"></div>
+        <div class="zs-rbar-in">
+            <!--zs:prev-->
+            <a class="zs-rbar-btn zs-rbar-mid" href="/zanzistory#story">All issues</a>
+            <!--zs:next-->
+        </div>
+    </nav>
+
+    <dialog class="zs-zoom" id="zsZoom" aria-label="Page zoom">
+        <div class="zs-zoom-sc" id="zsZoomSc"><img id="zsZoomImg" alt=""></div>
+        <div class="zs-zoom-bar">
+            <button type="button" id="zsZPrev" aria-label="Previous page">←</button>
+            <span id="zsZNo" aria-live="polite"></span>
+            <button type="button" id="zsZFit">Zoom</button>
+            <button type="button" id="zsZNext" aria-label="Next page">→</button>
+        </div>
+        <button type="button" class="zs-zoom-x" id="zsZClose" aria-label="Close zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </dialog>
+
+    <script>
+    (function () {
+        var bar = document.getElementById('rbar'), prog = document.getElementById('rprog');
+        var strip = document.getElementById('strip');
+        var last = scrollY, ticking = false;
+        addEventListener('scroll', function () {
+            if (ticking) return; ticking = true;
+            requestAnimationFrame(function () {
+                var y = scrollY, nearEnd = innerHeight + y > document.body.scrollHeight - 200;
+                bar.classList.toggle('is-hidden', y > last + 4 && y > 200 && !nearEnd);
+                if (y < last - 4 || nearEnd) bar.classList.remove('is-hidden');
+                var r = strip.getBoundingClientRect();
+                prog.style.width = Math.max(0, Math.min(1, (innerHeight - r.top) / r.height)) * 100 + '%';
+                last = y; ticking = false;
+            });
+        }, { passive: true });
+
+        // Tap a page to read it full screen; Zoom doubles it for small lettering.
+        var pages = [].slice.call(strip.querySelectorAll('.zs-page img'));
+        var dlg = document.getElementById('zsZoom');
+        if (!pages.length || !dlg || typeof dlg.showModal !== 'function') return;
+        var zimg = document.getElementById('zsZoomImg'), sc = document.getElementById('zsZoomSc'),
+            no = document.getElementById('zsZNo'), fit = document.getElementById('zsZFit'), cur = 0, opener = null;
+        var ZOOM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>';
+        pages.forEach(function (im, i) {
+            var fig = im.parentNode;
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'zs-page-zoom'; b.innerHTML = ZOOM_ICON;
+            b.setAttribute('aria-label', 'Zoom page ' + (i + 1));
+            b.addEventListener('click', function (e) { e.stopPropagation(); show(i, b); });
+            fig.appendChild(b);
+            fig.addEventListener('click', function () { show(i, b); });
+        });
+        function go(i) {
+            cur = Math.max(0, Math.min(pages.length - 1, i));
+            zimg.src = pages[cur].currentSrc || pages[cur].src;
+            zimg.alt = pages[cur].alt;
+            no.textContent = 'Page ' + (cur + 1) + ' / ' + pages.length;
+            sc.scrollTop = 0; sc.scrollLeft = 0;
+        }
+        function show(i, btn) { opener = btn; dlg.classList.remove('is-2x'); fit.textContent = 'Zoom'; go(i); dlg.showModal(); }
+        document.getElementById('zsZPrev').addEventListener('click', function () { go(cur - 1); });
+        document.getElementById('zsZNext').addEventListener('click', function () { go(cur + 1); });
+        document.getElementById('zsZClose').addEventListener('click', function () { dlg.close(); });
+        fit.addEventListener('click', function () { var on = dlg.classList.toggle('is-2x'); fit.textContent = on ? 'Fit' : 'Zoom'; });
+        zimg.addEventListener('dblclick', function () { fit.click(); });
+        dlg.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') go(cur + 1);
+            if (e.key === 'ArrowLeft') go(cur - 1);
+        });
+        dlg.addEventListener('close', function () {
+            pages[cur].parentNode.scrollIntoView({ block: 'start' });
+            if (opener) opener.focus({ preventScroll: true });
+        });
+    })();
+    </script>
+    <script type="module" src="/lib/zs-track.js"></script>
+</body>
+</html>

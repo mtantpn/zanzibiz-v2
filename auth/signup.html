@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Sign Up - ZanziBiz</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0A66B2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Figtree', system-ui, sans-serif;
+            background-color: #FFFFFF;
+            color: #15191C;
+        }
+        h1,h2,h3,h4 {
+            font-family: 'Figtree', system-ui, sans-serif;
+            color: #15191C;
+            letter-spacing: -0.02em;
+        }
+        .form-input {
+            background: #FFFFFF;
+            border: 1.5px solid #EBEBEB;
+            border-radius: 10px;
+            font-family: 'Figtree', sans-serif;
+            color: #15191C;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            padding: 12px 16px;
+            width: 100%;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #0A66B2;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(21,25,28,0.10);
+            transform: none;
+        }
+        .form-input::placeholder {
+            color: #9AABB8;
+        }
+        .btn-primary {
+            background: #FCD116;
+            color: #15191C;
+            border-radius: 10px;
+            font-family: 'Figtree', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 12px 28px;
+            border: none;
+            box-shadow: 0 4px 14px rgba(21,25,28,0.10);
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+        }
+        .btn-primary:hover {
+            background: #E8BE00;
+            
+            box-shadow: 0 6px 20px rgba(21,25,28,0.10);
+        }
+        .hero-pattern {
+            background-color: #F7F7F7;
+            background-image: radial-gradient(circle at 2px 2px, rgba(252,209,22,0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+
+<body class="font-body">
+    <div class="min-h-screen flex">
+        <div class="hidden lg:flex lg:w-1/2 zb-auth-panel">
+            <div class="relative flex flex-col justify-between w-full p-14 xl:p-20">
+                <a href="/" class="zb-logo zb-logo--light zb-logo--lg" aria-label="ZanziBiz home"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></a>
+                <div style="max-width:30rem">
+                    <h1 class="font-display font-bold mb-5">List your business free.</h1>
+                    <p class="text-lg mb-8">Visitors and residents use ZanziBiz to find local businesses and message them directly.</p>
+                    <ol style="list-style:none;margin:0;padding:0;color:#fff"><li style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="width:30px;height:30px;flex-shrink:0;border-radius:6px;background:#FCD116;color:#15191C;display:flex;align-items:center;justify-content:center;font-weight:800">1</span><span style="font-weight:600">Add your business in a few minutes</span></li><li style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="width:30px;height:30px;flex-shrink:0;border-radius:6px;background:#FCD116;color:#15191C;display:flex;align-items:center;justify-content:center;font-weight:800">2</span><span style="font-weight:600">Add your phone and WhatsApp number</span></li><li style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)"><span style="width:30px;height:30px;flex-shrink:0;border-radius:6px;background:#FCD116;color:#15191C;display:flex;align-items:center;justify-content:center;font-weight:800">3</span><span style="font-weight:600">Customers message you on WhatsApp</span></li></ol>
+                </div>
+                <p class="text-sm">Zanzibar’s local business directory &middot; Unguja &amp; Pemba</p>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-8">
+            <div class="w-full max-w-md" style="background: #FFFFFF; border-radius: 12px; padding: 44px; border: 1px solid #E6E0D3;">
+                <div class="text-center mb-8">
+                    <span class="zb-logo mx-auto mb-4" role="img" aria-label="ZanziBiz"><svg viewBox="0 0 64 80" aria-hidden="true" focusable="false"><path class="zb-pin" d="M32 78C32 78 6 50 6 30a26 26 0 0 1 52 0c0 20-26 48-26 48z" fill="#0A66B2"/><path class="zb-sail" d="M27 13v29h18C41 28 34 18 27 13z" fill="#FFFFFF"/><path d="M17 46h30l-5 7H22z" fill="#FCD116"/></svg><span class="zb-word" aria-hidden="true">zanzi<span>biz</span></span></span>
+                    <h2 class="font-display text-3xl font-bold text-[#15191C] mb-2">Create account</h2>
+                    <p class="text-gray-600">Get started with ZanziBiz</p>
+                </div>
+
+                <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
+                    <p class="text-sm"></p>
+                </div>
+
+                <div id="successMessage" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-6">
+                    <p class="text-sm"></p>
+                </div>
+
+                <form id="signupForm" class="space-y-6">
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-[#15191C] mb-2">Full name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            required
+                            class="form-input focus:ring-2 focus:ring-[#0A66B2]"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-[#15191C] mb-2">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            class="form-input focus:ring-2 focus:ring-[#0A66B2]"
+                            placeholder="you@example.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-[#15191C] mb-2">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            minlength="6"
+                            class="form-input focus:ring-2 focus:ring-[#0A66B2]"
+                            placeholder="Minimum 6 characters"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="userType" class="block text-sm font-semibold text-[#15191C] mb-2">Account type</label>
+                        <select
+                            id="userType"
+                            name="userType"
+                            required
+                            class="form-input focus:ring-2 focus:ring-[#0A66B2]"
+                        >
+                            <option value="regular">Regular User - Browse & Review</option>
+                            <option value="business">Business Owner - List My Business</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                            class="mt-1 mr-2 h-4 w-4 text-[#0A66B2] focus:ring-[#0A66B2] border-[#EBEBEB] rounded"
+                        >
+                        <label for="terms" class="text-sm text-gray-600">
+                            I am 16 or older and agree to the <a href="/terms" target="_blank" rel="noopener" class="text-[#0A66B2] hover:underline">Terms of use</a> and <a href="/privacy" target="_blank" rel="noopener" class="text-[#0A66B2] hover:underline">Privacy policy</a>
+                        </label>
+                    </div>
+
+                    <!-- Left empty by people; bots that fill every field get caught. -->
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div id="captchaBox"></div>
+
+                    <button
+                        type="submit"
+                        id="signupButton"
+                        class="btn-primary"
+                    >
+                        Create account
+                    </button>
+                </form>
+
+                <div id="checkEmail" class="hidden" role="status">
+                    <div style="border:1px solid #E6E0D3;border-left:4px solid #12803E;border-radius:10px;padding:20px;background:#FBF8F1;">
+                        <h3 class="font-display text-xl font-bold text-[#15191C] mb-2">Check your email</h3>
+                        <p class="text-gray-700 text-sm">We sent a link to <strong id="sentTo"></strong>. Click it to activate your account, then sign in.</p>
+                        <p class="text-gray-600 text-sm mt-3">Nothing after a few minutes? Check your spam folder, or
+                            <button type="button" id="resendBtn" class="text-[#0A66B2] font-semibold hover:underline">send the link again</button>.</p>
+                        <p id="resendNote" class="text-sm text-[#12803E] mt-2 hidden"></p>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">
+                        Already have an account?
+                        <a href="login.html" class="text-[#0A66B2] font-semibold hover:underline">Sign in</a>
+                    </p>
+                </div>
+
+                <div class="mt-8 text-center text-sm text-gray-500">
+                    <a href="/" class="text-[#6B7A8D] hover:text-[#0A66B2] transition-colors">← Back to home</a>
+                    <p class="mt-3 text-xs text-[#6B7A8D]"><a href="/terms" class="hover:text-[#0A66B2]">Terms of use</a> · <a href="/privacy" class="hover:text-[#0A66B2]">Privacy policy</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase, signUp } from '../lib/supabase.js';
+        import { gaEvent } from '../lib/ga.js';
+        import { mountCaptcha } from '../lib/captcha.js';
+        import { initPWA } from '../lib/pwa.js';
+
+        initPWA();
+
+        const form = document.getElementById('signupForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const signupButton = document.getElementById('signupButton');
+        const captcha = mountCaptcha(document.getElementById('captchaBox'));
+        const openedAt = Date.now();
+        let lastEmail = '';
+
+        const showError = (msg) => {
+            errorMessage.querySelector('p').textContent = msg;
+            errorMessage.classList.remove('hidden');
+        };
+        const showCheckEmail = (email) => {
+            lastEmail = email;
+            document.getElementById('sentTo').textContent = email;
+            form.classList.add('hidden');
+            document.getElementById('checkEmail').classList.remove('hidden');
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+
+            errorMessage.classList.add('hidden');
+            successMessage.classList.add('hidden');
+
+            // Bots fill the hidden field or submit within a second of loading.
+            // Show them the normal screen so they learn nothing, and create nothing.
+            if (document.getElementById('website').value || Date.now() - openedAt < 2500) {
+                showCheckEmail(email);
+                return;
+            }
+
+            signupButton.disabled = true;
+            signupButton.textContent = 'Creating account…';
+
+            try {
+                const captchaToken = await captcha.token();
+                const data = await signUp(email, password, fullName, userType, captchaToken);
+                gaEvent('sign_up', { method: 'email', account_type: userType });
+
+                if (data.session) {
+                    // Email confirmation is switched off in Supabase: old flow.
+                    successMessage.querySelector('p').textContent = 'Account created. Taking you to your dashboard…';
+                    successMessage.classList.remove('hidden');
+                    setTimeout(() => {
+                        window.location.href = userType === 'business' ? '/business/dashboard.html' : '/';
+                    }, 1500);
+                    return;
+                }
+                showCheckEmail(email);
+            } catch (error) {
+                console.error('Signup error:', error);
+                captcha.reset();
+                showError(/captcha/i.test(error.message || '') ? 'The security check failed. Please try again.' : (error.message || 'Failed to create account. Please try again.'));
+                signupButton.disabled = false;
+                signupButton.textContent = 'Create account';
+            }
+        });
+
+        document.getElementById('resendBtn').addEventListener('click', async () => {
+            const note = document.getElementById('resendNote');
+            note.classList.add('hidden');
+            try {
+                const captchaToken = await captcha.token();
+                const { error } = await supabase.auth.resend({
+                    type: 'signup',
+                    email: lastEmail,
+                    options: { captchaToken, emailRedirectTo: location.origin + '/auth/login.html?confirmed=1' }
+                });
+                if (error) throw error;
+                note.textContent = 'Sent. It can take a minute to arrive.';
+            } catch (err) {
+                note.textContent = err.message || 'Could not send it. Wait a minute and try again.';
+            }
+            captcha.reset();
+            note.classList.remove('hidden');
+        });
+
+        anime({
+            targets: '.form-input',
+            opacity: [0, 1],
+            translateY: [20, 0],
+            delay: anime.stagger(50),
+            duration: 600,
+            easing: 'easeOutCubic'
+        });
+    </script>
+</body>
+</html>

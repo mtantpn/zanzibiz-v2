@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Business Dashboard - ZanziBiz</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0A66B2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/tailwind.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        #__auth_overlay {
+            position: fixed; inset: 0; z-index: 99999;
+            background: #FFFFFF;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 16px;
+        }
+        #__auth_overlay .auth-spinner {
+            width: 44px; height: 44px;
+            border: 3px solid #e5e0d8;
+            border-top-color: #0A66B2;
+            border-radius: 50%;
+            animation: auth-spin 0.75s linear infinite;
+        }
+        #__auth_overlay p {
+            font-family: 'Figtree', system-ui, sans-serif;
+            font-size: 14px; color: #6b7280; margin: 0;
+        }
+        @keyframes auth-spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="font-body bg-ivory zb-dash">
+    <div id="__auth_overlay">
+        <div class="auth-spinner"></div>
+        <p>Verifying access&hellip;</p>
+    </div>
+    <!--zb:nav-->
+    <!--zb:acct active="dashboard" business initial="userInitial" name="userName"-->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="font-display text-3xl font-bold text-[#15191C] mb-2" id="businessName">Loading...</h1>
+                    <p class="text-gray-600">Manage your listings and boost your visibility</p>
+                </div>
+                <div class="bg-[#F7F7F7] rounded-lg p-4 border-2 border-[#0A66B2]">
+                    <p class="text-xs text-gray-600 mb-1">Your Business ID</p>
+                    <p class="text-2xl font-bold text-[#0A66B2] font-mono tracking-wider" id="businessIdentifier">--------</p>
+                    <p class="text-xs text-gray-500 mt-1">Use this ID for token purchases</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-[#E8F4F4] rounded-xl shadow-sm border border-[#EBEBEB] p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">Active listings</p>
+                        <p class="text-3xl font-bold text-[#15191C]" id="activeListings">0</p>
+                    </div>
+                    <svg class="w-12 h-12 text-[#12803E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-[#FEF3E8] rounded-xl shadow-sm border border-[#EBEBEB] p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">Featured</p>
+                        <p class="text-3xl font-bold text-[#15191C]" id="featuredListings">0</p>
+                    </div>
+                    <svg class="w-12 h-12 text-[#0A66B2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="bg-[#F7F7F7] rounded-xl shadow-sm border border-[#EBEBEB] p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">Token balance</p>
+                        <p class="text-3xl font-bold text-[#0A66B2]" id="tokenBalanceDisplay">0</p>
+                    </div>
+                    <svg class="w-12 h-12 text-[#0A66B2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <a href="topup.html" style="background:#FCD116;color:#15191C;border-radius:8px;font-family:Figtree,sans-serif;font-weight:700;" class="w-full flex items-center justify-center gap-1.5 px-4 py-2 hover:opacity-90 transition-opacity font-semibold text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    Buy tokens (coming soon)
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-[#EBEBEB] p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="font-display text-2xl font-bold text-[#15191C]">My listings</h2>
+                <button onclick="showCreateListingModal()" style="background:#FCD116;color:#15191C;border-radius:10px;font-family:Figtree,sans-serif;font-weight:700;" class="px-6 py-2 hover:opacity-90 transition-opacity font-semibold">
+                    + Add new listing
+                </button>
+            </div>
+
+            <div id="listingsContainer" class="space-y-4">
+                <div class="text-center py-12 text-gray-500">
+                    <p>Loading your listings...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Listing Modal -->
+    <div id="listingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-[80]" style="display: none;">
+        <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-2xl font-bold text-[#15191C]" id="modalTitle">Add new listing</h3>
+                    <button onclick="closeListingModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <form id="listingForm" class="p-6 space-y-4">
+                <input type="hidden" id="listingId">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                        <input type="text" id="title" required class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                        <select id="category" required class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                            <option value="">Select category</option>
+                            <option value="business">Business</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="events">Events</option>
+                            <option value="activities">Activities</option>
+                            <option value="accommodation">Accommodation</option>
+                            <option value="automotive">Automotive</option>
+                            <option value="useful-info">Useful Info</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                    <textarea id="description" required rows="4" class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                        <input type="tel" id="phone" placeholder="+255 777 123 456" class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" placeholder="info@business.com" class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                    <input type="text" id="address" placeholder="123 Main Street, Stone Town" class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">what3words location</label>
+                        <input type="text" id="what3words" placeholder="cubes.ideas.tiger" class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                        <p class="text-xs text-gray-500 mt-1">Get your what3words address at <a href="https://what3words.com" target="_blank" class="text-[#0A66B2] hover:underline">what3words.com</a></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Website</label>
+                        <input type="url" id="website" placeholder="https://yourbusiness.com" class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                    <select id="location" required class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                        <option value="">Select location</option>
+                        <option value="stone-town">Stone Town</option>
+                        <option value="nungwi">Nungwi</option>
+                        <option value="paje">Paje</option>
+                        <option value="jambiani">Jambiani</option>
+                        <option value="kendwa">Kendwa</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Upload images (optional)</label>
+                    <input type="file" id="imageUpload" accept="image/*" multiple class="w-full px-4 py-2 border border-[#EBEBEB] bg-[#FFFFFF] rounded-lg focus:ring-2 focus:ring-[#0A66B2] focus:border-[#0A66B2]">
+                    <p class="text-xs text-gray-500 mt-1">Upload up to 5 images (max 2MB each). Supported formats: JPG, PNG, WebP</p>
+                    <div id="imagePreview" class="mt-2 grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <div class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200">
+                    <button type="button" onclick="closeListingModal()" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" style="background:#FCD116;color:#15191C;border-radius:10px;font-family:Figtree,sans-serif;font-weight:700;" class="px-6 py-2 hover:opacity-90 transition-opacity font-semibold">
+                        Save listing
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        const dbEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        import { supabase, getBusinessProfile } from '../lib/supabase.js';
+        import { uniqueSlug } from '../lib/slug.js';
+        import { requireAuth } from '../lib/auth-guard.js';
+        import { gaEvent } from '../lib/ga.js';
+
+        let currentUser = null;
+        let businessProfile = null;
+        let currentListings = [];
+
+        async function init() {
+            try {
+                // Guard: must be signed in and have business role
+                const authResult = await requireAuth('business');
+                if (!authResult) return; // redirected by guard
+
+                currentUser = authResult.user;
+
+                businessProfile = await getBusinessProfile(currentUser.id);
+
+                if (!businessProfile) {
+                    sessionStorage.setItem('accessDeniedMessage', 'Business profile not found. Please contact support.');
+                    window.location.replace('../index.html');
+                    return;
+                }
+
+                document.getElementById('businessName').textContent = businessProfile.business_name;
+                document.getElementById('tokenBalance').textContent = businessProfile.token_balance || 0;
+                document.getElementById('tokenBalanceDisplay').textContent = businessProfile.token_balance || 0;
+                document.getElementById('businessIdentifier').textContent = businessProfile.business_identifier || '--------';
+
+                const fullName = authResult.profile.full_name || currentUser.email.split('@')[0];
+                const firstName = fullName.split(' ')[0];
+                document.getElementById('userName').textContent = firstName;
+                document.getElementById('userInitial').textContent = firstName.charAt(0).toUpperCase();
+
+                await loadListings();
+            } catch (error) {
+                console.error('Error initializing dashboard:', error);
+            }
+        }
+
+        async function loadListings() {
+            try {
+                const { data, error } = await supabase
+                    .from('listings')
+                    .select('*')
+                    .eq('business_id', businessProfile.id)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                currentListings = data || [];
+
+                const activeCount = currentListings.filter(l => l.status === 'active' || l.status === 'boosted' || l.status === 'featured').length;
+                const featuredCount = currentListings.filter(l => l.status === 'featured' || l.status === 'boosted').length;
+
+                document.getElementById('activeListings').textContent = activeCount;
+                document.getElementById('featuredListings').textContent = featuredCount;
+
+                renderListings();
+            } catch (error) {
+                console.error('Error loading listings:', error);
+                document.getElementById('listingsContainer').innerHTML = '<div class="text-center py-12 text-red-600"><p>Error loading listings</p></div>';
+            }
+        }
+
+        function renderListings() {
+            const container = document.getElementById('listingsContainer');
+
+            if (currentListings.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p class="text-lg font-medium mb-2">No listings yet</p>
+                        <p class="text-sm">Create your first listing to get started</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentListings.map(listing => `
+                <div class="border border-[#EBEBEB] rounded-lg p-4 sm:p-6 hover:shadow-md transition-shadow bg-white">
+                    <div class="flex flex-col">
+                        <div class="flex-1 mb-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
+                                <h3 class="font-semibold text-lg text-[#15191C]">${dbEsc(listing.title)}</h3>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold ${
+                                        listing.status === 'featured' ? 'bg-[#FEF3E8] text-[#0A66B2]' :
+                                        listing.status === 'boosted' ? 'bg-[#FEF3E8] text-[#0A66B2]' :
+                                        listing.status === 'active' ? 'bg-[#E8F4F4] text-[#12803E]' :
+                                        'bg-gray-100 text-gray-800'
+                                    }">${listing.status.toUpperCase()}</span>
+                                    <span class="text-sm text-gray-500 capitalize">${dbEsc(listing.category)}</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">${dbEsc(listing.description || 'No description')}</p>
+                            <div class="flex flex-wrap gap-3 text-xs text-gray-500">
+                                ${listing.phone ? `<span>${dbEsc(listing.phone)}</span>` : ''}
+                                ${listing.what3words ? `<span>///${dbEsc(listing.what3words)}</span>` : ''}
+                                ${listing.location ? `<span>${dbEsc(listing.location)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 pt-4 border-t border-[#EBEBEB]">
+                            <button onclick="editListing('${listing.id}')" class="flex-1 px-4 py-2.5 text-[#15191C] rounded-lg transition-colors text-sm font-medium" style="background:#FCD116;">
+                                Edit
+                            </button>
+                            ${listing.status === 'active' ? `
+                                <button onclick="boostListing('${listing.id}')" class="flex-1 px-4 py-2.5 text-[#15191C] rounded-lg hover:opacity-90 transition-opacity text-sm font-medium" style="background:#FCD116;">
+                                    Boost (10 tokens)
+                                </button>
+                            ` : listing.status === 'boosted' ? `
+                                <button disabled class="flex-1 px-4 py-2.5 bg-[#FEF3E8] text-[#0A66B2] rounded-lg text-sm font-medium cursor-not-allowed">
+                                    Boosted
+                                </button>
+                            ` : ''}
+                            <button onclick="deleteListing('${listing.id}')" class="flex-1 px-4 py-2.5 bg-[#D93025] text-white rounded-lg hover:opacity-90 transition-opacity text-sm font-medium">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.showCreateListingModal = function() {
+            document.getElementById('modalTitle').textContent = 'Add New Listing';
+            document.getElementById('listingForm').reset();
+            document.getElementById('listingId').value = '';
+            document.getElementById('imageUpload').value = '';
+            document.getElementById('imagePreview').innerHTML = '';
+            document.getElementById('listingModal').style.display = 'flex';
+            document.querySelector('#listingModal > div').scrollTop = 0;
+        };
+
+        window.editListing = function(listingId) {
+            const listing = currentListings.find(l => l.id === listingId);
+            if (!listing) return;
+
+            document.getElementById('modalTitle').textContent = 'Edit Listing';
+            document.getElementById('listingId').value = listing.id;
+            document.getElementById('title').value = listing.title;
+            document.getElementById('category').value = listing.category;
+            document.getElementById('description').value = listing.description || '';
+            document.getElementById('phone').value = listing.phone || '';
+            document.getElementById('email').value = listing.email || '';
+            document.getElementById('address').value = listing.address || '';
+            document.getElementById('what3words').value = listing.what3words || '';
+            document.getElementById('website').value = listing.website || '';
+            document.getElementById('location').value = listing.location || '';
+            document.getElementById('imagePreview').innerHTML = '';
+            if (listing.images && listing.images.length > 0) {
+                listing.images.forEach(url => {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.className = 'w-full h-24 object-cover rounded-lg';
+                    document.getElementById('imagePreview').appendChild(img);
+                });
+            }
+
+            document.getElementById('listingModal').style.display = 'flex';
+            document.querySelector('#listingModal > div').scrollTop = 0;
+        };
+
+        window.closeListingModal = function() {
+            document.getElementById('listingModal').style.display = 'none';
+        };
+
+        async function resizeAndCompressImage(file, maxWidth = 1200, maxHeight = 1200, quality = 0.85) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width = Math.round((width * maxHeight) / height);
+                                height = maxHeight;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        const ctx = canvas.getContext('2d');
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        canvas.toBlob(
+                            (blob) => {
+                                if (blob) {
+                                    const optimizedFile = new File([blob], file.name, {
+                                        type: 'image/jpeg',
+                                        lastModified: Date.now()
+                                    });
+                                    resolve(optimizedFile);
+                                } else {
+                                    reject(new Error('Failed to compress image'));
+                                }
+                            },
+                            'image/jpeg',
+                            quality
+                        );
+                    };
+                    img.onerror = () => reject(new Error('Failed to load image'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('Failed to read file'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const previewDiv = document.getElementById('imagePreview');
+            previewDiv.innerHTML = '';
+
+            if (files.length > 5) {
+                alert('Maximum 5 images allowed');
+                e.target.value = '';
+                return;
+            }
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const div = document.createElement('div');
+                    div.className = 'relative';
+                    div.innerHTML = `
+                        <img src="${event.target.result}" class="w-full h-24 object-cover rounded-lg">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center rounded-lg">
+                            <span class="text-white text-xs">Will be optimized on upload</span>
+                        </div>
+                    `;
+                    previewDiv.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        document.getElementById('listingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Uploading...';
+
+            try {
+                const listingId = document.getElementById('listingId').value;
+                const imageFiles = document.getElementById('imageUpload').files;
+
+                const title = document.getElementById('title').value;
+                // Only used for new listings (an edit keeps its address, see below).
+                const slug = listingId ? '' : await uniqueSlug(supabase, 'listings', title);
+
+                let imageUrls = [];
+
+                if (imageFiles.length > 0) {
+                    const bucket = 'listing-images';
+                    submitBtn.textContent = 'Optimizing images...';
+
+                    for (let i = 0; i < imageFiles.length; i++) {
+                        const file = imageFiles[i];
+
+                        submitBtn.textContent = `Optimizing image ${i + 1}/${imageFiles.length}...`;
+
+                        let optimizedFile;
+                        try {
+                            optimizedFile = await resizeAndCompressImage(file, 1200, 1200, 0.85);
+                        } catch (resizeError) {
+                            console.warn('Failed to optimize image, uploading original:', resizeError);
+                            optimizedFile = file;
+                        }
+
+                        const fileName = `${businessProfile.id}/${slug || "listing"}-${Date.now()}-${i}.jpg`;
+
+                        submitBtn.textContent = `Uploading image ${i + 1}/${imageFiles.length}...`;
+
+                        const { data, error } = await supabase.storage
+                            .from(bucket)
+                            .upload(fileName, optimizedFile, {
+                                cacheControl: '3600',
+                                upsert: true,
+                                contentType: 'image/jpeg'
+                            });
+
+                        if (error) {
+                            console.error('Upload error:', error);
+                            throw new Error(`Failed to upload image ${i + 1}: ${error.message}`);
+                        }
+
+                        const { data: publicUrlData } = supabase.storage
+                            .from(bucket)
+                            .getPublicUrl(fileName);
+
+                        imageUrls.push(publicUrlData.publicUrl);
+                    }
+
+                    submitBtn.textContent = 'Saving listing...';
+                }
+
+                const formData = {
+                    title: title,
+                    slug: slug,
+                    category: document.getElementById('category').value,
+                    description: document.getElementById('description').value,
+                    phone: document.getElementById('phone').value || null,
+                    email: document.getElementById('email').value || null,
+                    address: document.getElementById('address').value || null,
+                    what3words: document.getElementById('what3words').value || null,
+                    website: document.getElementById('website').value || null,
+                    location: document.getElementById('location').value || null,
+                    business_id: businessProfile.id,
+                    status: 'active',
+                    images: imageUrls.length > 0 ? imageUrls : null
+                };
+
+                if (listingId) {
+                    // Editing must never undo things the owner already has:
+                    // keep the paid boost/feature status, the public URL (slug)
+                    // and the current photos unless new ones were chosen.
+                    delete formData.status;
+                    delete formData.slug;
+                    delete formData.business_id;
+                    if (imageUrls.length === 0) delete formData.images;
+                }
+
+                let error;
+                if (listingId) {
+                    ({ error } = await supabase
+                        .from('listings')
+                        .update(formData)
+                        .eq('id', listingId));
+                    if (!error && formData.images) {
+                        const before = currentListings.find((l) => l.id === listingId)?.images || [];
+                        await removeListingFiles(before.filter((u) => !formData.images.includes(u)));
+                    }
+                } else {
+                    ({ error } = await supabase
+                        .from('listings')
+                        .insert([formData]));
+                }
+
+                if (error) throw error;
+
+                if (!listingId) gaEvent('business_listing_created', { category: formData.category || '' });
+                alert(listingId ? 'Listing updated' : 'Listing created');
+                document.getElementById('imageUpload').value = '';
+                document.getElementById('imagePreview').innerHTML = '';
+                closeListingModal();
+                await loadListings();
+            } catch (error) {
+                console.error('Error saving listing:', error);
+                alert('Error saving listing: ' + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Save Listing';
+            }
+        });
+
+        window.boostListing = async function(listingId) {
+            if (!confirm('Boost this listing for 10 tokens? It will appear in featured section for 30 days.')) return;
+
+            if (businessProfile.token_balance < 10) {
+                alert('Insufficient tokens. You need 10 tokens to boost a listing.');
+                return;
+            }
+
+            try {
+                const { error } = await supabase.rpc('boost_listing', {
+                    listing_id: listingId,
+                    business_profile_id: businessProfile.id
+                });
+
+                if (error) throw error;
+
+                alert('Listing boosted for 30 days');
+                businessProfile.token_balance -= 10;
+                document.getElementById('tokenBalance').textContent = businessProfile.token_balance;
+                document.getElementById('tokenBalanceDisplay').textContent = businessProfile.token_balance;
+                await loadListings();
+            } catch (error) {
+                console.error('Error boosting listing:', error);
+                alert('Error boosting listing: ' + error.message);
+            }
+        };
+
+        // Best-effort clean-up so replaced or deleted photos don't stay public.
+        async function removeListingFiles(urls) {
+            const paths = (urls || [])
+                .map((u) => String(u || '').split('?')[0].split('/listing-images/')[1])
+                .filter((p) => p && p.startsWith(`${businessProfile.id}/`))
+                .map((p) => decodeURIComponent(p));
+            if (paths.length) {
+                try { await supabase.storage.from('listing-images').remove(paths); } catch (_) { /* ignore */ }
+            }
+        }
+
+        window.deleteListing = async function(listingId) {
+            if (!confirm('Are you sure you want to delete this listing? This action cannot be undone.')) return;
+
+            try {
+                const { error } = await supabase
+                    .from('listings')
+                    .delete()
+                    .eq('id', listingId);
+
+                if (error) throw error;
+
+                await removeListingFiles(currentListings.find((l) => l.id === listingId)?.images);
+                alert('Listing deleted');
+                await loadListings();
+            } catch (error) {
+                console.error('Error deleting listing:', error);
+                alert('Error deleting listing: ' + error.message);
+            }
+        };
+
+        window.logout = async function() {
+            await supabase.auth.signOut({ scope: 'local' });
+            window.location.href = '../index.html';
+        };
+
+        // Toggle user dropdown
+        document.getElementById('userMenuButton')?.addEventListener('click', () => {
+            document.getElementById('userDropdown').classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const userMenu = document.getElementById('userMenu');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenu && !userMenu.contains(e.target)) {
+                userDropdown?.classList.add('hidden');
+            }
+        });
+
+        // Handle logout
+        document.getElementById('logoutButton')?.addEventListener('click', async () => {
+            await supabase.auth.signOut({ scope: 'local' });
+            window.location.href = '../auth/login.html';
+        });
+
+        init();
+    </script>
+    <script type="module">
+        import { initPWA } from '../lib/pwa.js';
+        initPWA();
+    </script>
+    <p style="text-align:center;font-size:12px;color:#6B7A8D;padding:24px 16px 32px;margin:0"><a href="/terms" style="color:inherit">Terms of use</a> · <a href="/privacy" style="color:inherit">Privacy policy</a> · <a href="/listing-rules" style="color:inherit">Listing rules</a></p>
+</body>
+</html>

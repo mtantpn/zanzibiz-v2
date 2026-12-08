@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ZanziBiz "Bendera" palette, taken from the Zanzibar flag:
+   blue #0A66B2, black #15191C, green #12803E, with Tanzania yellow #FCD116.
+   Paper #FBF8F1, lines #E6E0D3, muted text #5B6368.
+   Display: Bricolage Grotesque. Body: Figtree. */
+@layer base {
+  :root { --zb-flag: linear-gradient(90deg, #2A8FD6 0 32%, #FCD116 32% 33.5%, #15191C 33.5% 65.5%, #FCD116 65.5% 67%, #1EB53A 67% 100%); }
+  /* Flag stripe across the top of every site header and footer */
+  footer, body > nav.shadow-sm, body > nav.fixed { border-style: solid; border-width: 5px 0 0 0 !important; border-image: var(--zb-flag) 1; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background-color: #FBF8F1; color: #15191C; font-family: 'Figtree', system-ui, sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em; }
+  a { text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid #0A66B2; outline-offset: 2px; }
+  ::selection { background: #FCD116; color: #15191C; }
+}
+
+/* Sail Pin logo (inline SVG mark + live-text wordmark) */
+@layer components {
+  .zb-logo { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; line-height: 1; }
+  .zb-logo svg { height: 2rem; width: auto; flex-shrink: 0; }
+  .zb-logo .zb-word { font-family: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: 1.65rem; color: #15191C; }
+  .zb-logo .zb-word span { color: #12803E; }
+  .zb-logo--light .zb-word { color: #FFFFFF; }
+  .zb-logo--light .zb-word span { color: #5DD28A; }
+  .zb-logo--lg svg { height: 2.6rem; }
+  .zb-logo--lg .zb-word { font-size: 2.05rem; }
+
+  /* Flag stripe: blue, black, green with thin yellow seams (Zanzibar + Tanzania flags) */
+  .zb-stripe { height: 6px; background: var(--zb-flag); }
+  .zb-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: #0A66B2; }
+  .zb-kicker::before { content: ""; width: 22px; height: 4px; background: linear-gradient(90deg, #2A8FD6 0 33%, #15191C 33% 66%, #1EB53A 66%); }
+}
+
+/* Shared listing card (homepage, directory pages, server-rendered directory) */
+@layer components {
+  .zb-card{background:#fff;border:1px solid #E6E0D3;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .zb-card:hover{border-color:#15191C;box-shadow:0 1px 0 #15191C}
+  .zb-card-photo{position:relative;aspect-ratio:3/2;background:#E6F0FA;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E6E0D3}
+  .zb-card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* Any photo shape: whole photo shown over a soft blurred fill of itself. Photos already close to 3:2 fill the frame (is-fit, set by lib/photo-fit.js). */
+  .zb-card-photo{overflow:hidden}
+  .zb-card-photo .zb-card-blur{object-fit:cover;filter:blur(18px) saturate(1.15) brightness(.92);transform:scale(1.25)}
+  .zb-card-photo .zb-card-img{object-fit:contain}
+  .zb-card-photo.is-fit .zb-card-img{object-fit:cover}
+  .zb-card-photo.is-fit .zb-card-blur{display:none}
+  .zb-card-initials{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:44px;font-weight:800;letter-spacing:-.04em;color:#0A66B2}
+  .zb-card-pill{position:absolute;left:0;top:12px;font-size:12px;font-weight:600;letter-spacing:0;color:#15191C;background:#FCD116;padding:5px 10px 5px 12px;border-radius:0 4px 4px 0}
+  .zb-card-pill--new{background:#0A66B2;color:#fff}
+  .zb-card-count{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:rgba(21,25,28,.78);border-radius:4px;padding:3px 8px}
+  .zb-card-save{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:6px;border:0;background:rgba(255,255,255,.94);color:#15191C;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .zb-card-save svg{width:19px;height:19px}
+  .zb-card-save:hover{color:#D93025}
+  .zb-card-save.is-saved{color:#D93025}
+  .zb-card-save:disabled,.zb-save-btn:disabled{opacity:.7;cursor:progress}
+  .zb-save-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid #D9D2C3;border-radius:999px;background:#fff;color:#15191C;font:700 14px 'Figtree',sans-serif;cursor:pointer}
+  .zb-save-btn svg{width:18px;height:18px}
+  .zb-save-btn:hover{border-color:#15191C}
+  .zb-save-btn.is-saved{color:#D93025;border-color:#F3B3AD;background:#FDF1F0}
+  .zb-save-btn.hidden{display:none}
+  .zb-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex-grow:1}
+  .zb-card-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:0;color:#0A66B2}
+  .zb-card-rating{font-weight:700;letter-spacing:0;text-transform:none;font-size:13px;color:#15191C;white-space:nowrap}.zb-card-rating span{font-weight:500;color:#5B6368}
+  .zb-card-title{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:#15191C;margin:0;display:flex;align-items:center;gap:6px}
+  .zb-card-title a{color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .zb-card-tick{width:16px;height:16px;flex-shrink:0}
+  .zb-card-desc{font-size:14px;line-height:1.45;color:#5B6368;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .zb-card-actions{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+  .zb-btn-wa,.zb-btn-view{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none}
+  .zb-btn-wa{background:#12803E;color:#fff}.zb-btn-wa:hover{background:#0E6A33;color:#fff}
+  .zb-btn-view{background:#fff;color:#15191C;border:1.5px solid #15191C}.zb-btn-view:hover{background:#15191C;color:#fff}
+  .zb-btn-wa svg,.zb-btn-call svg{width:17px;height:17px}
+  .zb-btn-call{width:44px;height:44px;flex-shrink:0;border:1.5px solid #CFCAC0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#15191C}
+  .zb-btn-call:hover{border-color:#15191C}
+}
+
+/* ───────────────────────────────────────────────────────────
+   Page personalities. One brand (flag stripe, Bricolage headings,
+   hairlines, square buttons), a different lead colour and header
+   per part of the site:
+   - Home: paper + yellow highlight (index.html)
+   - Directory "index": paper, black rule, yellow highlight
+   - Travel guide "field guide": flag blue with map contour lines
+   - WebStart "studio": black with a grid, green lead (webstart.html)
+   - About/legal "notebook": paper, green rule, narrow column
+   - Sign in "split": black flag panel + form
+   ─────────────────────────────────────────────────────────── */
+@layer components {
+  .zb-head { position: relative; overflow: hidden; }
+  .zb-head > * { position: relative; z-index: 1; }
+
+  /* Notebook */
+  .zb-head--note { background: #FBF8F1; padding: 72px 16px 40px; border-bottom: 1px solid #E6E0D3; }
+  @media (min-width: 768px) { .zb-head--note { padding: 96px 16px 48px; } }
+  .zb-head--note .text-center { text-align: left; }
+  .zb-head--note p:first-child { display: inline-flex; align-items: center; gap: 10px; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #12803E !important; }
+  .zb-head--note p:first-child::before { content: ""; width: 22px; height: 4px; background: #12803E; }
+  .zb-head--note h1 { color: #15191C !important; font-size: clamp(40px, 6vw, 68px) !important; line-height: 1 !important; letter-spacing: -.045em; }
+  .zb-head--note h1::after { content: ""; display: block; width: 72px; height: 6px; margin-top: 22px; background: var(--zb-flag); }
+  .zb-head--note p:not(:first-child) { color: #5B6368 !important; }
+  .zb-note-main h2 { font-size: 26px; letter-spacing: -.03em; padding-top: 18px; border-top: 1px solid #E6E0D3; }
+
+  /* Field guide */
+  .zb-head--guide { background-color: #0A66B2; color: #fff; padding: 64px 16px 56px; border-bottom: 5px solid #FCD116;
+    background-image: repeating-radial-gradient(circle at 88% 18%, rgba(255,255,255,.10) 0 1px, transparent 1.5px 26px); }
+  @media (min-width: 768px) { .zb-head--guide { padding: 88px 16px 72px; } }
+  .zb-head--guide .text-center { text-align: left; }
+  .zb-head--guide .text-center > p:last-child { margin-left: 0; }
+  .zb-head--guide h1 { color: #fff !important; font-size: clamp(38px, 5.4vw, 64px) !important; line-height: 1 !important; letter-spacing: -.045em; max-width: 16ch; }
+  .zb-head--guide p, .zb-head--guide nav, .zb-head--guide nav a { color: rgba(255,255,255,.88) !important; }
+  .zb-head--guide .section-label, .zb-head--guide p:first-child { color: #fff !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .zb-head--guide a[style*="FCD116"] { color: #fff !important; text-decoration: underline; text-decoration-color: #FCD116; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .zb-guide-main h2 { position: relative; padding-left: 18px; letter-spacing: -.03em; }
+  .zb-guide-main h2::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; background: #0A66B2; border-radius: 2px; }
+
+  /* Directory index */
+  .zb-head--index { background: #FBF8F1; padding: 64px 16px 36px; border-bottom: 2px solid #15191C; text-align: left !important; }
+  @media (min-width: 768px) { .zb-head--index { padding: 88px 16px 44px; } }
+  .zb-head--index h1 { font-size: clamp(36px, 5.2vw, 62px) !important; line-height: 1.02 !important; letter-spacing: -.045em; color: #15191C !important; }
+  .zb-head--index h1 em, .zb-hl { font-style: normal; background: linear-gradient(transparent 62%, #FCD116 62%, #FCD116 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .04em; }
+  .zb-head--index p { color: #3D4448 !important; max-width: 60ch; margin-left: 0 !important; }
+
+  /* Article (blog post / guide pages rendered from blog-post.html) */
+  #postTitle { font-size: clamp(34px, 5vw, 58px) !important; line-height: 1.02; letter-spacing: -.045em; }
+  #categoryBadge span { border-radius: 4px !important; background: #0A66B2 !important; color: #fff !important; border: 0 !important; font-size: 12px !important; letter-spacing:0; padding: 6px 10px !important; }
+  #postContent .prose h2 { position: relative; padding-left: 18px; }
+  #postContent .prose h2::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px; background: #0A66B2; border-radius: 2px; }
+
+  /* Sign in / sign up */
+  .zb-auth-panel { background-color: #15191C; color: #fff; position: relative; overflow: hidden;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; }
+  .zb-auth-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--zb-flag); }
+  .zb-auth-panel h2, .zb-auth-panel h1 { color: #fff !important; font-size: clamp(34px, 4vw, 52px) !important; line-height: 1.02 !important; letter-spacing: -.045em; }
+  .zb-auth-panel p { color: rgba(255,255,255,.78) !important; }
+}
+@layer components {
+  .zb-li { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #E6E0D3; border-radius: 10px; background: #fff; color: #15191C; display: inline-flex; align-items: center; justify-content: center; }
+  .zb-li .ac { stroke: var(--ac); }
+  .category-card { border-radius: 10px !important; box-shadow: none !important; border-color: #E6E0D3 !important; transition: border-color .15s !important; transform: none !important; }
+  .category-card:hover { border-color: #15191C !important; }
+}
