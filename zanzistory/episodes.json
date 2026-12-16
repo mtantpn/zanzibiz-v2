@@ -378,10 +378,190 @@
     },
     {
       "number": 3,
-      "status": "soon",
+      "status": "published",
       "title": "The Witch of the Tides",
-      "date": "2026-12-15",
-      "summary": "A mysterious Witch of the Tides confronts Amani and tests whether he is worthy of the power he carries. Her challenge makes clear that the growing danger cannot be understood through strength alone. Amani faces the test, but the encounter is only a warning: something older than Kivuli is beginning to wake in the deep."
+      "summary": "A mysterious Witch of the Tides confronts Amani and tests whether he is worthy of the power he carries. Her challenge makes clear that the growing danger cannot be understood through strength alone. Amani faces the test, but the encounter is only a warning: something older than Kivuli is beginning to wake in the deep.",
+      "date": "2026-12-16",
+      "thumb": "/zanzistory/ep-3/thumb.webp",
+      "og": "/zanzistory/ep-3/og.jpg",
+      "pages": [
+        {
+          "src": "/zanzistory/ep-3/01.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Cover: Mfalme wa Mawimbi, The King of the Waves. Issue 3, The Witch of the Tides. Amani stands waist-deep in a glowing whirlpool at sunset while a dhow sails by and villagers and an elder watch from the shore.",
+          "text": "MFALME WA MAWIMBI. The King of the Waves. Issue #3: The Witch of the Tides. Caption: A power has awakened. A path has been chosen. A storm is coming."
+        },
+        {
+          "src": "/zanzistory/ep-3/02.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 1. On a sunny morning at Jambiani, Amani stands in the shallows and swirls the water gently while children splash and fishermen mend nets beside their boats.",
+          "text": "Caption: After the storm... the sea remembers peace."
+        },
+        {
+          "src": "/zanzistory/ep-3/03.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 2. Amani shapes a smooth curl of water. The elder watches from the shore and gives him a thumbs up.",
+          "text": "Elder: Better. Amani: I didn't force it. Elder: You listened."
+        },
+        {
+          "src": "/zanzistory/ep-3/04.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 3. A boy carrying a basket of fish runs up the beach, tries to copy Amani's water move, and grins.",
+          "text": "Boy: Show me again! Amani: It's not a trick. Boy: Still looks cool."
+        },
+        {
+          "src": "/zanzistory/ep-3/05.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 4. The woman in the headscarf stands on the shore as strange currents snake through the calm lagoon. She looks worried.",
+          "text": "Woman: The tide feels... wrong."
+        },
+        {
+          "src": "/zanzistory/ep-3/06.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 5. Fish leap out of the water, seabirds flee in a cloud, and the sea pulls far back from the beach. Amani and the villagers stare in alarm.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-3/07.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 6. The water goes glassy and still. Amani stands in the shallows, and the elder looks out to sea.",
+          "text": "Amani: ...this again."
+        },
+        {
+          "src": "/zanzistory/ep-3/08.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 7. Full page: a woman made of water rises from the sea before Amani and the elder, her arms open.",
+          "text": "Witch of the Tides: You listen... but you do not yet understand."
+        },
+        {
+          "src": "/zanzistory/ep-3/09.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 8. A villager stumbles back in shock. The woman watches the water spirit. Amani stands his ground as the witch circles him in a ring of water.",
+          "text": "Woman: She's not like the other one."
+        },
+        {
+          "src": "/zanzistory/ep-3/10.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 9. A ring of water wraps around Amani. He closes his eyes and sees a vision of himself drowning while villagers look on.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-3/11.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 10. Amani lets the vision of the angry villagers pass. The water calms, and the witch looks at him.",
+          "text": "Caption: He lets the vision pass. Caption: Water calms. Witch of the Tides: Better."
+        },
+        {
+          "src": "/zanzistory/ep-3/12.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 11. Amani asks the witch what she wants. She looks out to the sunset, the water swirls into rings of light, and she answers him.",
+          "text": "Amani: What do you want? Witch of the Tides: To see if you are worth what is coming."
+        },
+        {
+          "src": "/zanzistory/ep-3/13.webp",
+          "w": 1401,
+          "h": 1123,
+          "alt": "Page 12. The water forms images: shining guardians with spears, then dark shadow creatures, then a huge tentacled shape, while Amani watches.",
+          "text": "Caption: The water forms images. Guardians. Caption: Then... Shadows. Caption: Then... something larger. Caption: Amani watches."
+        },
+        {
+          "src": "/zanzistory/ep-3/14.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 13. A vision from the deep: Amani sees a sunken city and something massive moving in the dark. The witch raises a finger to her lips.",
+          "text": "Caption: A vision from the deep. Caption: Something massive moves. Witch of the Tides: Kivuli is not the end."
+        },
+        {
+          "src": "/zanzistory/ep-3/15.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 14. At dusk villagers watch Amani and the glowing witch in the sea. Two boys and a young woman whisper about her. Amani looks troubled.",
+          "text": "Boy: Is she... good? Boy: She's not human."
+        },
+        {
+          "src": "/zanzistory/ep-3/16.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 15. Close-ups of the witch at night, and a dark shape spreading under the sea's surface.",
+          "text": "Witch of the Tides: When the tide breaks... everything follows."
+        },
+        {
+          "src": "/zanzistory/ep-3/17.webp",
+          "w": 1203,
+          "h": 1307,
+          "alt": "Page 16. A sudden wave hits Amani. He raises his hand, stays calm and steadies the water as the sun rises behind him.",
+          "text": "Caption: A sudden wave hits lightly. Caption: Amani reacts, controlled. Caption: He stabilizes the water. Caption: First clean success."
+        },
+        {
+          "src": "/zanzistory/ep-3/18.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 17. Full page: at sunset Amani holds two walls of water apart with open arms while the villagers watch from the shore.",
+          "text": "Caption: He does not fight the sea... he moves with it."
+        },
+        {
+          "src": "/zanzistory/ep-3/19.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 18. The witch watches Amani, gives a small nod with her eyes closed, and begins to dissolve into the water.",
+          "text": "Caption: She observes. Caption: A subtle nod. Caption: She begins to dissolve."
+        },
+        {
+          "src": "/zanzistory/ep-3/20.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 19. The witch's face fades into the night sea, leaving only a ripple on the dark water.",
+          "text": "Witch of the Tides (voice): Learn faster, Guardian. Witch of the Tides (voice): Or drown with the rest."
+        },
+        {
+          "src": "/zanzistory/ep-3/21.webp",
+          "w": 1197,
+          "h": 1314,
+          "alt": "Page 20. At dusk Amani, a young woman, the elder and the villagers stare out to sea. Amani lowers his head.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-3/22.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Page 21. Full page: Amani stands in the sea at sunset, calm rings of water around him, villagers on the shore behind.",
+          "text": "Caption: The ocean listens... because he does."
+        },
+        {
+          "src": "/zanzistory/ep-3/23.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 22. Final splash: far below Amani, a colossal ancient sea giant with glowing eyes rises among sunken ruins and jellyfish.",
+          "text": "Caption: Something older than shadow... Caption: ...has begun to wake."
+        }
+      ],
+      "cover": "/zanzistory/ep-3/cover.webp",
+      "cast": [
+        "amani",
+        "mchawi-wa-mawimbi",
+        "mzee-bahari",
+        {
+          "name": "The woman",
+          "title": "Feels that the tide is wrong",
+          "face": "/zanzistory/ep-1/cast/woman-face.webp"
+        }
+      ],
+      "credits": [
+        "Mfalme wa Mawimbi is a ZanziStory original",
+        "Published by ZanziBiz, Zanzibar"
+      ]
     },
     {
       "number": 4,
