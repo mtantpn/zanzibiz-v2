@@ -380,7 +380,13 @@
       "number": 3,
       "status": "soon",
       "title": "The Witch of the Tides",
-      "date": "2026-12-15"
+      "date": "2026-12-15",
+      "summary": "A mysterious Witch of the Tides confronts Amani and tests whether he is worthy of the power he carries. Her challenge makes clear that the growing danger cannot be understood through strength alone. Amani faces the test, but the encounter is only a warning: something older than Kivuli is beginning to wake in the deep."
+    },
+    {
+      "number": 4,
+      "status": "soon",
+      "title": "War of the Tides"
     }
   ]
 }
