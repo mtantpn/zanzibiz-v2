@@ -14,6 +14,11 @@ function siteNav() {
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
+        // Travelpayouts Drive goes first in <head> on every page with the public menu
+        // (not sign-in or admin pages), once, and only runs after cookie consent.
+        if (html.includes('<!--zb:nav') && !html.includes('emrldtp.com')) {
+          html = html.replace(/<head>/i, (h) => `${h}\n${read('travelpayouts-drive.html').trim()}`);
+        }
         return html.replace(/<!--zb:nav([^>]*?)-->/g, (_, args) => {
           const active = (args.match(/active="([a-z]+)"/) || [])[1] || '';
           const lang = /\blang\b/.test(args);
