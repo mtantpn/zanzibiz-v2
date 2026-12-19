@@ -2,12 +2,13 @@
 // links 301 here, see public/_redirects) with the full article
 // text and Article structured data. Unknown slugs get a real 404.
 import type { Config, Context } from "@netlify/functions";
-import { db, esc, plain, safeHtml, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
+import { db, esc, plain, safeHtml, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse, trailingSlashRedirect } from "./_lib/seo.mts";
 import { ORG_ID, isoDate, longDate } from "./_lib/aio.mts";
 import { TOPICS, topicOf, topicUrl } from "../../lib/guide-topics.js";
 import { PARTNERS, partnersFor } from "../../lib/partners.js";
 import { formatGuide, tocHtml } from "./_lib/guide-format.mts";
 import { areaLabel } from "./_lib/aio.mts";
+import { guideSeo } from "../../lib/seo-overrides.js";
 
 // A partner (affiliate) box. Clearly labelled, rel="sponsored", and counted by
 // lib/partner-clicks.js through the data-affiliate-* attributes.
@@ -40,6 +41,8 @@ export function pageTitle(t: string): string {
 }
 
 export default async (req: Request, context: Context) => {
+  const trailing = trailingSlashRedirect(req);
+  if (trailing) return trailing;
   const slug = decodeURIComponent(context.params.slug || "");
   const page = await template(req, "/blog-post.html");
   let rows: any[] = [];
@@ -73,8 +76,15 @@ export default async (req: Request, context: Context) => {
   const url = `${SITE}/travel-guide/${p.slug}`;
   const published = isoDate(p.created_at);
   const modified = isoDate(p.updated_at) || published;
-  // Meta description: the summary if it says enough, else the opening text.
-  const description = plain(String(p.excerpt || "").trim().length >= 70 ? p.excerpt : p.content, 155);
+  // Meta description: a hand-written one for guides Google shows often (see
+  // lib/seo-overrides.js), else the summary if it says enough, else the
+  // summary followed by the opening text, so it fills the ~155 characters
+  // search results show.
+  const seo = guideSeo(p.slug);
+  const excerpt = plain(p.excerpt, 1000);
+  const description =
+    seo?.description ||
+    (excerpt.length >= 120 ? plain(excerpt, 155) : plain(`${excerpt ? excerpt + " " : ""}${plain(p.content, 400)}`, 155));
   const article = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -176,7 +186,7 @@ export default async (req: Request, context: Context) => {
   let html = rewriteHead(page, {
     ssr: true,
     ldId: "blogPostingSchema",
-    title: pageTitle(p.title),
+    title: seo?.title || pageTitle(p.title),
     description,
     canonical: url,
     image: p.featured_image,

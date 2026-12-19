@@ -4,7 +4,7 @@
 // The page script (directory/category.html) still runs and swaps in the
 // interactive grid, using the same titles and structured data.
 import type { Config, Context } from "@netlify/functions";
-import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
+import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse, trailingSlashRedirect } from "./_lib/seo.mts";
 import { areaLabel } from "./_lib/aio.mts";
 
 interface Cat {
@@ -125,6 +125,8 @@ function setText(html: string, id: string, text: string) {
 }
 
 export default async (req: Request, context: Context) => {
+  const trailing = trailingSlashRedirect(req);
+  if (trailing) return trailing;
   const raw = decodeURIComponent(context.params.category || "");
   const key = raw.toLowerCase();
   // /directory/Accommodation -> /directory/accommodation
