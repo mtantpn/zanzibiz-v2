@@ -427,7 +427,8 @@ export function renderEpisode(tpl, eps, e, cast = loadCast()) {
   const vals = {
     title: esc(`${name} | ZanziStory`),
     name: esc(name),
-    desc: esc(desc),
+    // Meta description: search results show ~155 characters; cut at a word.
+    desc: esc(desc.length > 155 ? desc.slice(0, 154).replace(/\s+\S*$/, '') + '…' : desc),
     url: esc(url),
     ogImage: esc(SITE + ogImg),
     series: esc(SERIES),

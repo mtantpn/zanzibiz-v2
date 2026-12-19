@@ -117,6 +117,18 @@ export function fillPlaceholder(html: string, inner: string): string {
   return html.replace(/<!--ssr:start-->[\s\S]*?<!--ssr:end-->/, inner);
 }
 
+/**
+ * "/business/x/" and "/business/x" served the same page, which Google counts
+ * as two addresses. Send the slash version to the plain one (301), keeping
+ * any query string. Returns null when the address has no trailing slash.
+ */
+export function trailingSlashRedirect(req: Request): Response | null {
+  const u = new URL(req.url);
+  if (u.pathname.length <= 1 || !u.pathname.endsWith("/")) return null;
+  const path = u.pathname.replace(/\/+$/, "") || "/";
+  return new Response(null, { status: 301, headers: { location: path + u.search } });
+}
+
 export async function template(req: Request, path: string): Promise<string> {
   const res = await fetch(new URL(path, req.url));
   return res.text();

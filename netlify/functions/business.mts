@@ -2,7 +2,7 @@
 // listing's real title, description, contact details and structured data in
 // the first HTML response, and unknown slugs get a real 404.
 import type { Config, Context } from "@netlify/functions";
-import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse } from "./_lib/seo.mts";
+import { db, esc, plain, rewriteHead, fillPlaceholder, template, htmlResponse, SITE, unavailableResponse, trailingSlashRedirect } from "./_lib/seo.mts";
 import { topicOf, topicByKey, topicUrl } from "../../lib/guide-topics.js";
 import { listingFacts, listingSummary, factsHtml, listingFaqs, faqHtml, openingHoursSpec, longDate, areaLabel, ORG_ID } from "./_lib/aio.mts";
 
@@ -32,6 +32,8 @@ function listingTitle(name: string, cat: string, area: string): string {
 }
 
 export default async (req: Request, context: Context) => {
+  const trailing = trailingSlashRedirect(req);
+  if (trailing) return trailing;
   const slug = decodeURIComponent(context.params.slug || "");
   const page = await template(req, "/business/listing.html");
   const SELECT =
@@ -82,10 +84,15 @@ export default async (req: Request, context: Context) => {
   const images: string[] = Array.isArray(l.images) ? l.images.filter(Boolean) : [];
   // Meta description: the owner's text if it says enough, else a summary
   // built from the listing's own facts (see listingSummary in _lib/aio.mts).
+  // Short owner text (under ~120 characters) is followed by the summary, so
+  // the description fills the ~155 characters search results show.
+  const own = plain(l.description, 1000);
   const description =
-    plain(l.description, 1000).length >= 70
-      ? plain(l.description, 155)
-      : plain(listingSummary(facts, l.description), 155) || `${l.title}: ${cat} in ${area}, Zanzibar.`;
+    own.length >= 120
+      ? plain(own, 155)
+      : own.length >= 40
+        ? plain(`${own.replace(/[.!\s]*$/, ".")} ${cat} in ${area}, Zanzibar. Contact them directly through ZanziBiz.`, 155)
+        : plain(listingSummary(facts, l.description), 155) || `${l.title}: ${cat} in ${area}, Zanzibar.`;
   let wa = String(l.whatsapp || l.phone || "").replace(/\D/g, "");
   if (wa.startsWith("0")) wa = "255" + wa.slice(1); // local numbers: 07xx… -> 2557xx…
 
