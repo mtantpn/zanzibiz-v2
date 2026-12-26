@@ -565,8 +565,202 @@
     },
     {
       "number": 4,
+      "status": "published",
+      "title": "War of the Tides",
+      "summary": "The sea appears calm, yet its currents turn against one another. As strange water spirits gather around the coast, Amani and his allies discover that the conflict is connected to Neema and to a force moving through her. With the tides dividing into opposing sides, the group realizes the disturbance reaches far below the surface, where an ancient power is waking.",
+      "date": "2026-12-26",
+      "thumb": "/zanzistory/ep-4/thumb.webp",
+      "og": "/zanzistory/ep-4/og.jpg",
+      "pages": [
+        {
+          "src": "/zanzistory/ep-4/01.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Cover: Mfalme wa Mawimbi, The King of the Waves. Issue 4, War of the Tides. Fishermen in a painted dhow look out over a sunny bay where white-edged currents twist against each other.",
+          "text": "MFALME WA MAWIMBI. The King of the Waves. Issue #4: War of the Tides. Caption: The sea looks calm... Caption: ...but it has begun to argue with itself."
+        },
+        {
+          "src": "/zanzistory/ep-4/02.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Page 1. Full page: dhows sail a bright bay past a thatched village while the currents below them split into swirling paths.",
+          "text": "Caption: The sea looks calm... Caption: ...but it has begun to argue with itself."
+        },
+        {
+          "src": "/zanzistory/ep-4/03.webp",
+          "w": 1254,
+          "h": 1254,
+          "alt": "Page 2. Two shoals of fish face each other over a reef, and waves collide in a cross. A young woman kneels and touches the rippling water while Amani looks out to sea.",
+          "text": "Caption: Signs of fracture. Woman: It's not one tide anymore... Amani: Then what is it?"
+        },
+        {
+          "src": "/zanzistory/ep-4/04.webp",
+          "w": 1254,
+          "h": 1254,
+          "alt": "Page 3. Kito, in a blue headband, leaps from a dhow and points at the crossing currents. A boy with folded arms teases him, and Kito smiles.",
+          "text": "Kito: This isn't weather. Kito: These currents shouldn't exist together. Boy: You talk like the ocean owes you money. Kito: It does."
+        },
+        {
+          "src": "/zanzistory/ep-4/05.webp",
+          "w": 1536,
+          "h": 1024,
+          "alt": "Page 4. Mzee Bahari looks over the bay with his staff. Amani turns to him, worried, and the old man stares out to sea.",
+          "text": "Mzee: The balance is breaking. Amani: Kivuli? Mzee: ...and something deeper."
+        },
+        {
+          "src": "/zanzistory/ep-4/06.webp",
+          "w": 1313,
+          "h": 1198,
+          "alt": "Page 5. A black stain spreads under the dhows and bursts upward. Shadow figures rise out of the water and the villagers scream.",
+          "text": "Sound: GLSSHHH!"
+        },
+        {
+          "src": "/zanzistory/ep-4/07.webp",
+          "w": 1149,
+          "h": 1369,
+          "alt": "Page 6. Shadow creatures of black water with glowing white eyes close in on the boats. One lunges, and Amani ducks low in a dhow.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/08.webp",
+          "w": 1254,
+          "h": 1254,
+          "alt": "Page 7. Amani raises his hand and forms a round shield of water. A shadow creature strikes it and is thrown back.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/09.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 8. Full page: Amani stands in the shallows with a spiral of bright water in each hand as shadow creatures reach for him from every side.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/10.webp",
+          "w": 1254,
+          "h": 1254,
+          "alt": "Page 9. Amani fights one creature, then two at once. He strains to hold the water, and it starts to break apart around him.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/11.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 10. Neema, in a blue and gold headwrap, walks into the sea and closes her eyes. She lifts her hand, the water curls in calm rings, and the creatures go still.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/12.webp",
+          "w": 1402,
+          "h": 1122,
+          "alt": "Page 11. Amani points at the creatures circling Neema. She listens with her eyes closed. Kito leans on a boat, unimpressed.",
+          "text": "Amani: They're reacting to you. Neema: No... they're reacting to something through me. Kito: Great. That sounds worse."
+        },
+        {
+          "src": "/zanzistory/ep-4/13.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Page 12. Full page: night falls. Kivuli, crowned and cloaked in shadow, watches from a cliff as Amani and Neema stand glowing in a sea full of shadow creatures.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/14.webp",
+          "w": 1086,
+          "h": 1448,
+          "alt": "Page 13. Kivuli's eyes burn violet. He looks over the broken sea and reaches out his hand while the creatures surround Amani and Neema.",
+          "text": "Kivuli: The tide fractures... Kivuli: ...and so do they."
+        },
+        {
+          "src": "/zanzistory/ep-4/15.webp",
+          "w": 1122,
+          "h": 1402,
+          "alt": "Page 14. Villages burn on both shores, boats overturn, families run up the beach, and Amani is surrounded in the water.",
+          "text": "Caption: Multiple attacks. Caption: Boats overturning. Caption: Villagers running. Caption: Amani overwhelmed."
+        },
+        {
+          "src": "/zanzistory/ep-4/16.webp",
+          "w": 1086,
+          "h": 1448,
+          "alt": "Page 15. Mzee Bahari takes Amani by the arm in the middle of the fight. Amani shouts back, and the old man raises a hand to calm him.",
+          "text": "Mzee: You're fighting again. Amani: They're everywhere! Mzee: Then stop trying to control everything."
+        },
+        {
+          "src": "/zanzistory/ep-4/17.webp",
+          "w": 1182,
+          "h": 1330,
+          "alt": "Page 16. Amani closes his eyes and breathes. He lowers his hands, the water settles in rings around him, and he opens his eyes, focused.",
+          "text": "Caption: He breathes. Caption: He lowers his hands. Caption: The water calms around him. Caption: Focus returns."
+        },
+        {
+          "src": "/zanzistory/ep-4/18.webp",
+          "w": 1023,
+          "h": 1537,
+          "alt": "Page 17. Full page: Amani, Neema and Kito fight side by side as great ribbons of bright water sweep through the shadow creatures under a lightning sky.",
+          "text": "(No words on this page.)"
+        },
+        {
+          "src": "/zanzistory/ep-4/19.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 18. The shadow creatures dissolve. Neema, Amani and Kito stand together in the water as the sea settles and the horizon glows.",
+          "text": "Caption: Shadow tides dissolve. Caption: Water returns to normal (almost). Caption: Silence."
+        },
+        {
+          "src": "/zanzistory/ep-4/20.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 19. Injured villagers hold each other on the beach among broken boats. Jabari, a young boy, folds his arms and tries to look brave.",
+          "text": "Caption: Injured villagers. Caption: Damaged boats. Caption: Jabari shaken but trying to act tough."
+        },
+        {
+          "src": "/zanzistory/ep-4/21.webp",
+          "w": 1086,
+          "h": 1448,
+          "alt": "Page 20. At dusk Amani, Neema, Kito and Mzee Bahari look out to sea while smoke rises along the coast.",
+          "text": "Amani: This wasn't random. Neema: No... it's spreading. Kito: And we're not ready."
+        },
+        {
+          "src": "/zanzistory/ep-4/22.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 21. Full page: seen from above, the sea is torn into blue, green, black and sand-coloured currents, each spinning its own way between burning shores.",
+          "text": "Caption: The sea no longer moves as one."
+        },
+        {
+          "src": "/zanzistory/ep-4/23.webp",
+          "w": 1024,
+          "h": 1536,
+          "alt": "Page 22. Final splash: deep under the waves a huge crowned face with violet eyes and a beard of tentacles wakes among sunken ruins and sharks.",
+          "text": "Caption: The war above... Caption: ...has awakened the deep below."
+        }
+      ],
+      "cover": "/zanzistory/ep-4/cover.webp",
+      "cast": [
+        "amani",
+        {
+          "name": "Neema",
+          "title": "The tides react to something through her",
+          "face": "/zanzistory/ep-4/cast/neema-face.webp"
+        },
+        "kito",
+        "mzee-bahari",
+        "kivuli-wa-bahari",
+        {
+          "name": "Jabari",
+          "title": "Shaken, but trying to act tough",
+          "face": "/zanzistory/ep-4/cast/jabari-face.webp"
+        }
+      ],
+      "credits": [
+        "Mfalme wa Mawimbi is a ZanziStory original",
+        "Published by ZanziBiz, Zanzibar"
+      ]
+    },
+    {
+      "number": 5,
       "status": "soon",
-      "title": "War of the Tides"
+      "title": "The Drowning Market",
+      "pages": []
     }
   ]
 }
